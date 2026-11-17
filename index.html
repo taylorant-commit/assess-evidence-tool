@@ -1444,14 +1444,20 @@ function isEUHTARegulationResource(resource) {
   return /joint clinical assessment|\bjca\b|joint scientific consultation|\bjsc\b|eu hta regulation|2021\/2282|2025\/2086|2025\/117/i.test(resourceText);
 }
 
+function getSelectedExternalResourceCountries(profile) {
+  const countries = profile.countries || [];
+  return [...new Set([...countries, ...getSelectedCountryRegions(countries)])];
+}
+
 function filterExternalResources(profile) {
   const euTargetSelected = profileTargetsEU(profile);
+  const selectedCountries = getSelectedExternalResourceCountries(profile);
   return resourcesData.filter(resource => {
     const countryValue = resource['Applicability - Country'] || '';
     const hasEUTag = splitApplicabilityValues(countryValue).some(country => country.toLowerCase() === 'european union');
     if (hasEUTag && isEUHTARegulationResource(resource) && !euTargetSelected) return false;
     if (hasEUTag) return true;
-    return matchesAny(countryValue, profile.countries);
+    return matchesAny(countryValue, selectedCountries);
   });
 }
 
@@ -1909,9 +1915,10 @@ function renderReport(profile, results, userPico, excludedResults = []) {
     </div>
   `).join('');
 
-// --- Render External Resources (Page 3) ---
+  // --- Render External Resources (Page 3) ---
   const applicableResources = filterExternalResources(profile);
   currentApplicableResources = applicableResources;
+  const selectedResourceCountries = new Set(getSelectedExternalResourceCountries(profile).map(country => country.toLowerCase()));
 
   const planResContainer = document.getElementById('plan-resources-container');
   const planResNav = document.getElementById('plan-resources-nav');
@@ -1926,7 +1933,7 @@ function renderReport(profile, results, userPico, excludedResults = []) {
       let countries = cTag.split('|').map(c => c.trim());
       
       countries.forEach(c => {
-         if (c.toLowerCase() === 'general' || c.toLowerCase() === 'european union' || profile.countries.includes(c)) {
+         if (c.toLowerCase() === 'general' || c.toLowerCase() === 'european union' || selectedResourceCountries.has(c.toLowerCase())) {
              if (!resByCountry[c]) resByCountry[c] = [];
              // Avoid duplicating the same resource in a single tab
              if (!resByCountry[c].find(r => r.title === res.title)) {

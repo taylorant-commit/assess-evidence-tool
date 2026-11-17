@@ -313,5 +313,32 @@
         "language": "ENG",
         "notes": "Results and outputs from the EDiHTA project.",
         "Applicability - Country": "European Union"
+    },
+    {
+        "title": "England National Companion Guide",
+        "organisation": "Digital Medicine Society (DiMe)",
+        "type": "Guidance",
+        "url": "https://dimesociety.org/international-digital-health-regulatory-pathways/england/",
+        "language": "ENG",
+        "notes": "National companion guide covering regulatory, clinical evidence, value assessment, and patient access pathways for digital health technologies in England.",
+        "Applicability - Country": "England"
+    },
+    {
+        "title": "France National Companion Guide",
+        "organisation": "Digital Medicine Society (DiMe)",
+        "type": "Guidance",
+        "url": "https://dimesociety.org/international-digital-health-regulatory-pathways/france/",
+        "language": "ENG",
+        "notes": "National companion guide covering regulatory, clinical evidence, value assessment, and patient access pathways for digital health technologies in France.",
+        "Applicability - Country": "France"
+    },
+    {
+        "title": "Germany National Companion Guide",
+        "organisation": "Digital Medicine Society (DiMe)",
+        "type": "Guidance",
+        "url": "https://dimesociety.org/international-digital-health-regulatory-pathways/germany/",
+        "language": "ENG",
+        "notes": "National companion guide covering regulatory, clinical evidence, value assessment, and patient access pathways for digital health technologies in Germany.",
+        "Applicability - Country": "Germany"
     }
 ]
