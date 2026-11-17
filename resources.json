@@ -18,6 +18,15 @@
         "Applicability - Country": "Germany"
     },
     {
+        "title": "Digital Health Applications (DiGA)",
+        "organisation": "BfArM",
+        "type": "Guidance",
+        "url": "https://www.bfarm.de/EN/Medical-devices/Tasks/DiGA-and-DiPA/Digital-Health-Applications/_node.html",
+        "language": "ENG",
+        "notes": "BfArM's main information page for digital health applications (DiGA) in Germany.",
+        "Applicability - Country": "Germany"
+    },
+    {
         "title": "Guidelines for Economic Evaluations and Budget Impact Analyses",
         "organisation": "KCE",
         "type": "Guidance",
