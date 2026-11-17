@@ -1253,6 +1253,11 @@ const COMMONLY_REQUESTED_DIMENSIONS = new Set([
   'Training and information',
   'Service model',
 ].map(value => value.toLowerCase()));
+const EU_MEMBER_STATES = new Set([
+  'Austria', 'Belgium', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland',
+  'France', 'Germany', 'Greece', 'Hungary', 'Ireland', 'Italy', 'Latvia', 'Lithuania', 'Luxembourg',
+  'Malta', 'Netherlands', 'Poland', 'Portugal', 'Romania', 'Slovakia', 'Slovenia', 'Spain', 'Sweden',
+].map(country => country.toLowerCase()));
 
 // Global state for evidence planning
 let currentProfile = null;
@@ -1425,6 +1430,29 @@ function matchesAny(cellValue, userValues) {
   const vals = cellValue.split('|').map(v => v.trim().toLowerCase());
   if (vals.includes(GENERAL)) return true;
   return userValues.some(uv => vals.includes(uv.toLowerCase()));
+}
+
+function profileTargetsEU(profile) {
+  return (profile.countries || []).some(country => EU_MEMBER_STATES.has(country.toLowerCase()));
+}
+
+function isEUHTARegulationResource(resource) {
+  const euScoped = splitApplicabilityValues(resource['Applicability - Country'])
+    .some(country => country.toLowerCase() === 'european union');
+  if (!euScoped) return false;
+  const resourceText = [resource.title, resource.type, resource.notes, resource.url].filter(Boolean).join(' ');
+  return /joint clinical assessment|\bjca\b|joint scientific consultation|\bjsc\b|eu hta regulation|2021\/2282|2025\/2086|2025\/117/i.test(resourceText);
+}
+
+function filterExternalResources(profile) {
+  const euTargetSelected = profileTargetsEU(profile);
+  return resourcesData.filter(resource => {
+    const countryValue = resource['Applicability - Country'] || '';
+    const hasEUTag = splitApplicabilityValues(countryValue).some(country => country.toLowerCase() === 'european union');
+    if (hasEUTag && isEUHTARegulationResource(resource) && !euTargetSelected) return false;
+    if (hasEUTag) return true;
+    return matchesAny(countryValue, profile.countries);
+  });
 }
 
 function filterRequirements(profile) {
@@ -1882,11 +1910,7 @@ function renderReport(profile, results, userPico, excludedResults = []) {
   `).join('');
 
 // --- Render External Resources (Page 3) ---
-  const applicableResources = resourcesData.filter(res => {
-    const countryVal = res['Applicability - Country'] || '';
-    if (countryVal.toLowerCase().includes('european union')) return true;
-    return matchesAny(countryVal, profile.countries);
-  });
+  const applicableResources = filterExternalResources(profile);
   currentApplicableResources = applicableResources;
 
   const planResContainer = document.getElementById('plan-resources-container');
