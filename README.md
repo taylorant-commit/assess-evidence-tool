@@ -8,7 +8,7 @@ The tool and evidence library are iteratively updated; please check current sour
 
 ## 📊 Features
 - **191 evidence recommendations** across 11 HTA domains, based on the EUnetHTA core model.
-- **Smart filtering** by medical purpose and technology characteristics, with optional country-specific requirements and resources.
+- **Smart filtering** by medical purpose and technology characteristics; country-specific requirements and resources are optional, with General recommendations shown by default.
 - **Evidence planning** with commonly requested domain and dimension filters.
 - **Local plan save/resume** using a downloadable JSON file.
 - **PICO framework** generation and optional editing.

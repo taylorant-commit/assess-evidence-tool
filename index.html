@@ -421,6 +421,8 @@
   .pico-editor-header .card-title { margin-bottom: 0; }
   .pico-edit-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid rgba(43,191,176,0.4); border-radius: 7px; background: var(--teal-dim); color: var(--teal-dark); font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; text-transform: none; letter-spacing: 0; cursor: pointer; white-space: nowrap; }
   .pico-edit-toggle input { width: 17px; height: 17px; margin: 0; accent-color: var(--teal); cursor: pointer; }
+  .uk-market-details { grid-column: 1 / -1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); }
+  .uk-market-details summary { color: var(--navy); cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; }
   .pdf-options { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 12px; }
   .pdf-options summary { cursor: pointer; color: var(--navy); font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; }
   .pdf-options[open] summary { margin-bottom: 14px; }
@@ -507,7 +509,7 @@
 
       <h3>How to use it</h3>
       <ul>
-        <li><strong>Step 1: Technology Profile</strong> — Enter the specific characteristics, medical purpose, and functionalities of your DHT.</li>
+        <li><strong>Step 1: Technology Profile</strong> — Enter the specific characteristics, medical purpose, and functionalities of your DHT. Target markets are optional; leaving them unselected shows general recommendations by default.</li>
         <li><strong>Step 2: Evidence Report</strong> — The tool filters the framework to generate applicable recommendations grouped by HTA domain. Enable Planning Mode here to mark evidence as generated, uncertain, or outstanding.</li>
         <li><strong>Step 3: Evidence Planning</strong> — Filter recommendations by domain, dimension, or planning status, then save a local copy to resume later or export a focused PDF plan. Marking progress is done on the Evidence Report page.</li>
       </ul>
@@ -706,14 +708,17 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Target Markets (optional)</div>
-      <div class="form-field">
-        <label>Select markets where you plan to submit or are active</label>
-        <div class="field-hint" style="margin: 0 0 12px; line-height: 1.5;">With no selections, all general recommendations and general EU resources are included. Add a market to include its country-specific requirements and resources.</div>
+      <div class="card-title">Target Markets</div>
+      <div style="display:flex; align-items:flex-start; gap:12px; margin-bottom:8px;">
+        <input type="checkbox" id="target-market-filter-enable" onchange="toggleTargetMarketFilter(this.checked)" style="width:18px; height:18px; margin-top:2px; flex-shrink:0; accent-color:var(--teal); cursor:pointer;">
+        <label for="target-market-filter-enable" style="cursor:pointer; margin:0; font-size:15px; font-weight:600; text-transform:none; letter-spacing:0; color:var(--navy);">Filter by target market (optional)</label>
+      </div>
+        <p style="font-size:13px; color:var(--text2); line-height:1.5; margin:0 0 8px 30px;">When this is off, all general recommendations and general EU resources are shown. Select a market to add local requirements and resources; selecting an EU country also includes EU-wide HTA/JCA resources.</p>
+        <div id="target-market-options" style="display:none; margin:16px 0 0 30px;">
+          <div class="form-field">
+            <label>Select markets where you plan to submit or are active</label>
+            <div class="field-hint" style="margin: 0 0 12px; line-height: 1.5;">General recommendations remain included; selected markets add local requirements and resources.</div>
         <div class="country-grid" id="f-countries-grid">
-          <div style="grid-column: 1 / -1; font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text3); margin-top: 4px;">EU-wide resources</div>
-          <label class="country-checkbox"><input type="checkbox" value="European Union"> <span>EU-wide HTA / JCA resources</span></label>
-
           <div style="grid-column: 1 / -1; font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text3); margin-top: 8px;">Countries with specific requirements or resources</div>
           <label class="country-checkbox"><input type="checkbox" value="Belgium"> <span>Belgium</span></label>
           <label class="country-checkbox"><input type="checkbox" value="Finland"> <span>Finland</span></label>
@@ -722,13 +727,18 @@
           <label class="country-checkbox"><input type="checkbox" value="Italy"> <span>Italy</span></label>
           <label class="country-checkbox"><input type="checkbox" value="Spain"> <span>Spain</span></label>
 
-          <div style="grid-column: 1 / -1; font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text3); margin-top: 8px;">United Kingdom</div>
-          <label class="country-checkbox"><input type="checkbox" value="United Kingdom" data-uk-target="all" onchange="handleUKMarketSelection(this)"> <span>United Kingdom (England, Scotland and Wales)</span></label>
-          <label class="country-checkbox" style="margin-left: 16px;"><input type="checkbox" value="England" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>England only</span></label>
-          <label class="country-checkbox" style="margin-left: 16px;"><input type="checkbox" value="Scotland" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>Scotland only</span></label>
-          <label class="country-checkbox" style="margin-left: 16px;"><input type="checkbox" value="Wales" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>Wales only</span></label>
+          <details class="uk-market-details" id="uk-market-details">
+            <summary>United Kingdom — all nations or target a specific nation</summary>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; margin-top:10px;">
+              <label class="country-checkbox"><input type="checkbox" value="United Kingdom" data-uk-target="all" onchange="handleUKMarketSelection(this)"> <span>United Kingdom (England, Scotland and Wales)</span></label>
+              <label class="country-checkbox"><input type="checkbox" value="England" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>England only</span></label>
+              <label class="country-checkbox"><input type="checkbox" value="Scotland" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>Scotland only</span></label>
+              <label class="country-checkbox"><input type="checkbox" value="Wales" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>Wales only</span></label>
+            </div>
+          </details>
         </div>
-        <div class="field-hint" style="margin-top: 10px; line-height: 1.5;">UK-wide resources are included when United Kingdom, England, Scotland, or Wales is selected. Select an individual nation if you are targeting only that part of the UK.</div>
+          <div class="field-hint" style="margin-top: 10px; line-height: 1.5;">UK-wide resources are included when United Kingdom, England, Scotland, or Wales is selected. Select an individual nation if you are targeting only that part of the UK.</div>
+        </div>
       </div>
     </div>
 
@@ -1145,7 +1155,7 @@
       <div class="card-title">How to Use the Tool</div>
       <div style="font-size: 14px; color: var(--text); line-height: 1.6;">
         <p style="margin-bottom: 12px;"><strong>Step 1: Technology Profile</strong><br>
-        Begin by defining the core characteristics and medical purpose of your digital health technology (DHT). Selecting the medical purpose, hardware/software status, and AI capabilities ensures the filtering engine provides the correct recommendations. You can optionally filter by specific HTA domains or generate a PICO framework.</p>
+        Begin by defining the core characteristics and medical purpose of your digital health technology (DHT). Selecting the medical purpose, hardware/software status, and AI capabilities ensures the filtering engine provides the correct recommendations. Target markets are optional; leave them unselected to see general recommendations, or select a market for country-specific additions. You can also filter by HTA domain or generate a PICO framework.</p>
         
         <p style="margin-bottom: 12px;"><strong>Step 2: Evidence Generation Report</strong><br>
         The tool cross-references your profile against our embedded library of European HTA expectations. Review the recommendations grouped by domain and expand each requirement for explanatory notes. Enable Planning Mode here to record your evidence status, then continue to the planning page.</p>
@@ -1423,9 +1433,7 @@ function matchesAny(cellValue, userValues) {
 }
 
 function profileTargetsEU(profile) {
-  return (profile.countries || []).some(country =>
-    country.toLowerCase() === 'european union' || EU_MEMBER_STATES.has(country.toLowerCase())
-  );
+  return (profile.countries || []).some(country => EU_MEMBER_STATES.has(country.toLowerCase()));
 }
 
 function isEUHTARegulationResource(resource) {
@@ -1473,6 +1481,8 @@ function filterRequirements(profile) {
 
 function handleUKMarketSelection(input) {
   if (!input.checked) return;
+  const ukDetails = document.getElementById('uk-market-details');
+  if (ukDetails) ukDetails.open = true;
   const allUK = document.querySelector('#f-countries-grid input[data-uk-target="all"]');
   const ukRegions = document.querySelectorAll('#f-countries-grid input[data-uk-target="region"]');
   if (input.dataset.ukTarget === 'all') {
@@ -1480,6 +1490,13 @@ function handleUKMarketSelection(input) {
   } else if (input.dataset.ukTarget === 'region' && allUK) {
     allUK.checked = false;
   }
+}
+
+function toggleTargetMarketFilter(enabled) {
+  document.getElementById('target-market-options').style.display = enabled ? 'block' : 'none';
+  const ukDetails = document.getElementById('uk-market-details');
+  const hasUKTarget = Array.from(document.querySelectorAll('#f-countries-grid input[data-uk-target]:checked')).length > 0;
+  if (enabled && hasUKTarget && ukDetails) ukDetails.open = true;
 }
 
 function splitApplicabilityValues(value) {
@@ -1546,12 +1563,16 @@ function fillTestData() {
   handleAIChange('Yes');
   document.getElementById('f-autonomous').value = 'Yes';
   
+  const targetMarketFilter = document.getElementById('target-market-filter-enable');
+  targetMarketFilter.checked = true;
+  toggleTargetMarketFilter(true);
   const countryCheckboxes = document.querySelectorAll('#f-countries-grid input[type=checkbox]');
   countryCheckboxes.forEach(checkbox => { checkbox.checked = false; });
   ['Germany', 'France', 'United Kingdom'].forEach(country => {
     const checkbox = Array.from(countryCheckboxes).find(cb => cb.value === country);
     if (checkbox) checkbox.checked = true;
   });
+  document.getElementById('uk-market-details').open = true;
   
   const picoCheckbox = document.getElementById('pico-enable');
   picoCheckbox.checked = true;
@@ -1580,8 +1601,9 @@ function generateReport() {
     const ai = document.getElementById('f-ai').value;
     const autonomous = document.getElementById('f-autonomous').value;
     
+    const targetMarketEnabled = document.getElementById('target-market-filter-enable').checked;
     const countryCheckboxes = document.querySelectorAll('#f-countries-grid input[type=checkbox]:checked');
-    const countries = Array.from(countryCheckboxes).map(cb => cb.value);
+    const countries = targetMarketEnabled ? Array.from(countryCheckboxes).map(cb => cb.value) : [];
 
     if (!name || purposes.length === 0 || hwsw.length === 0 || !ai || !autonomous) {
       showError('profile-error', 'profile-error-msg', 'Please fill in all required fields, select at least one medical purpose, hardware/software type, AI status, and autonomy status. Target markets are optional.');
@@ -1661,6 +1683,8 @@ function savePlan() {
       enabled: document.getElementById('domain-filter-enable').checked,
       selectedDomains,
     },
+    targetMarketFilterEnabled: document.getElementById('target-market-filter-enable').checked,
+    targetMarketsSelected: Array.from(document.querySelectorAll('#f-countries-grid input[type="checkbox"]:checked')).map(cb => cb.value),
     userPico: { ...currentUserPico },
     picoEdit: currentUserPico?.enabled ? {
       enabled: document.getElementById('edit-pico-enable').checked,
@@ -1738,16 +1762,20 @@ async function loadSavedPlan(file) {
     const availableTargets = new Set(Array.from(document.querySelectorAll(targetSelector)).map(checkbox => checkbox.value));
     const restoredTargets = [];
     let targetMarketsChanged = false;
-    (Array.isArray(profile.countries) ? profile.countries : []).forEach(country => {
+    const savedTargetMarkets = Array.isArray(savedPlan.targetMarketsSelected)
+      ? savedPlan.targetMarketsSelected
+      : (Array.isArray(profile.countries) ? profile.countries : []);
+    const targetMarketFilterEnabled = typeof savedPlan.targetMarketFilterEnabled === 'boolean'
+      ? savedPlan.targetMarketFilterEnabled
+      : (Array.isArray(profile.countries) && profile.countries.length > 0);
+    document.getElementById('target-market-filter-enable').checked = targetMarketFilterEnabled;
+    toggleTargetMarketFilter(targetMarketFilterEnabled);
+    savedTargetMarkets.forEach(country => {
       if (availableTargets.has(country)) restoredTargets.push(country);
-      else if (EU_MEMBER_STATES.has(String(country).toLowerCase())) {
-        restoredTargets.push('European Union');
-        targetMarketsChanged = true;
-      } else {
-        targetMarketsChanged = true;
-      }
+      else targetMarketsChanged = true;
     });
     restoreCheckboxes(targetSelector, [...new Set(restoredTargets)]);
+    document.getElementById('uk-market-details').open = restoredTargets.some(country => ['United Kingdom', 'England', 'Scotland', 'Wales'].includes(country));
     if (!purposes.length || !hwsw.length) {
       throw new Error('The saved plan is missing a required medical purpose or technology type.');
     }
@@ -1916,7 +1944,7 @@ function renderReport(profile, results, userPico, excludedResults = []) {
   const hwswLabels = profile.hwsw.join(', ');
   const countryLabels = profile.countries.length
     ? profile.countries.map(country => country === 'European Union' ? 'EU-wide HTA/JCA resources' : country).join(', ')
-    : 'General recommendations only';
+    : 'No country-specific markets selected';
 
   document.getElementById('report-profile-summary').innerHTML = `
     <div class="profile-tag"><div class="tag-label">Medical purpose</div><div class="tag-value">${purposeLabels}</div></div>
@@ -3128,7 +3156,7 @@ async function exportResourcesPDF() {
   const countryMarkets = (currentProfile?.countries || []).map(country =>
     country === 'European Union' ? 'EU-wide HTA/JCA resources' : country
   );
-  const countryList = countryMarkets.length ? clean(countryMarkets.join(', ')) : 'General recommendations only';
+  const countryList = countryMarkets.length ? clean(countryMarkets.join(', ')) : 'No country-specific markets selected';
   doc.setTextColor(...NAVY); doc.setFontSize(9); doc.setFont('helvetica', 'bold');
   doc.text('Applicable resources', MARGIN, y);
   y += 5;
