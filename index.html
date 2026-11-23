@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ASSESS DHT Compass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -15,21 +15,22 @@
     --surface: #ffffff;
     --surface2: #f7f8fa;
     --border: #dde1e9;
-    --border2: #c8cdd8;
+    --border2: #8490a3;
     --navy: #162349;
     --navy-mid: #1e3264;
     --navy-light: #2a4480;
     --teal: #2bbfb0;
-    --teal-dark: #1fa89a;
+    --teal-dark: #126e65;
+    --teal-action-hover: #0f5c54;
     --teal-dim: rgba(43,191,176,0.10);
     --teal-dim2: rgba(43,191,176,0.18);
     --navy-dim: rgba(22,35,73,0.07);
     --text: #1a2540;
     --text2: #4a5568;
-    --text3: #8a96a8;
+    --text3: #626d80;
     --danger: #d93025;
-    --warning: #d97706;
-    --success: #2bbfb0;
+    --warning: #92400e;
+    --success: #166534;
     --domain-1: #162349;
     --domain-2: #2bbfb0;
     --domain-3: #1e7fc1;
@@ -63,6 +64,9 @@
     box-shadow: 0 2px 12px rgba(22,35,73,0.18);
   }
 
+  .skip-link { position: absolute; top: 8px; left: 12px; z-index: 20; padding: 10px 14px; transform: translateY(-160%); border-radius: 6px; background: var(--navy); color: white; font-weight: 700; text-decoration: none; }
+  .skip-link:focus { transform: translateY(0); }
+
   .logo { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; cursor: pointer; }
   .logo:hover { opacity: 0.9; }
   .logo:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
@@ -88,11 +92,16 @@
   }
 
   .header-right { display: flex; align-items: center; gap: 12px; }
+  .header-nav { display: flex; align-items: center; gap: 12px; }
+  .header-nav-button { background: transparent; border: 0; padding: 4px 2px; color: rgba(255,255,255,0.85); font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .header-nav-button:hover { color: white; }
+  .header-help-button { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; width: 30px; height: 30px; border-radius: 50%; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+  .header-help-button:hover { background: rgba(255,255,255,0.2); }
 
   .header-tag {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
-    color: rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.75);
     border: 1px solid rgba(255,255,255,0.15);
     padding: 3px 10px;
     border-radius: 20px;
@@ -112,7 +121,7 @@
 
   .eu-bar span {
     font-size: 11px;
-    color: rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.75);
     font-family: 'Source Sans 3', sans-serif;
   }
 
@@ -145,8 +154,8 @@
     color: var(--text3); transition: all 0.3s; flex-shrink: 0;
   }
 
-  .step-item.active .step-num { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-dim); }
-  .step-item.done .step-num { border-color: var(--teal); background: var(--teal); color: white; }
+  .step-item.active .step-num { border-color: var(--teal-dark); color: var(--teal-dark); background: var(--teal-dim); }
+  .step-item.done .step-num { border-color: var(--teal-dark); background: var(--teal-dark); color: white; }
 
   .step-label {
     font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
@@ -161,7 +170,7 @@
   /* SECTION HEADING */
   .section-head { margin-bottom: 26px; }
 
-  .section-head h2 {
+  .section-head h1, .section-head h2 {
     font-family: 'Outfit', sans-serif; font-size: 25px; font-weight: 700;
     color: var(--navy); letter-spacing: -0.3px; margin-bottom: 6px;
   }
@@ -177,7 +186,7 @@
 
   .card-title {
     font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 1.2px; color: var(--text3); margin-bottom: 18px;
+    text-transform: uppercase; letter-spacing: 1.2px; color: var(--text3); margin: 0 0 18px;
   }
 
   /* FORM */
@@ -186,6 +195,9 @@
   .form-field.full { grid-column: 1 / -1; }
 
   label { font-size: 12px; font-weight: 700; font-family: 'Outfit', sans-serif; text-transform: uppercase; letter-spacing: 0.7px; color: var(--navy); }
+  .field-group-label { font-size: 12px; font-weight: 700; font-family: 'Outfit', sans-serif; text-transform: uppercase; letter-spacing: 0.7px; color: var(--navy); }
+  .field-label-row { display: flex; align-items: center; gap: 5px; min-height: 36px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   label .req { color: var(--teal-dark); margin-left: 2px; }
   label .opt { color: var(--text3); font-weight: 400; font-size: 11px; text-transform: none; letter-spacing: 0; margin-left: 4px; }
 
@@ -194,7 +206,9 @@
     padding: 10px 14px; color: var(--text); font-family: 'Source Sans 3', sans-serif;
     font-size: 14px; transition: border-color 0.2s, box-shadow 0.2s; outline: none; width: 100%;
   }
-  input[type=text]:focus, select:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-dim); }
+  input[type=text]:focus, select:focus, textarea:focus { border-color: var(--teal-dark); box-shadow: 0 0 0 3px var(--teal-dim); }
+  :focus-visible { outline: 3px solid var(--navy-light); outline-offset: 2px; }
+  input[type=text]:focus-visible, select:focus-visible, textarea:focus-visible { outline-color: var(--teal-dark); }
 
   select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a96a8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
 
@@ -227,7 +241,7 @@
   }
 
   .country-checkbox:hover {
-    border-color: var(--teal);
+    border-color: var(--teal-dark);
     background: var(--teal-dim);
   }
 
@@ -235,7 +249,7 @@
     width: 18px;
     height: 18px;
     cursor: pointer;
-    accent-color: var(--teal);
+    accent-color: var(--teal-dark);
   }
 
   .country-checkbox input[type=checkbox]:checked + span {
@@ -245,8 +259,8 @@
 
   /* BUTTONS */
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 7px; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; border: none; transition: all 0.2s; }
-  .btn-primary { background: var(--teal); color: white; }
-  .btn-primary:hover { background: var(--teal-dark); box-shadow: 0 4px 14px rgba(43,191,176,0.35); transform: translateY(-1px); }
+  .btn-primary { background: var(--teal-dark); color: white; }
+  .btn-primary:hover { background: var(--teal-action-hover); box-shadow: 0 4px 14px rgba(43,191,176,0.35); transform: translateY(-1px); }
   .btn-secondary { background: var(--navy); color: white; }
   .btn-secondary:hover { background: var(--navy-mid); box-shadow: 0 4px 14px rgba(22,35,73,0.2); transform: translateY(-1px); }
   .btn-blue { background: var(--navy); color: white; }
@@ -266,13 +280,13 @@
   /* REPORT */
   .report-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; gap: 20px; flex-wrap: wrap; }
   .report-meta { flex: 1; }
-  .report-meta h2 { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 700; color: var(--navy); letter-spacing: -0.3px; margin-bottom: 4px; }
+  .report-meta h1, .report-meta h2 { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 700; color: var(--navy); letter-spacing: -0.3px; margin-bottom: 4px; }
   .report-meta .subtitle { color: var(--text2); font-size: 14px; }
   .report-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
   .profile-summary { background: var(--navy); border-radius: 10px; padding: 18px 22px; margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 24px; }
   .profile-tag { display: flex; flex-direction: column; gap: 4px; }
-  .profile-tag .tag-label { font-size: 10px; font-weight: 700; font-family: 'Outfit', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.4); }
+  .profile-tag .tag-label { font-size: 10px; font-weight: 700; font-family: 'Outfit', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.75); }
   .profile-tag .tag-value { font-size: 13px; color: #fff; font-weight: 500; }
 
   .stats-row { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
@@ -287,7 +301,7 @@
   .pico-row:last-child { border-bottom: none; padding-bottom: 0; }
   .pico-row:first-child { padding-top: 0; }
   .pico-badge { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 800; color: white; margin-top: 2px; }
-  .pico-badge.intervention { background: var(--teal); }
+  .pico-badge.intervention { background: var(--teal-dark); }
   .pico-body { flex: 1; min-width: 0; }
   .pico-label { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text2); margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
   .pico-generated-tag { font-size: 10px; font-weight: 600; background: var(--teal-dim); color: var(--teal-dark); padding: 2px 7px; border-radius: 10px; text-transform: none; letter-spacing: 0; }
@@ -302,10 +316,9 @@
   .pico-row:nth-child(4) { animation-delay: 0.35s; }
 
   .domain-section { margin-bottom: 12px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(22,35,73,0.05); }
-  .domain-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: var(--surface); cursor: pointer; transition: background 0.2s; user-select: none; }
+  .domain-header { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 20px; background: var(--surface); border: 0; color: inherit; text-align: left; font: inherit; cursor: pointer; transition: background 0.2s; user-select: none; }
   .domain-header:hover { background: var(--surface2); }
-  .req-item.expandable { cursor: pointer; }
-  .req-item:not(.expandable) { cursor: default; }
+  .req-item { cursor: default; }
   .domain-toggle-label { font-size: 12px; font-weight: 600; color: var(--teal-dark); font-family: 'Outfit', sans-serif; letter-spacing: 0.3px; }
   .domain-left { display: flex; align-items: center; gap: 12px; }
   .domain-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
@@ -320,14 +333,13 @@
 
   .req-item { border-bottom: 1px solid var(--border); }
   .req-item:last-child { border-bottom: none; }
-  .req-summary { padding: 15px 20px; display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
-  .req-summary:hover { background: var(--surface2); }
+  .req-summary { padding: 15px 20px; display: flex; align-items: flex-start; gap: 12px; cursor: default; }
   .req-index { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--text3); padding: 2px 7px; border: 1px solid var(--border2); border-radius: 4px; flex-shrink: 0; margin-top: 1px; background: var(--surface2); }
   .req-text { font-size: 14px; line-height: 1.5; color: var(--text); flex: 1; }
   .req-expand { width: 34px; height: 34px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border2); border-radius: 50%; background: var(--surface2); color: var(--navy); font-family: 'Outfit', sans-serif; font-size: 25px; font-weight: 400; line-height: 1; cursor: pointer; transition: background 0.2s, border-color 0.2s, color 0.2s; }
-  .req-expand:hover { background: var(--teal-dim); border-color: var(--teal); color: var(--teal-dark); }
+  .req-expand:hover { background: var(--teal-dim); border-color: var(--teal-dark); color: var(--teal-dark); }
   .req-expand-placeholder { width: 34px; height: 34px; flex-shrink: 0; }
-  .req-item.open .req-expand { color: var(--teal-dark); background: var(--teal-dim); border-color: var(--teal); }
+  .req-item.open .req-expand { color: var(--teal-dark); background: var(--teal-dim); border-color: var(--teal-dark); }
   .req-detail { display: none; padding: 4px 20px 16px 52px; }
   .req-item.open .req-detail { display: block; }
   .req-detail-box { background: var(--surface2); border: 1px solid var(--border); border-left: 3px solid var(--teal); border-radius: 7px; padding: 14px 16px; }
@@ -357,8 +369,8 @@
 
   /* FOOTER */
   footer { background: var(--navy); padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 60px; }
-  footer p { font-size: 11px; color: rgba(255,255,255,0.35); line-height: 1.6; max-width: 600px; }
-  footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  footer p { font-size: 11px; color: rgba(255,255,255,0.75); line-height: 1.6; max-width: 600px; }
+  footer a { color: rgba(255,255,255,0.85); text-decoration: underline; text-underline-offset: 2px; }
   footer a:hover { color: var(--teal); }
 
   .page { display: none; animation: fadeIn 0.3s ease; }
@@ -367,11 +379,13 @@
   @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
   /* TOOLTIPS */
-  .tooltip-wrap { position: relative; display: inline-flex; align-items: center; }
-  .tooltip-icon { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: var(--text3); color: white; font-size: 10px; font-weight: 700; cursor: help; margin-left: 5px; flex-shrink: 0; font-family: 'Outfit', sans-serif; }
+  .tooltip-wrap { position: relative; display: inline-block; }
+  .tooltip-icon::-webkit-details-marker { display: none; }
+  .tooltip-icon { list-style: none; }
+  .tooltip-icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: var(--navy); color: white; font-size: 12px; font-weight: 700; cursor: help; flex-shrink: 0; font-family: 'Outfit', sans-serif; }
   .tooltip-box { display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--navy); color: white; font-size: 12px; line-height: 1.6; padding: 12px 14px; border-radius: 6px; width: 320px; z-index: 100; font-family: 'Source Sans 3', sans-serif; font-weight: 400; pointer-events: none; text-transform: none; letter-spacing: 0; }
   .tooltip-box::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--navy); }
-  .tooltip-wrap:hover .tooltip-box { display: block; }
+  .tooltip-wrap:hover .tooltip-box, .tooltip-wrap[open] .tooltip-box { display: block; }
 
   /* INTRO MODAL */
   .modal-overlay {
@@ -381,6 +395,7 @@
     padding: 20px; opacity: 0; transition: opacity 0.3s ease;
   }
   .modal-overlay.show { display: flex; opacity: 1; }
+  body.modal-open { overflow: hidden; }
   
   .modal-content {
     background: var(--surface); width: 100%; max-width: 640px;
@@ -421,21 +436,22 @@
   .sa-stat-label { font-size: 13px; font-weight: 400; }
 
   .sa-export-option { display: block; cursor: pointer; }
-  .sa-export-option input { display: none; }
+  .sa-export-option input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .sa-export-option input:focus-visible + .sa-export-label { outline: 3px solid var(--navy-light); outline-offset: 2px; }
   .sa-export-label { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface); border: 2px solid var(--border2); border-radius: 8px; transition: border-color 0.15s, background 0.15s; }
-  .sa-export-option input:checked + .sa-export-label { border-color: var(--teal); background: var(--teal-dim); }
-  .sa-export-option:hover .sa-export-label { border-color: var(--teal); }
+  .sa-export-option input:checked + .sa-export-label { border-color: var(--teal-dark); background: var(--teal-dim); }
+  .sa-export-option:hover .sa-export-label { border-color: var(--teal-dark); }
   .common-tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 12px; background: var(--teal-dim); border: 1px solid rgba(43,191,176,0.35); color: var(--teal-dark); font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.2px; white-space: nowrap; }
   .pico-editor-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
   .pico-editor-header .card-title { margin-bottom: 0; }
   .pico-edit-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid rgba(43,191,176,0.4); border-radius: 7px; background: var(--teal-dim); color: var(--teal-dark); font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; text-transform: none; letter-spacing: 0; cursor: pointer; white-space: nowrap; }
-  .pico-edit-toggle input { width: 17px; height: 17px; margin: 0; accent-color: var(--teal); cursor: pointer; }
+  .pico-edit-toggle input { width: 17px; height: 17px; margin: 0; accent-color: var(--teal-dark); cursor: pointer; }
   .uk-market-details { grid-column: 1 / -1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); }
   .uk-market-details summary { color: var(--navy); cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; }
   .pdf-options { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 12px; }
   .pdf-options summary { cursor: pointer; color: var(--navy); font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; }
   .pdf-options[open] summary { margin-bottom: 14px; }
-  #export-panel { background: linear-gradient(130deg, #fff 0%, #f0fbfa 100%); border: 2px solid var(--teal); box-shadow: 0 8px 24px rgba(22,35,73,0.1); }
+  #export-panel { background: linear-gradient(130deg, #fff 0%, #f0fbfa 100%); border: 2px solid var(--teal-dark); box-shadow: 0 8px 24px rgba(22,35,73,0.1); }
   #export-panel .card-title { margin-bottom: 7px; color: var(--navy); font-size: 25px; font-weight: 700; text-transform: none; letter-spacing: -0.3px; }
   .export-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
   .export-panel-download { flex-shrink: 0; padding: 12px 18px; font-size: 14px; font-weight: 700; }
@@ -459,19 +475,19 @@
   .sa-domain { margin-bottom: 16px; }
   .sa-domain-header { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text2); padding: 8px 0 6px 0; border-bottom: 2px solid var(--border2); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
   .sa-rec { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border2); border-radius: 8px; margin-bottom: 6px; transition: border-color 0.15s; }
-  .sa-rec:hover { border-color: var(--teal); }
-  .sa-rec.status-met { border-left: 3px solid #16a34a; }
-  .sa-rec.status-query { border-left: 3px solid #d97706; }
-  .sa-rec.status-not-met { border-left: 3px solid #dc2626; }
+  .sa-rec:hover { border-color: var(--teal-dark); }
+  .sa-rec.status-met { border-left: 3px solid #166534; }
+  .sa-rec.status-query { border-left: 3px solid #92400e; }
+  .sa-rec.status-not-met { border-left: 3px solid #b91c1c; }
   .sa-rec-content { flex: 1; min-width: 0; }
   .sa-rec-id { font-size: 11px; font-weight: 700; color: var(--text3); font-family: 'Outfit', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
   .sa-rec-text { font-size: 13px; color: var(--text); line-height: 1.6; }
   .sa-buttons { display: flex; gap: 6px; flex-shrink: 0; margin-top: 2px; }
   .sa-btn { width: auto; min-width: 100px; height: 32px; padding: 0 8px; border-radius: 6px; border: 2px solid var(--border2); background: var(--surface2); cursor: pointer; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.15s; color: var(--text3); white-space: nowrap; }
   .sa-btn:hover { border-color: currentColor; }
-  .sa-btn.active-met { background: #dcfce7; border-color: #16a34a; color: #16a34a; }
-  .sa-btn.active-query { background: #fef9c3; border-color: #d97706; color: #d97706; }
-  .sa-btn.active-notmet { background: #fee2e2; border-color: #dc2626; color: #dc2626; }
+  .sa-btn.active-met { background: #dcfce7; border-color: #166534; color: #166534; }
+  .sa-btn.active-query { background: #fef9c3; border-color: #92400e; color: #92400e; }
+  .sa-btn.active-notmet { background: #fee2e2; border-color: #b91c1c; color: #b91c1c; }
 
   /* RETURN TO TOP */
   #return-to-top {
@@ -482,7 +498,7 @@
     box-shadow: 0 4px 12px rgba(22,35,73,0.25); transition: opacity 0.2s, transform 0.2s, background 0.2s;
     font-family: 'Outfit', sans-serif; font-weight: 700;
   }
-  #return-to-top:hover { background: var(--teal); transform: translateY(-2px); }
+  #return-to-top:hover { background: var(--teal-dark); transform: translateY(-2px); }
   #return-to-top.visible { display: flex; }
 
   @media (max-width: 680px) {
@@ -500,16 +516,19 @@
     .plan-sticky-buttons .btn { flex: 1; justify-content: center; padding: 10px; }
     .domain-progress { white-space: normal; text-align: right; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
 </style>
 </head>
 <body>
 
 <!-- WELCOME / HELP MODAL -->
-<div class="modal-overlay" id="intro-modal">
-  <div class="modal-content">
+<div class="modal-overlay" id="intro-modal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="intro-modal-title" tabindex="-1">
     <div class="modal-header">
-      <h2>Welcome to ASSESS DHT Compass</h2>
-      <button class="modal-close" onclick="closeIntroModal()" title="Close">×</button>
+      <h2 id="intro-modal-title">Welcome to ASSESS DHT Compass</h2>
+      <button class="modal-close" onclick="closeIntroModal()" aria-label="Close welcome dialog">×</button>
     </div>
     <div class="modal-body">
       <h3>What is this tool?</h3>
@@ -563,11 +582,11 @@
 </div>
 
 <!-- PLANNING MODE MODAL -->
-<div class="modal-overlay" id="planning-modal">
-  <div class="modal-content">
+<div class="modal-overlay" id="planning-modal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="planning-modal-title" tabindex="-1">
     <div class="modal-header">
-      <h2>About Evidence Planning Mode</h2>
-      <button class="modal-close" onclick="closePlanningModal()" title="Close">×</button>
+      <h2 id="planning-modal-title">About Evidence Planning Mode</h2>
+      <button class="modal-close" onclick="closePlanningModal()" aria-label="Close Planning Mode help dialog">×</button>
     </div>
     <div class="modal-body">
       <h3>How it works</h3>
@@ -577,7 +596,7 @@
         <li><strong>Uncertain (?):</strong> You are unsure whether your current evidence meets the standard, or need to consult your team.</li>
         <li><strong>Outstanding (✗):</strong> You have not yet generated this evidence and need to add it to your roadmap.</li>
       </ul>
-      <p>After scoring recommendations, click <strong>"Review & Export Plan →"</strong> to filter and review the plan, finalise your PICO statement if needed, and download a targeted PDF. Progress ratings are held only in the current page and are lost on refresh.</p>
+      <p>After scoring recommendations, click <strong>"Review &amp; Export Plan →"</strong> to filter and review the plan, finalise your PICO statement if needed, and download a targeted PDF. Progress ratings are held only in the current page and are lost on refresh.</p>
     </div>
     <div class="modal-footer">
       <button class="btn btn-primary" onclick="closePlanningModal()">Got it</button>
@@ -586,6 +605,7 @@
 </div>
 
 <header>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <a class="logo" href="#page-1" onclick="event.preventDefault(); goToPage(1)" aria-label="ASSESS DHT Compass home">
     <img class="logo-img" src="https://assess-dht.eu/wp-content/uploads/Logo-Assess-DHT-RGB_horizontal-DARK-BACKGROUND.svg" alt="ASSESS DHT" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex'">
     <div id="logo-fallback" style="display:none;align-items:center;gap:8px;font-family:'Outfit',sans-serif;font-weight:800;font-size:18px;color:white;letter-spacing:-0.3px">
@@ -597,9 +617,11 @@
     </div>
   </a>
   <div class="header-right">
-    <button onclick="goToPage('user-guide')" style="background: transparent; border: none; color: rgba(255,255,255,0.8); font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">User Guide</button>
-    <button onclick="goToPage('acknowledgements')" style="background: transparent; border: none; color: rgba(255,255,255,0.8); font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='rgba(255,255,255,0.8)'">Acknowledgements</button>
-    <button onclick="openIntroModal()" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; width: 26px; height: 26px; border-radius: 50%; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'" title="About this tool">?</button>
+    <nav class="header-nav" aria-label="Main navigation">
+      <button class="header-nav-button" onclick="goToPage('user-guide')">User Guide</button>
+      <button class="header-nav-button" onclick="goToPage('acknowledgements')">Acknowledgements</button>
+    </nav>
+    <button class="header-help-button" onclick="openIntroModal()" aria-label="About this tool" title="About this tool">?</button>
     <div class="header-tag">v2.1</div>
   </div>
 </header>
@@ -607,20 +629,20 @@
   <span>Funded by the European Union's Horizon Europe Programme · Grant Agreement No. 101137347</span>
 </div>
 
-<main>
+<main id="main-content" tabindex="-1">
   <!-- STEP PROGRESS BAR -->
-  <div class="step-bar">
-    <div class="step-item active" id="step-ind-1">
+  <div class="step-bar" role="list" aria-label="Workflow progress">
+    <div class="step-item active" id="step-ind-1" role="listitem" aria-current="step">
       <div class="step-num">1</div>
       <div class="step-label">Technology Profile</div>
     </div>
-    <div class="step-connector"></div>
-    <div class="step-item" id="step-ind-2">
+    <div class="step-connector" aria-hidden="true"></div>
+    <div class="step-item" id="step-ind-2" role="listitem">
       <div class="step-num">2</div>
       <div class="step-label">Evidence Generation Report</div>
     </div>
-    <div class="step-connector"></div>
-    <div class="step-item" id="step-ind-3">
+    <div class="step-connector" aria-hidden="true"></div>
+    <div class="step-item" id="step-ind-3" role="listitem">
       <div class="step-num">3</div>
       <div class="step-label">Evidence Planning</div>
     </div>
@@ -629,7 +651,7 @@
   <!-- ===== PAGE 1: TECHNOLOGY PROFILE ===== -->
   <div class="page active" id="page-1">
     <div class="section-head">
-      <h2>Technology Profile</h2>
+      <h1 tabindex="-1">Technology Profile</h1>
       <p>Tell us about your digital health technology and its medical purpose. This information determines which evidence recommendations apply to you.</p>
       <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px;">
         <button class="btn btn-ghost" onclick="fillTestData()">⚡ Fill with test data</button>
@@ -639,103 +661,103 @@
     </div>
 
     <div class="card">
-      <div class="card-title">General Information</div>
+      <h2 class="card-title">General Information</h2>
       <div class="form-grid">
         <div class="form-field full">
-          <label>Technology Name <span class="req">*</span></label>
-          <input type="text" id="f-name" placeholder="e.g. CardioScan AI Diagnostic Assistant" autocomplete="off">
+          <label for="f-name">Technology Name <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+          <input type="text" id="f-name" required autocomplete="off" placeholder="e.g. CardioScan AI Diagnostic Assistant">
         </div>
         <div class="form-field full">
-          <label>Developer / Organisation <span class="opt">(optional)</span></label>
+          <label for="f-org">Developer / Organisation <span class="opt">(optional)</span></label>
           <input type="text" id="f-org" placeholder="e.g. MedTech Solutions Ltd" autocomplete="off">
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">Technology Characteristics</div>
+      <h2 class="card-title">Technology Characteristics</h2>
       <div class="form-grid">
-        <div class="form-field">
-          <label>Medical Purpose <span class="req">*</span></label>
+        <div class="form-field" role="group" aria-labelledby="purpose-group-label" aria-describedby="purpose-group-hint" aria-required="true">
+          <div id="purpose-group-label" class="field-group-label">Medical Purpose <span class="req" aria-hidden="true">*</span><span class="sr-only">(required; select one or more)</span></div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px;">
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px; background: var(--surface2); border-radius: 6px; border: 1px solid var(--border2);">
-              <input type="checkbox" name="purpose" value="Diagnostic" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal);">
+              <input type="checkbox" name="purpose" value="Diagnostic" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal-dark);">
               <span style="font-size: 14px;">Diagnosis</span>
             </label>
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px; background: var(--surface2); border-radius: 6px; border: 1px solid var(--border2);">
-              <input type="checkbox" name="purpose" value="Monitoring" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal);">
+              <input type="checkbox" name="purpose" value="Monitoring" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal-dark);">
               <span style="font-size: 14px;">Monitoring</span>
             </label>
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px; background: var(--surface2); border-radius: 6px; border: 1px solid var(--border2);">
-              <input type="checkbox" name="purpose" value="Treatment" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal);">
+              <input type="checkbox" name="purpose" value="Treatment" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal-dark);">
               <span style="font-size: 14px;">Treatment</span>
             </label>
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px; background: var(--surface2); border-radius: 6px; border: 1px solid var(--border2);">
-              <input type="checkbox" name="purpose" value="Prevention" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal);">
+              <input type="checkbox" name="purpose" value="Prevention" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal-dark);">
               <span style="font-size: 14px;">Prevention</span>
             </label>
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px; background: var(--surface2); border-radius: 6px; border: 1px solid var(--border2);">
-              <input type="checkbox" name="purpose" value="Prognosis" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal);">
+              <input type="checkbox" name="purpose" value="Prognosis" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal-dark);">
               <span style="font-size: 14px;">Prognosis</span>
             </label>
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px; background: var(--surface2); border-radius: 6px; border: 1px solid var(--border2);">
-              <input type="checkbox" name="purpose" value="Disability alleviation" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal);">
+              <input type="checkbox" name="purpose" value="Disability alleviation" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal-dark);">
               <span style="font-size: 14px;">Disability Alleviation</span>
             </label>
           </div>
-          <div class="field-hint">Select all that apply</div>
+          <div class="field-hint" id="purpose-group-hint">Select all that apply</div>
         </div>
-        <div class="form-field">
-          <label>Technology Type <span class="req">*</span></label>
+        <div class="form-field" role="group" aria-labelledby="technology-type-group-label" aria-describedby="technology-type-group-hint" aria-required="true">
+          <div id="technology-type-group-label" class="field-group-label">Technology Type <span class="req" aria-hidden="true">*</span><span class="sr-only">(required; select one or more)</span></div>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 8px;">
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px; background: var(--surface2); border-radius: 6px; border: 1px solid var(--border2);">
-              <input type="checkbox" name="hwsw" value="Hardware" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal);">
+              <input type="checkbox" name="hwsw" value="Hardware" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal-dark);">
               <span style="font-size: 14px;">Hardware</span>
             </label>
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px; background: var(--surface2); border-radius: 6px; border: 1px solid var(--border2);">
-              <input type="checkbox" name="hwsw" value="Software" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal);">
+              <input type="checkbox" name="hwsw" value="Software" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal-dark);">
               <span style="font-size: 14px;">Software</span>
             </label>
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px; background: var(--surface2); border-radius: 6px; border: 1px solid var(--border2);">
-              <input type="checkbox" name="hwsw" value="Implantable" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal);">
+              <input type="checkbox" name="hwsw" value="Implantable" style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal-dark);">
               <span style="font-size: 14px;">Implantable</span>
             </label>
           </div>
-          <div class="field-hint">Select all that apply (e.g., hardware + software, or implantable device)</div>
+          <div class="field-hint" id="technology-type-group-hint">Select all that apply (e.g., hardware + software, or implantable device)</div>
         </div>
         <div class="form-field">
-          <label style="min-height: 36px;">
-            Does the technology use AI? <span class="req">*</span>
-            <span class="tooltip-wrap">
-              <span class="tooltip-icon">i</span>
-              <span class="tooltip-box">
+          <div class="field-label-row">
+            <label for="f-ai">Does the technology use AI? <span class="req" aria-hidden="true">*</span></label>
+            <details class="tooltip-wrap">
+              <summary class="tooltip-icon" aria-label="Help with AI definitions">i</summary>
+              <div class="tooltip-box">
                 <span style="display:block; margin-bottom:8px;"><strong style="color:rgba(255,255,255,0.9);">Artificial intelligence (AI)</strong> refers to software that uses computational methods to perform tasks that typically require human intelligence, such as pattern recognition, classification, or prediction.</span>
                 <span style="display:block; margin-bottom:8px;"><strong style="color:rgba(255,255,255,0.9);">Machine learning (ML)</strong> is a subset of AI in which a system learns from data to improve its performance without being explicitly programmed for each task.</span>
                 <span style="display:block;"><strong style="color:rgba(255,255,255,0.9);">Rule-based systems</strong> follow explicitly programmed logic — such as fixed thresholds, decision trees, or clinical algorithms — rather than learning from data. They produce the same output for the same input every time, with no adaptation over time.</span>
-              </span>
-            </span>
-          </label>
-          <select id="f-ai" onchange="handleAIChange(this.value)">
+              </div>
+            </details>
+          </div>
+          <select id="f-ai" required onchange="handleAIChange(this.value)">
             <option value="">— Select —</option>
             <option value="Yes">Yes — AI / ML functionality present</option>
             <option value="No">No — Rule-based / no AI</option>
           </select>
-          <div id="ai-definitions" style="margin-top: 10px; font-size: 13px; color: var(--text2); line-height: 1.7; padding: 12px 14px; background: var(--surface2); border-radius: 6px; border-left: 3px solid var(--navy-light); display: none;">
+          <div id="ai-definitions" role="region" aria-label="AI definitions" aria-live="polite" style="margin-top: 10px; font-size: 13px; color: var(--text2); line-height: 1.7; padding: 12px 14px; background: var(--surface2); border-radius: 6px; border-left: 3px solid var(--navy-light); display: none;">
             <strong style="color: var(--navy);">Artificial Intelligence (AI)</strong> refers to software that uses computational methods — including machine learning — to perform tasks that typically require human intelligence, such as pattern recognition, classification, or prediction. <strong style="color: var(--navy);">Machine Learning (ML)</strong> is a subset of AI in which a system learns from data to improve its performance without being explicitly programmed for each task.
           </div>
-          <div id="rule-based-hint" style="margin-top: 10px; font-size: 13px; color: var(--text2); line-height: 1.6; padding: 10px 14px; background: var(--surface2); border-radius: 6px; border-left: 3px solid var(--navy-light); display: none;">
+          <div id="rule-based-hint" role="region" aria-label="Rule-based system explanation" aria-live="polite" style="margin-top: 10px; font-size: 13px; color: var(--text2); line-height: 1.6; padding: 10px 14px; background: var(--surface2); border-radius: 6px; border-left: 3px solid var(--navy-light); display: none;">
             A <strong style="color: var(--navy);">rule-based system</strong> follows explicitly programmed logic — such as fixed thresholds, decision trees, or clinical algorithms — rather than learning from data. It produces the same output for the same input every time, with no adaptation over time.
           </div>
         </div>
         <div class="form-field">
-          <label style="min-height: 36px;">
-            Does the technology perform autonomous functions? <span class="req">*</span>
-            <span class="tooltip-wrap">
-              <span class="tooltip-icon">i</span>
-              <span class="tooltip-box">An <strong style="color:rgba(255,255,255,0.9);">autonomous function</strong> is one in which the system makes a clinical or operational decision and acts on it without requiring human review or approval at that point. This is distinct from decision-support tools, where a clinician reviews and acts on the system's output. Examples of autonomous functions include automated alert dispatch, autonomous image triage, or self-adjusting treatment delivery.</span>
-            </span>
-          </label>
-          <select id="f-autonomous">
+          <div class="field-label-row">
+            <label for="f-autonomous">Does the technology perform autonomous functions? <span class="req" aria-hidden="true">*</span></label>
+            <details class="tooltip-wrap">
+              <summary class="tooltip-icon" aria-label="Help with autonomous functions">i</summary>
+              <div class="tooltip-box">An <strong style="color:rgba(255,255,255,0.9);">autonomous function</strong> is one in which the system makes a clinical or operational decision and acts on it without requiring human review or approval at that point. This is distinct from decision-support tools, where a clinician reviews and acts on the system's output. Examples include automated alert dispatch, autonomous image triage, or self-adjusting treatment delivery.</div>
+            </details>
+          </div>
+          <select id="f-autonomous" required>
             <option value="">— Select —</option>
             <option value="Yes">Yes — Autonomous decision-making or actions</option>
             <option value="No">No — Requires human oversight for decisions</option>
@@ -745,17 +767,17 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Target Markets</div>
+      <h2 class="card-title">Target Markets</h2>
       <div style="display:flex; align-items:flex-start; gap:12px; margin-bottom:8px;">
-        <input type="checkbox" id="target-market-filter-enable" onchange="toggleTargetMarketFilter(this.checked)" style="width:18px; height:18px; margin-top:2px; flex-shrink:0; accent-color:var(--teal); cursor:pointer;">
+        <input type="checkbox" id="target-market-filter-enable" aria-controls="target-market-options" aria-expanded="false" onchange="toggleTargetMarketFilter(this.checked)" style="width:18px; height:18px; margin-top:2px; flex-shrink:0; accent-color:var(--teal-dark); cursor:pointer;">
         <label for="target-market-filter-enable" style="cursor:pointer; margin:0; font-size:15px; font-weight:600; text-transform:none; letter-spacing:0; color:var(--navy);">Filter by target market (optional)</label>
       </div>
         <p style="font-size:13px; color:var(--text2); line-height:1.5; margin:0 0 8px 30px;">When this is off, all general recommendations and general EU resources are shown. Select a market to add local requirements and resources; selecting an EU country also includes EU-wide HTA/JCA resources.</p>
         <div id="target-market-options" style="display:none; margin:16px 0 0 30px;">
           <div class="form-field">
-            <label>Select markets where you plan to submit or are active</label>
-            <div class="field-hint" style="margin: 0 0 12px; line-height: 1.5;">General recommendations remain included; selected markets add local requirements and resources.</div>
-        <div class="country-grid" id="f-countries-grid">
+            <div id="market-country-group-label" class="field-group-label">Select markets where you plan to submit or are active</div>
+            <div class="field-hint" id="market-country-group-hint" style="margin: 0 0 12px; line-height: 1.5;">General recommendations remain included; selected markets add local requirements and resources.</div>
+        <div class="country-grid" id="f-countries-grid" role="group" aria-labelledby="market-country-group-label" aria-describedby="market-country-group-hint">
           <div style="grid-column: 1 / -1; font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text3); margin-top: 8px;">Countries with specific requirements or resources</div>
           <label class="country-checkbox"><input type="checkbox" value="Belgium"> <span>Belgium</span></label>
           <label class="country-checkbox"><input type="checkbox" value="Finland"> <span>Finland</span></label>
@@ -781,7 +803,7 @@
 
     <div class="card" style="background: var(--surface2); border-color: var(--border2);">
       <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-        <input type="checkbox" id="domain-filter-enable" style="width: 20px; height: 20px; cursor: pointer; accent-color: var(--teal);">
+        <input type="checkbox" id="domain-filter-enable" aria-controls="domain-checkboxes" aria-expanded="false" style="width: 20px; height: 20px; cursor: pointer; accent-color: var(--teal-dark);">
         <label for="domain-filter-enable" style="cursor: pointer; margin: 0; font-size: 15px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--navy);">
           Filter by specific HTA domains (optional)
         </label>
@@ -796,7 +818,7 @@
 
     <div class="card" style="background: var(--teal-dim); border-color: rgba(43,191,176,0.3);">
       <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-        <input type="checkbox" id="pico-enable" style="width: 20px; height: 20px; cursor: pointer; accent-color: var(--teal);">
+        <input type="checkbox" id="pico-enable" aria-controls="pico-inputs pico-section pico-card" aria-expanded="false" style="width: 20px; height: 20px; cursor: pointer; accent-color: var(--teal-dark);">
         <label for="pico-enable" style="cursor: pointer; margin: 0; font-size: 15px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--navy);">
           Generate a PICO framework for my evidence generation plan
         </label>
@@ -807,30 +829,30 @@
     </div>
 
     <div class="card" id="pico-inputs" style="display: none;">
-      <div class="card-title">PICO Framework Details</div>
+      <h2 class="card-title">PICO Framework Details</h2>
       <p style="font-size: 13px; color: var(--text2); margin-bottom: 18px; line-height: 1.6;">
         Provide details to generate a research-ready PICO statement. Your technology name will be automatically included as the Intervention.
       </p>
       
       <div class="form-grid">
         <div class="form-field full">
-          <label>Who are the intended users/patients?</label>
+          <label for="pico-population">Who are the intended users/patients?</label>
           <input type="text" id="pico-population" placeholder="e.g. Adults aged 40-75 with newly diagnosed type 2 diabetes in primary care" autocomplete="off">
           <div class="field-hint">Be specific about age, condition, clinical setting, and any inclusion/exclusion criteria</div>
         </div>
 
         <div class="form-field full">
-          <label>What condition or clinical indication does your technology target?</label>
+          <label for="pico-problem">What condition or clinical indication does your technology target?</label>
           <input type="text" id="pico-problem" placeholder="e.g. coronary artery stenosis, type 2 diabetes, atrial fibrillation" autocomplete="off">
           <div class="field-hint">Enter the clinical condition or disease area — keep it concise (e.g. 'heart failure' not 'difficulty pumping blood')</div>
         </div>
 
         <div class="form-field full">
-          <label>What is the current standard of care?</label>
+          <label for="pico-comparator">What is the current standard of care?</label>
           <input type="text" id="pico-comparator" placeholder="e.g. Standard diabetes care pathway with quarterly GP reviews" autocomplete="off">
           <div class="field-hint">What is the usual care or standard approach for this population?</div>
           <div style="margin-top: 10px;">
-            <button type="button" onclick="toggleComparatorHelp(this)" style="background: none; border: none; padding: 0; font-size: 13px; color: var(--teal-dark); cursor: pointer; font-family: 'Source Sans 3', sans-serif; display: flex; align-items: center; gap: 5px;">
+            <button type="button" aria-expanded="false" aria-controls="comparator-help" onclick="toggleComparatorHelp(this)" style="background: none; border: none; padding: 0; font-size: 13px; color: var(--teal-dark); cursor: pointer; font-family: 'Source Sans 3', sans-serif; display: flex; align-items: center; gap: 5px;">
               <span style="font-size: 11px;">▶</span>
               <span>Not sure what to enter?</span>
             </button>
@@ -841,18 +863,18 @@
         </div>
 
         <div class="form-field full">
-          <label>What will you measure to demonstrate benefit?</label>
+          <label for="pico-outcomes">What will you measure to demonstrate benefit?</label>
           <textarea id="pico-outcomes" rows="3" placeholder="e.g. HbA1c reduction at 6 months, time to glycaemic control, patient activation (PAM score), healthcare utilisation" style="resize: vertical;"></textarea>
           <div class="field-hint">
             List primary and key secondary outcomes. Need help? See the 
-            <a href="https://www.comet-initiative.org/Studies/Search" target="_blank" style="color: var(--teal-dark); text-decoration: underline;">COMET Initiative</a> 
+            <a href="https://www.comet-initiative.org/Studies/Search" target="_blank" rel="noopener noreferrer" style="color: var(--teal-dark); text-decoration: underline;">COMET Initiative<span class="sr-only"> (opens in a new tab)</span></a>
             for core outcome sets relevant to your condition.
           </div>
         </div>
       </div>
     </div>
 
-    <div class="alert error" id="profile-error">
+      <div class="alert error" id="profile-error" role="alert" aria-live="assertive" aria-atomic="true">
       <span>⚠</span> <span id="profile-error-msg">Please fill in all required fields.</span>
     </div>
 
@@ -865,12 +887,12 @@
   <div class="page" id="page-2">
     <div class="report-header">
       <div class="report-meta">
-        <h2 id="report-tech-name">Evidence Generation Report</h2>
+        <h1 id="report-tech-name" tabindex="-1">Evidence Generation Report</h1>
         <div class="subtitle" id="report-subtitle">Generated <span id="report-date"></span></div>
       </div>
       <div class="report-actions">
         <button class="btn btn-ghost" onclick="goToPage(1)">← Edit Profile</button>
-        <button class="btn btn-secondary" id="toggle-all-btn" onclick="toggleAll()">Expand All</button>
+        <button class="btn btn-secondary" id="toggle-all-btn" aria-expanded="false" aria-controls="report-domains" onclick="toggleAll()">Expand All</button>
         <button class="btn btn-primary" onclick="goToSelfAssess()">Review & Export Plan →</button>
       </div>
     </div>
@@ -881,7 +903,7 @@
         <div style="padding:16px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.1);">
           <div style="display:flex;align-items:center;gap:10px;">
             <span style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:white;letter-spacing:0.5px;">PICO FRAMEWORK</span>
-            <span id="pico-status-badge" style="font-size:11px;font-family:'IBM Plex Mono',monospace;padding:2px 8px;border-radius:20px;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.5);">Auto-generated</span>
+            <span id="pico-status-badge" style="font-size:11px;font-family:'IBM Plex Mono',monospace;padding:2px 8px;border-radius:20px;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.8);">Auto-generated</span>
           </div>
           <button class="btn btn-ghost" onclick="regeneratePico()" id="pico-regen-btn" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.6);font-size:12px;padding:6px 14px;" title="Regenerate PICO">↺ Regenerate</button>
         </div>
@@ -898,25 +920,25 @@
 
     <!-- PICO Framework -->
     <div class="card" id="pico-card" style="margin-bottom: 24px;">
-      <div class="card-title">📋 Generated PICO Framework</div>
+      <h2 class="card-title">📋 Generated PICO Framework</h2>
       <div id="pico-content"></div>
     </div>
 
     <!-- Stats -->
-    <div class="stats-row" id="report-stats"></div>
+    <div class="stats-row" id="report-stats" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <!-- Planning Mode Banner -->
     <div class="card" style="background: var(--teal-dim); border-color: rgba(43,191,176,0.3); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
       <div>
         <div id="planning-mode-heading" style="font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px;">Enable Evidence Planning Mode?</div>
         <div id="planning-mode-description" style="font-size: 13px; color: var(--text2);">Show progress buttons beside recommendations to mark evidence as generated, uncertain, or outstanding.</div>
-        <a href="#" onclick="openPlanningModal(event)" style="display: inline-block; margin-top: 5px; color: var(--teal-dark); font-size: 12px; font-weight: 600; text-decoration: underline;">Explain more</a>
+      <button type="button" onclick="openPlanningModal(event)" style="display: inline-block; margin-top: 5px; padding: 0; border: 0; background: none; color: var(--teal-dark); font-family: inherit; font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer;">Explain more</button>
       </div>
-      <button class="btn btn-primary" id="toggle-planning-btn" onclick="togglePlanningMode()">📝 Enable Planning Mode</button>
+      <button class="btn btn-primary" id="toggle-planning-btn" aria-pressed="false" onclick="togglePlanningMode()">📝 Enable Planning Mode</button>
     </div>
 
     <!-- Alert for no results -->
-    <div class="alert info" id="report-no-results">
+    <div class="alert info" id="report-no-results" role="status" aria-live="polite">
       <span>ℹ</span> No recommendations matched your profile. Try adjusting your inputs or check that your library file contains matching values.
     </div>
 
@@ -938,7 +960,7 @@
     </div>
 
     <div class="section-head">
-      <h2>Evidence Planning</h2>
+      <h1 tabindex="-1">Evidence Planning</h1>
       <p>Review and filter the applicable recommendations, then export a focused PDF plan. Mark progress beside recommendations on the Evidence Generation Report page using Planning Mode.</p>
     </div>
 
@@ -948,10 +970,10 @@
         <div>
           <div style="font-size: 13px; color: var(--text2); margin-bottom: 6px;">Assessment summary</div>
           <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-            <div class="sa-stat" id="sa-stat-met" style="color: #16a34a;">
+            <div class="sa-stat" id="sa-stat-met" style="color: #166534;">
               <span class="sa-stat-num">0</span><span class="sa-stat-label"> evidence generated ✓</span>
             </div>
-            <div class="sa-stat" id="sa-stat-query" style="color: #d97706;">
+            <div class="sa-stat" id="sa-stat-query" style="color: #92400e;">
               <span class="sa-stat-num">0</span><span class="sa-stat-label"> uncertain ?</span>
             </div>
             <div class="sa-stat" id="sa-stat-notmet" style="color: #dc2626;">
@@ -963,7 +985,7 @@
           </div>
         </div>
         <div style="text-align: right;">
-          <div style="font-size: 13px; color: var(--text2); margin-bottom: 4px;" id="sa-progress-label">0 of 0 assessed</div>
+          <div style="font-size: 13px; color: var(--text2); margin-bottom: 4px;" id="sa-progress-label" role="status" aria-live="polite" aria-atomic="true">0 of 0 assessed</div>
           <div style="width: 200px; height: 8px; background: var(--border2); border-radius: 4px; overflow: hidden;">
             <div id="sa-progress-bar" style="height: 100%; background: var(--teal); border-radius: 4px; width: 0%; transition: width 0.3s;"></div>
           </div>
@@ -974,7 +996,7 @@
     <!-- Editable PICO Section -->
     <div class="card" id="edit-pico-card" style="display: none;">
       <div class="pico-editor-header">
-        <div class="card-title">📝 Finalise your PICO Statement</div>
+        <h2 class="card-title">📝 Finalise your PICO Statement</h2>
         <label class="pico-edit-toggle" for="edit-pico-enable">
           <input type="checkbox" id="edit-pico-enable" onchange="togglePicoEdit(this.checked)">
           <span>Edit your PICO statement?</span>
@@ -983,7 +1005,7 @@
       <div id="pico-edit-hint" style="font-size: 12px; color: var(--text2); margin-bottom: 16px;">Your generated PICO is shown below. Select “Edit your PICO statement?” to make changes; edits will be included in the exported plan.</div>
       <div role="note" style="padding: 14px 16px; margin-bottom: 18px; background: var(--teal-dim); border: 1px solid rgba(43,191,176,0.35); border-radius: 8px; color: var(--text); font-size: 13px; line-height: 1.6;">
         <strong style="display: block; margin-bottom: 4px; color: var(--navy); font-family: 'Outfit', sans-serif;">Guidance for completing your PICO</strong>
-        <div>Use the recommendations in the <strong>PICO</strong> domain of the Evidence Generation Report to help complete these fields. For European JCA scoping, see the European Commission’s <a href="https://health.ec.europa.eu/publications/guidance-scoping-process_en" target="_blank" rel="noopener noreferrer" style="color: var(--teal-dark); font-weight: 700; text-decoration: underline;">Guidance on the scoping process ↗</a>.</div>
+        <div>Use the recommendations in the <strong>PICO</strong> domain of the Evidence Generation Report to help complete these fields. For European JCA scoping, see the European Commission’s <a href="https://health.ec.europa.eu/publications/guidance-scoping-process_en" target="_blank" rel="noopener noreferrer" style="color: var(--teal-dark); font-weight: 700; text-decoration: underline;">Guidance on the scoping process<span class="sr-only"> (opens in a new tab)</span></a>.</div>
       </div>
       <fieldset class="pico-edit-fields" id="edit-pico-fields" disabled>
         <div class="form-grid">
@@ -1009,7 +1031,7 @@
 
     <!-- Recommendation filters and planning list -->
     <div class="card" id="plan-recommendation-filters">
-      <div class="card-title">Filter Planning Recommendations</div>
+      <h2 class="card-title">Filter Planning Recommendations</h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
         <div class="form-field">
           <label for="plan-search-filter">Search recommendations</label>
@@ -1039,7 +1061,7 @@
         </div>
       </div>
       <label style="display: flex; align-items: center; gap: 9px; margin-top: 16px; cursor: pointer; text-transform: none; letter-spacing: 0; font-size: 13px;">
-        <input type="checkbox" id="plan-common-only" onchange="renderPlanningRecommendations()" style="width: 17px; height: 17px; accent-color: var(--teal); cursor: pointer;">
+        <input type="checkbox" id="plan-common-only" onchange="renderPlanningRecommendations()" style="width: 17px; height: 17px; accent-color: var(--teal-dark); cursor: pointer;">
         Show commonly requested domains or dimensions only
         <span class="common-tag">Commonly requested</span>
       </label>
@@ -1048,23 +1070,23 @@
         <button class="btn btn-ghost" onclick="resetPlanningFilters()" style="padding:6px 12px; font-size:12px;">Clear filters</button>
       </div>
     </div>
-    <div id="plan-recommendation-count" style="font-size: 12px; color: var(--text2); margin: 0 2px 10px;"></div>
-    <div class="alert info" id="plan-no-results"><span>ℹ</span> No recommendations match these filters.</div>
+    <div id="plan-recommendation-count" role="status" aria-live="polite" aria-atomic="true" style="font-size: 12px; color: var(--text2); margin: 0 2px 10px;"></div>
+    <div class="alert info" id="plan-no-results" role="status" aria-live="polite"><span aria-hidden="true">ℹ</span> No recommendations match these filters.</div>
     <div id="sa-recommendations"></div>
 
     <!-- Recommendations excluded by country-level Not relevant values -->
     <div class="domain-section" id="filtered-out-container" style="display: none; margin-bottom: 24px;">
-      <div class="domain-header" onclick="toggleDomain(this)" style="background: var(--navy);">
+      <div class="domain-header" role="button" tabindex="0" aria-expanded="false" aria-controls="filtered-out-body" onkeydown="handleDomainHeaderKeydown(event, this)" onclick="toggleDomain(this)" style="background: var(--navy);">
         <div class="domain-left">
           <div class="domain-name" style="font-size: 16px; color: white;">Filtered out based on your selections</div>
           <div class="domain-count" style="font-size: 11px; background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); border: none;"><span id="filtered-out-count">0</span> recommendations</div>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <span class="domain-toggle-label" style="color: rgba(255,255,255,0.7);">Show</span>
-          <div class="domain-chevron" style="color: white;">⌃</div>
+          <div class="domain-chevron" aria-hidden="true" style="color: white;">⌃</div>
         </div>
       </div>
-      <div class="domain-body" style="padding: 16px 20px; background: var(--surface2);">
+      <div class="domain-body" id="filtered-out-body" style="padding: 16px 20px; background: var(--surface2);">
         <p style="font-size: 13px; color: var(--text2); margin-bottom: 12px;">These recommendations were excluded because the selected country or countries are listed as not relevant in the evidence library.</p>
         <div id="filtered-out-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
       </div>
@@ -1074,13 +1096,13 @@
     <div class="card" id="export-panel">
       <div class="export-panel-header">
         <div>
-          <div class="card-title">Export PDF Plan</div>
+          <h2 class="card-title">Export PDF Plan</h2>
         </div>
         <button class="btn btn-primary export-panel-download" onclick="exportPDF()">⬇ Download PDF Plan</button>
       </div>
 
       <details class="pdf-options" id="export-options-details">
-        <summary>Customize PDF contents</summary>
+        <summary id="export-options-summary">Customize PDF contents</summary>
         <div class="pdf-options-body">
       
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
@@ -1128,7 +1150,7 @@
 
       <div style="padding: 12px 14px; margin-bottom: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;">
         <label for="export-include-notes" style="display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer;">
-          <input type="checkbox" id="export-include-notes" style="width: 17px; height: 17px; accent-color: var(--teal);">
+          <input type="checkbox" id="export-include-notes" style="width: 17px; height: 17px; accent-color: var(--teal-dark);">
           Include explanatory notes
         </label>
         <p style="font-size: 12px; color: var(--text2); margin: 6px 0 0 26px;">Select to include detailed explanatory notes, including applicable technology- and country-specific recommendations.</p>
@@ -1157,17 +1179,17 @@
 
     <!-- Rendered External Resources (Page 3) -->
     <div class="domain-section" id="plan-resources-container" style="display: none; margin-bottom: 24px; margin-top: 24px;">
-      <div class="domain-header" onclick="toggleDomain(this)" style="background: var(--navy);">
+      <div class="domain-header" role="button" tabindex="0" aria-expanded="false" aria-controls="plan-resources-body" onkeydown="handleDomainHeaderKeydown(event, this)" onclick="toggleDomain(this)" style="background: var(--navy);">
         <div class="domain-left">
           <div class="domain-name" style="font-size: 16px; color: white;">📚 External Resources</div>
           <div class="domain-count" style="font-size: 11px; background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); border: none;"><span id="plan-resources-count">0</span> items</div>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <span class="domain-toggle-label" style="color: rgba(255,255,255,0.7);">Show</span>
-          <div class="domain-chevron" style="color: white;">⌃</div>
+          <div class="domain-chevron" aria-hidden="true" style="color: white;">⌃</div>
         </div>
       </div>
-      <div class="domain-body" style="padding: 20px; background: var(--surface2);">
+      <div class="domain-body" id="plan-resources-body" style="padding: 20px; background: var(--surface2);">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
           <p style="font-size: 13px; color: var(--text2);">External resources that may help with your evidence planning.</p>
           <button class="btn btn-secondary" onclick="exportResourcesPDF()" style="padding:8px 14px; font-size:12px;">⬇ Download resources PDF</button>
@@ -1200,12 +1222,12 @@
   <!-- ===== PAGE: USER GUIDE ===== -->
   <div class="page" id="page-user-guide">
     <div class="section-head">
-      <h2>User Guide & Disclaimers</h2>
+      <h1 tabindex="-1">User Guide &amp; Disclaimers</h1>
         <p>Instructions on how to navigate ASSESS DHT Compass and important information regarding its use.</p>
     </div>
 
     <div class="card">
-      <div class="card-title">How to Use the Tool</div>
+      <h2 class="card-title">How to Use the Tool</h2>
       <div style="font-size: 14px; color: var(--text); line-height: 1.6;">
         <p style="margin-bottom: 12px;"><strong>1. Build a technology profile</strong><br>
         Enter the medical purpose, technology type, AI status, and autonomy. Target-market filtering is optional: when off, all general recommendations and general EU resources are shown; select supported markets to add local requirements and resources. By default, all HTA domains are included; select specific domains to narrow the report. Enable PICO if you want a generated research question.</p>
@@ -1222,7 +1244,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title" style="margin-bottom: 12px;">Data Privacy & Security FAQ</div>
+      <h2 class="card-title" style="margin-bottom: 12px;">Data Privacy &amp; Security FAQ</h2>
       <hr style="border: none; border-top: 1px solid var(--border); margin-bottom: 16px;">
       <div style="font-size: 14px; color: var(--text); line-height: 1.6;">
         <p style="margin-bottom: 12px; font-size: 16px; color: var(--navy);"><strong>Is my technology data safe and private?</strong></p>
@@ -1239,7 +1261,7 @@
     </div>
 
     <div class="card" style="background: #fff8ed; border-color: #f59e0b;">
-      <div class="card-title" style="color: #92400e;">Disclaimers:</div>
+      <h2 class="card-title" style="color: #92400e;">Disclaimers:</h2>
       <div style="font-size: 13px; color: var(--text); line-height: 1.6;">
         <ul style="margin-left: 18px; margin-bottom: 0;">
           <li style="margin-bottom: 8px;"><strong>Not Regulatory Advice:</strong> This tool is intended for educational and strategic planning purposes only. It does not constitute formal legal, regulatory, or clinical advice.</li>
@@ -1260,19 +1282,19 @@
   <!-- ===== PAGE: ACKNOWLEDGEMENTS ===== -->
   <div class="page" id="page-acknowledgements">
     <div class="section-head">
-      <h2>Acknowledgements & Sources</h2>
+      <h1 tabindex="-1">Acknowledgements &amp; Sources</h1>
       <p>Project acknowledgements and sources informing the evidence recommendations.</p>
     </div>
 
     <div class="card">
-      <div class="card-title">Acknowledgements</div>
+      <h2 class="card-title">Acknowledgements</h2>
       <div style="font-size: 14px; color: var(--text); line-height: 1.7;">
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">Sources</div>
+      <h2 class="card-title">Sources</h2>
       <div style="font-size: 14px; color: var(--text); line-height: 1.7;">
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
       </div>
@@ -1326,30 +1348,109 @@ const assessmentStatus = {}; // id -> 'met' | 'query' | 'not-met'
 // =============================================
 // MODAL LOGIC
 // =============================================
-function openIntroModal() {
-  const modal = document.getElementById('intro-modal');
+let activeModalElement = null;
+let modalTriggerElement = null;
+let modalCloseTimer = null;
+
+function setAppBackgroundInert(inert) {
+  document.querySelectorAll('body > header, body > .eu-bar, body > main, body > footer, body > #return-to-top').forEach(element => {
+    if (inert) {
+      element.dataset.previousInert = String(element.inert);
+      element.inert = true;
+    } else {
+      element.inert = element.dataset.previousInert === 'true';
+      delete element.dataset.previousInert;
+    }
+  });
+}
+
+function getModalFocusableElements(modal) {
+  return Array.from(modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+    .filter(element => element.getClientRects().length > 0);
+}
+
+function handleModalKeydown(event) {
+  if (!activeModalElement) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    if (activeModalElement.id === 'intro-modal') closeIntroModal();
+    else closePlanningModal();
+    return;
+  }
+  if (event.key !== 'Tab') return;
+
+  const focusable = getModalFocusableElements(activeModalElement);
+  if (!focusable.length) {
+    event.preventDefault();
+    activeModalElement.querySelector('.modal-content')?.focus();
+    return;
+  }
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  const dialog = activeModalElement.querySelector('.modal-content');
+  if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog || !activeModalElement.contains(document.activeElement))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === dialog) {
+    event.preventDefault();
+    first.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || !activeModalElement.contains(document.activeElement))) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+function openAccessibleModal(modalId, trigger = document.activeElement) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  window.clearTimeout(modalCloseTimer);
+  activeModalElement = modal;
+  modalTriggerElement = trigger instanceof HTMLElement && trigger !== document.body ? trigger : null;
+  setAppBackgroundInert(true);
+  document.body.classList.add('modal-open');
+  modal.setAttribute('aria-hidden', 'false');
   modal.style.display = 'flex';
-  setTimeout(() => { modal.classList.add('show'); }, 10);
+  modal.addEventListener('keydown', handleModalKeydown);
+  requestAnimationFrame(() => {
+    modal.classList.add('show');
+    modal.querySelector('.modal-content')?.focus();
+  });
+}
+
+function closeAccessibleModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  modal.classList.remove('show');
+  window.clearTimeout(modalCloseTimer);
+  modalCloseTimer = window.setTimeout(() => {
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden', 'true');
+    modal.removeEventListener('keydown', handleModalKeydown);
+    document.body.classList.remove('modal-open');
+    setAppBackgroundInert(false);
+    const trigger = modalTriggerElement;
+    activeModalElement = null;
+    modalTriggerElement = null;
+    if (trigger?.isConnected) trigger.focus();
+  }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300);
+}
+
+function openIntroModal() {
+  openAccessibleModal('intro-modal');
 }
 
 function closeIntroModal() {
-  const modal = document.getElementById('intro-modal');
-  modal.classList.remove('show');
-  setTimeout(() => { modal.style.display = 'none'; }, 300);
+  closeAccessibleModal('intro-modal');
   sessionStorage.setItem('assessDhtIntroSeen', 'true');
 }
 
 function openPlanningModal(e) {
   if (e) e.preventDefault();
-  const modal = document.getElementById('planning-modal');
-  modal.style.display = 'flex';
-  setTimeout(() => { modal.classList.add('show'); }, 10);
+  openAccessibleModal('planning-modal', e?.currentTarget || document.activeElement);
 }
 
 function closePlanningModal() {
-  const modal = document.getElementById('planning-modal');
-  modal.classList.remove('show');
-  setTimeout(() => { modal.style.display = 'none'; }, 300);
+  closeAccessibleModal('planning-modal');
   sessionStorage.setItem('assessDhtPlanningModeExplained', 'true');
 }
 // =============================================
@@ -1369,6 +1470,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   picoCheckbox.addEventListener('change', () => {
     picoInputs.style.display = picoCheckbox.checked ? 'block' : 'none';
+    picoCheckbox.setAttribute('aria-expanded', String(picoCheckbox.checked));
   });
   
   const domainFilterCheckbox = document.getElementById('domain-filter-enable');
@@ -1376,6 +1478,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   domainFilterCheckbox.addEventListener('change', () => {
     domainCheckboxesDiv.style.display = domainFilterCheckbox.checked ? 'block' : 'none';
+    domainFilterCheckbox.setAttribute('aria-expanded', String(domainFilterCheckbox.checked));
   });
 
   if (!sessionStorage.getItem('assessDhtIntroSeen')) {
@@ -1425,7 +1528,7 @@ function populateDomainCheckboxes() {
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px;">
       ${uniqueDomains.map(domain => `
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; background: var(--surface); border-radius: 6px; border: 1px solid var(--border2);">
-          <input type="checkbox" name="domain" value="${domain}" checked style="width: 16px; height: 16px; cursor: pointer; accent-color: var(--teal);">
+          <input type="checkbox" name="domain" value="${domain}" checked style="width: 16px; height: 16px; cursor: pointer; accent-color: var(--teal-dark);">
           <span style="font-size: 13px;">${domain}</span>
         </label>
       `).join('')}
@@ -1438,7 +1541,9 @@ function populateDomainCheckboxes() {
 // =============================================
 function goToPage(n) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-' + n).classList.add('active');
+  const newPage = document.getElementById('page-' + n);
+  if (!newPage) return;
+  newPage.classList.add('active');
   
   const stepBar = document.querySelector('.step-bar');
   const planStickyAction = document.getElementById('plan-sticky-action');
@@ -1452,15 +1557,27 @@ function goToPage(n) {
     if (stepBar) stepBar.style.display = 'flex';
     
     for (let i = 1; i <= 3; i++) {
-      const el = document.getElementById('step-ind-' + i);
-      if (!el) continue;
-      el.classList.remove('active', 'done');
-      if (i < n) el.classList.add('done');
-      else if (i === n) el.classList.add('active');
-    }
-  }
-  
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+       const el = document.getElementById('step-ind-' + i);
+       if (!el) continue;
+       el.classList.remove('active', 'done');
+       el.removeAttribute('aria-current');
+       if (i < n) el.classList.add('done');
+       else if (i === n) {
+         el.classList.add('active');
+         el.setAttribute('aria-current', 'step');
+       }
+     }
+   }
+
+  const heading = newPage.querySelector('h1, h2');
+  heading?.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+function returnToTop() {
+  const heading = document.querySelector('.page.active h1, .page.active h2');
+  heading?.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 function buildDomainColorMap(data) {
@@ -1551,6 +1668,7 @@ function handleUKMarketSelection(input) {
 
 function toggleTargetMarketFilter(enabled) {
   document.getElementById('target-market-options').style.display = enabled ? 'block' : 'none';
+  document.getElementById('target-market-filter-enable').setAttribute('aria-expanded', String(enabled));
   const ukDetails = document.getElementById('uk-market-details');
   const hasUKTarget = Array.from(document.querySelectorAll('#f-countries-grid input[data-uk-target]:checked')).length > 0;
   if (enabled && hasUKTarget && ukDetails) ukDetails.open = true;
@@ -1662,8 +1780,31 @@ function generateReport() {
     const countryCheckboxes = document.querySelectorAll('#f-countries-grid input[type=checkbox]:checked');
     const countries = targetMarketEnabled ? Array.from(countryCheckboxes).map(cb => cb.value) : [];
 
-    if (!name || purposes.length === 0 || hwsw.length === 0 || !ai || !autonomous) {
+    const validationTargets = [
+      { element: document.getElementById('f-name'), invalid: !name },
+      { element: document.getElementById('purpose-group-label').parentElement, associated: document.querySelectorAll('input[name="purpose"]'), invalid: purposes.length === 0, focus: document.querySelector('input[name="purpose"]') },
+      { element: document.getElementById('technology-type-group-label').parentElement, associated: document.querySelectorAll('input[name="hwsw"]'), invalid: hwsw.length === 0, focus: document.querySelector('input[name="hwsw"]') },
+      { element: document.getElementById('f-ai'), invalid: !ai },
+      { element: document.getElementById('f-autonomous'), invalid: !autonomous },
+    ];
+    const firstInvalid = validationTargets.find(target => target.invalid);
+    validationTargets.forEach(({ element, associated = [], invalid }) => {
+      [element, ...associated].forEach(target => {
+        if (invalid) {
+          target.setAttribute('aria-invalid', 'true');
+          target.setAttribute('aria-describedby', 'profile-error');
+          target.setAttribute('aria-errormessage', 'profile-error');
+        } else {
+          target.removeAttribute('aria-invalid');
+          target.removeAttribute('aria-describedby');
+          target.removeAttribute('aria-errormessage');
+        }
+      });
+    });
+
+    if (firstInvalid) {
       showError('profile-error', 'profile-error-msg', 'Please fill in all required fields, select at least one medical purpose, hardware/software type, AI status, and autonomy status. Target markets are optional.');
+      (firstInvalid.focus || firstInvalid.element).focus();
       return false;
     }
     hideError('profile-error');
@@ -2075,10 +2216,10 @@ function renderReport(profile, results, userPico, excludedResults = []) {
       const safeId = country.replace(/[^a-zA-Z0-9]/g, '-');
       
       // The pill button
-      tabsHTML += `<button class="res-tab-btn" data-target="${safeId}" onclick="switchResTab('${safeId}')" style="background: ${isActive ? 'var(--navy)' : 'transparent'}; color: ${isActive ? 'white' : 'var(--text2)'}; border: 1px solid ${isActive ? 'var(--navy)' : 'var(--border2)'}; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; font-family: 'Outfit', sans-serif; cursor: pointer; transition: all 0.2s;">${country}</button>`;
+      tabsHTML += `<button class="res-tab-btn" type="button" id="res-tab-${safeId}" data-target="${safeId}" aria-controls="res-group-${safeId}" aria-pressed="${isActive}" onclick="switchResTab('${safeId}')" style="background: ${isActive ? 'var(--navy)' : 'transparent'}; color: ${isActive ? 'white' : 'var(--text2)'}; border: 1px solid ${isActive ? 'var(--navy)' : 'var(--border2)'}; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; font-family: 'Outfit', sans-serif; cursor: pointer; transition: all 0.2s;">${country}</button>`;
       
       // The content list for this tab
-      contentHTML += `<div class="res-group res-group-${safeId}" style="display: ${isActive ? 'flex' : 'none'}; flex-direction: column; gap: 8px;">`;
+      contentHTML += `<div class="res-group res-group-${safeId}" id="res-group-${safeId}" role="region" aria-labelledby="res-tab-${safeId}" style="display: ${isActive ? 'flex' : 'none'}; flex-direction: column; gap: 8px;">`;
       
       const sortedResources = resByCountry[country].sort((a, b) => (a.title || '').localeCompare(b.title || ''));
       
@@ -2097,7 +2238,7 @@ function renderReport(profile, results, userPico, excludedResults = []) {
             </div>
             ${res.notes ? `<div style="font-size: 13px; color: var(--text2); line-height: 1.5;">${res.notes}</div>` : ''}
             <div style="margin-top: 4px;">
-              <a href="${res.url}" target="_blank" style="color: var(--teal-dark); text-decoration: none; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">Open Resource ↗</a>
+              <a href="${res.url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${res.title} for ${country} (opens in a new tab)" style="color: var(--teal-dark); text-decoration: underline; text-underline-offset: 2px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">Open Resource ↗</a>
             </div>
           </div>
         `;
@@ -2241,24 +2382,25 @@ function renderReport(profile, results, userPico, excludedResults = []) {
 
     const section = document.createElement('div');
     section.className = 'domain-section';
+    const domainBodyId = `report-domain-body-${di}`;
 
     section.innerHTML = `
-      <div class="domain-header" onclick="toggleDomain(this)">
+      <div class="domain-header" role="button" tabindex="0" aria-expanded="false" aria-controls="${domainBodyId}" onkeydown="handleDomainHeaderKeydown(event, this)" onclick="toggleDomain(this)">
         <div class="domain-left">
-          <div class="domain-dot ${colorClass}"></div>
+          <div class="domain-dot ${colorClass}" aria-hidden="true"></div>
           <div class="domain-name">${domain}</div>
           <div class="domain-count">${reqs.length} recommendation${reqs.length !== 1 ? 's' : ''}</div>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <span class="domain-toggle-label">Show</span>
-          <div class="domain-chevron">⌃</div>
+          <div class="domain-chevron" aria-hidden="true">⌃</div>
         </div>
       </div>
-      <div class="domain-body">
+      <div class="domain-body" id="${domainBodyId}">
         ${dimEntries.map(([dim, dimReqs]) => {
           const groupedReqs = groupByBaseId(dimReqs);
           return `
-          ${dim ? `<div class="dimension-label">${dim}</div>` : ''}
+          ${dim ? `<div class="dimension-label" role="heading" aria-level="3">${dim}</div>` : ''}
           ${groupedReqs.filter(group => group.base).map((group, ri) => {
             const r = group.base;
             const hasAdditions = group.additions.length > 0;
@@ -2270,21 +2412,21 @@ function renderReport(profile, results, userPico, excludedResults = []) {
             const status = assessmentStatus[id] || null;
             
             return `
-            <div class="req-item ${hasAdditions ? 'has-additions' : ''} ${hasExpandable ? 'expandable' : ''}" id="req-row-${id}" data-recommendation-id="${id}" ${hasExpandable ? 'onclick="toggleReq(this)"' : ''}>
+            <div class="req-item ${hasAdditions ? 'has-additions' : ''} ${hasExpandable ? 'expandable' : ''}" id="req-row-${id}" data-recommendation-id="${id}">
               <div class="req-summary">
                 <div class="req-index">${id}</div>
                 <div class="req-text">${r['Overarching Evidence Recommendation']}</div>
                 
                 <!-- PLANNING BUTTONS (Hidden by default) -->
-                <div class="planning-controls sa-buttons" style="display: none; margin-left: 12px; gap: 4px;" onclick="event.stopPropagation()">
-                  <button class="sa-btn ${status === 'met' ? 'active-met' : ''}" data-status="met" onclick="setStatus('${id}', 'met')" title="Evidence generated" aria-label="Mark evidence generated"><span aria-hidden="true">✓</span> Generated</button>
-                  <button class="sa-btn ${status === 'query' ? 'active-query' : ''}" data-status="query" onclick="setStatus('${id}', 'query')" title="Uncertain" aria-label="Mark as uncertain"><span aria-hidden="true">?</span> Uncertain</button>
-                  <button class="sa-btn ${status === 'not-met' ? 'active-notmet' : ''}" data-status="not-met" onclick="setStatus('${id}', 'not-met')" title="Evidence generation outstanding" aria-label="Mark evidence generation outstanding"><span aria-hidden="true">✗</span> Outstanding</button>
+                <div class="planning-controls sa-buttons" role="group" aria-label="Evidence status for ${id}" style="display: none; margin-left: 12px; gap: 4px;">
+                  <button class="sa-btn ${status === 'met' ? 'active-met' : ''}" data-status="met" aria-pressed="${status === 'met'}" onclick="setStatus('${id}', 'met')" title="Evidence generated"><span aria-hidden="true">✓</span> Generated</button>
+                  <button class="sa-btn ${status === 'query' ? 'active-query' : ''}" data-status="query" aria-pressed="${status === 'query'}" onclick="setStatus('${id}', 'query')" title="Uncertain"><span aria-hidden="true">?</span> Uncertain</button>
+                  <button class="sa-btn ${status === 'not-met' ? 'active-notmet' : ''}" data-status="not-met" aria-pressed="${status === 'not-met'}" onclick="setStatus('${id}', 'not-met')" title="Evidence generation outstanding"><span aria-hidden="true">✗</span> Outstanding</button>
                 </div>
 
-                ${hasExpandable ? `<button class="req-expand" type="button" aria-expanded="false" aria-label="Expand recommendation details" onclick="event.stopPropagation(); toggleReq(this.closest('.req-item'))">+</button>` : `<span class="req-expand-placeholder" aria-hidden="true"></span>`}
+                ${hasExpandable ? `<button class="req-expand" type="button" aria-expanded="false" aria-controls="report-req-detail-${id}" aria-label="Expand details for ${id}" onclick="toggleReq(this.closest('.req-item'))">+</button>` : `<span class="req-expand-placeholder" aria-hidden="true"></span>`}
               </div>
-              <div class="req-detail">
+              <div class="req-detail" id="report-req-detail-${id}">
                 ${r['Explanatory notes'] && r['Explanatory notes'].trim() ? `
                 <div class="req-detail-box">
                   <div class="req-detail-label">📝 Explanatory Notes</div>
@@ -2383,9 +2525,17 @@ function buildReqTags(r) {
 
 function toggleDomain(header) {
   const section = header.closest('.domain-section');
-  section.classList.toggle('open');
+  const isOpen = section.classList.toggle('open');
+  header.setAttribute('aria-expanded', String(isOpen));
   const label = header.querySelector('.domain-toggle-label');
-  if (label) label.textContent = section.classList.contains('open') ? 'Hide' : 'Show';
+  if (label) label.textContent = isOpen ? 'Hide' : 'Show';
+}
+
+function handleDomainHeaderKeydown(event, header) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    toggleDomain(header);
+  }
 }
 
 function toggleReq(item) {
@@ -2394,7 +2544,8 @@ function toggleReq(item) {
   if (expandButton) {
     expandButton.textContent = isOpen ? '−' : '+';
     expandButton.setAttribute('aria-expanded', String(isOpen));
-    expandButton.setAttribute('aria-label', isOpen ? 'Collapse recommendation details' : 'Expand recommendation details');
+    const recommendationId = item.dataset.recommendationId || 'this recommendation';
+    expandButton.setAttribute('aria-label', `${isOpen ? 'Collapse' : 'Expand'} details for ${recommendationId}`);
   }
 }
 
@@ -2404,24 +2555,28 @@ function toggleAll() {
   const allOpen = sections.length > 0 && sections.every(d => d.classList.contains('open'));
   if (allOpen) {
     sections.forEach(d => d.classList.remove('open'));
+    document.querySelectorAll('#report-domains .domain-header').forEach(header => header.setAttribute('aria-expanded', 'false'));
     document.querySelectorAll('#report-domains .req-item').forEach(r => r.classList.remove('open'));
     document.querySelectorAll('#report-domains .req-expand').forEach(b => {
       b.textContent = '+';
       b.setAttribute('aria-expanded', 'false');
-      b.setAttribute('aria-label', 'Expand recommendation details');
+      b.setAttribute('aria-label', `Expand details for ${b.closest('.req-item')?.dataset.recommendationId || 'recommendation'}`);
     });
     document.querySelectorAll('#report-domains .domain-toggle-label').forEach(l => l.textContent = 'Show');
     btn.textContent = 'Expand All';
+    btn.setAttribute('aria-expanded', 'false');
   } else {
     sections.forEach(d => d.classList.add('open'));
+    document.querySelectorAll('#report-domains .domain-header').forEach(header => header.setAttribute('aria-expanded', 'true'));
     document.querySelectorAll('#report-domains .req-item').forEach(r => r.classList.add('open'));
     document.querySelectorAll('#report-domains .req-expand').forEach(b => {
       b.textContent = '−';
       b.setAttribute('aria-expanded', 'true');
-      b.setAttribute('aria-label', 'Collapse recommendation details');
+      b.setAttribute('aria-label', `Collapse details for ${b.closest('.req-item')?.dataset.recommendationId || 'recommendation'}`);
     });
     document.querySelectorAll('#report-domains .domain-toggle-label').forEach(l => l.textContent = 'Hide');
     btn.textContent = 'Collapse All';
+    btn.setAttribute('aria-expanded', 'true');
   }
 }
 
@@ -2435,6 +2590,7 @@ function toggleComparatorHelp(btn) {
   const arrow = btn.querySelector('span:first-child');
   const isOpen = help.style.display !== 'none';
   help.style.display = isOpen ? 'none' : 'block';
+  btn.setAttribute('aria-expanded', String(!isOpen));
   arrow.textContent = isOpen ? '▶' : '▼';
 }
 
@@ -2449,10 +2605,12 @@ function switchResTab(safeId) {
       btn.style.background = 'var(--navy)';
       btn.style.color = 'white';
       btn.style.borderColor = 'var(--navy)';
+      btn.setAttribute('aria-pressed', 'true');
     } else {
       btn.style.background = 'transparent';
       btn.style.color = 'var(--text2)';
       btn.style.borderColor = 'var(--border2)';
+      btn.setAttribute('aria-pressed', 'false');
     }
   });
   
@@ -2587,37 +2745,38 @@ function renderPlanningRecommendations() {
         const tags = buildReqTags(r);
         const hasExpandable = Boolean(notes || tags);
         return `
-          <div class="req-item ${hasExpandable ? 'expandable' : ''}" id="plan-req-row-${id}" data-recommendation-id="${id}" ${hasExpandable ? 'onclick="toggleReq(this)"' : ''}>
+          <div class="req-item ${hasExpandable ? 'expandable' : ''}" id="plan-req-row-${id}" data-recommendation-id="${id}">
             <div class="req-summary">
               <div class="req-index">${id}</div>
               <div class="req-text">${r['Overarching Evidence Recommendation'] || ''}</div>
-              ${hasExpandable ? `<button class="req-expand" type="button" aria-expanded="false" aria-label="Expand recommendation details" onclick="event.stopPropagation(); toggleReq(this.closest('.req-item'))">+</button>` : '<span class="req-expand-placeholder" aria-hidden="true"></span>'}
+              ${hasExpandable ? `<button class="req-expand" type="button" aria-expanded="false" aria-controls="plan-req-detail-${id}" aria-label="Expand details for ${id}" onclick="toggleReq(this.closest('.req-item'))">+</button>` : '<span class="req-expand-placeholder" aria-hidden="true"></span>'}
             </div>
-            <div class="req-detail">
+            <div class="req-detail" id="plan-req-detail-${id}">
               ${notes ? `<div class="req-detail-box"><div class="req-detail-label">📝 Explanatory Notes</div><div class="req-detail-text">${formatNotes(notes)}</div>${tags}</div>` : tags}
             </div>
           </div>
         `;
       }).join('');
 
-      return `${dimension ? `<div class="dimension-label"${dimensionCommon ? ' style="background: var(--teal-dim); color: var(--teal-dark);"' : ''}>${dimension}${dimensionCommon ? ' <span class="common-tag" style="margin-left: 8px;">Commonly requested</span>' : ''}</div>` : ''}${rows}`;
+      return `${dimension ? `<div class="dimension-label" role="heading" aria-level="3"${dimensionCommon ? ' style="background: var(--teal-dim); color: var(--teal-dark);"' : ''}>${dimension}${dimensionCommon ? ' <span class="common-tag" style="margin-left: 8px;">Commonly requested</span>' : ''}</div>` : ''}${rows}`;
     }).join('');
 
+    const domainBodyId = `plan-domain-body-${domainIndex}`;
     return `
       <div class="domain-section" style="margin-bottom: 12px;">
-        <div class="domain-header" onclick="toggleDomain(this)"${domainCommon ? ' style="background: var(--teal-dim);"' : ''}>
+        <div class="domain-header" role="button" tabindex="0" aria-expanded="false" aria-controls="${domainBodyId}" onkeydown="handleDomainHeaderKeydown(event, this)" onclick="toggleDomain(this)"${domainCommon ? ' style="background: var(--teal-dim);"' : ''}>
           <div class="domain-left">
-            <div class="domain-dot ${domainColorMap[domain] || DOMAIN_COLORS[domainIndex % DOMAIN_COLORS.length]}"></div>
+            <div class="domain-dot ${domainColorMap[domain] || DOMAIN_COLORS[domainIndex % DOMAIN_COLORS.length]}" aria-hidden="true"></div>
             <div class="domain-name">${domain}</div>
             ${domainCommon ? '<span class="common-tag">Commonly requested</span>' : ''}
           </div>
           <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
             <div class="domain-count">${recs.length} recommendation${recs.length !== 1 ? 's' : ''}</div>
             <div class="domain-progress">${assessedCount}/${recs.length} assessed · ${outstandingCount} outstanding</div>
-            <div style="display:flex; align-items:center; gap:8px;"><span class="domain-toggle-label">Show</span><div class="domain-chevron">⌃</div></div>
+            <div style="display:flex; align-items:center; gap:8px;"><span class="domain-toggle-label">Show</span><div class="domain-chevron" aria-hidden="true">⌃</div></div>
           </div>
         </div>
-        <div class="domain-body">${dimensionContent}</div>
+        <div class="domain-body" id="${domainBodyId}">${dimensionContent}</div>
       </div>
     `;
   }).join('');
@@ -2671,7 +2830,8 @@ function resetPlanningFilters() {
 
 function openExportOptions() {
   document.getElementById('export-options-details').open = true;
-  document.getElementById('export-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  document.getElementById('export-panel').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  document.getElementById('export-options-summary').focus();
 }
 
 function getPicoForExport() {
@@ -2701,6 +2861,7 @@ function setPlanningMode(enabled, showExplanation = true) {
   const heading = document.getElementById('planning-mode-heading');
   const description = document.getElementById('planning-mode-description');
   const controls = document.querySelectorAll('.planning-controls');
+  btn.setAttribute('aria-pressed', String(isPlanningMode));
   
   if (isPlanningMode) {
     btn.textContent = '❌ Disable Planning Mode';
@@ -2736,8 +2897,10 @@ function setStatus(id, status) {
     const buttons = row.querySelectorAll('.sa-btn');
     const statusClasses = { met: 'active-met', query: 'active-query', 'not-met': 'active-notmet' };
     buttons.forEach(btn => {
-      btn.className = 'sa-btn';
-      if (assessmentStatus[id] === btn.dataset.status) btn.classList.add(statusClasses[btn.dataset.status]);
+      btn.classList.remove('active-met', 'active-query', 'active-notmet');
+      const selected = assessmentStatus[id] === btn.dataset.status;
+      if (selected) btn.classList.add(statusClasses[btn.dataset.status]);
+      btn.setAttribute('aria-pressed', String(selected));
     });
   });
   updateProgress();
@@ -2885,9 +3048,9 @@ async function exportPDF() {
   const NAVY  = [22, 35, 73];
   const TEAL  = [43, 191, 176];
   const GREY  = [138, 150, 168]; 
-  const MET   = [22, 163, 74];
-  const QUERY = [217, 119, 6];
-  const NOTMET= [220, 38, 38];
+  const MET   = [22, 101, 52];
+  const QUERY = [146, 64, 14];
+  const NOTMET= [185, 28, 28];
   const WHITE = [255, 255, 255];
   const LIGHT = [247, 248, 250];
 
@@ -3577,10 +3740,10 @@ function hideError(alertId) {
 </script>
 <footer>
   <p>© 2026 ASSESS DHT — All rights reserved. This tool is part of the ASSESS DHT project, funded by the European Union's Horizon Europe Programme under Grant Agreement Number 101137347. UK participants are supported by UKRI.<br>
-  <a href="https://assess-dht.eu" target="_blank">assess-dht.eu</a> &nbsp;·&nbsp; <a href="https://assess-dht.eu/privacy-statement-eu/" target="_blank">Privacy Statement</a></p>
+  <a href="https://assess-dht.eu" target="_blank" rel="noopener noreferrer">assess-dht.eu<span class="sr-only"> (opens in a new tab)</span></a> &nbsp;·&nbsp; <a href="https://assess-dht.eu/privacy-statement-eu/" target="_blank" rel="noopener noreferrer">Privacy Statement<span class="sr-only"> (opens in a new tab)</span></a></p>
 </footer>
 
-<button id="return-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Return to top">↑</button>
+<button id="return-to-top" onclick="returnToTop()" aria-label="Return to top" title="Return to top">↑</button>
 
 </body>
 </html>
