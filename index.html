@@ -438,7 +438,6 @@
   #export-panel { background: linear-gradient(130deg, #fff 0%, #f0fbfa 100%); border: 2px solid var(--teal); box-shadow: 0 8px 24px rgba(22,35,73,0.1); }
   #export-panel .card-title { margin-bottom: 7px; color: var(--navy); font-size: 25px; font-weight: 700; text-transform: none; letter-spacing: -0.3px; }
   .export-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .export-panel-description { max-width: 620px; margin: 0; color: var(--text2); font-size: 13px; line-height: 1.6; }
   .export-panel-download { flex-shrink: 0; padding: 12px 18px; font-size: 14px; font-weight: 700; }
   .plan-sticky-action { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; display: none; padding: 12px 24px; background: rgba(255,255,255,0.97); border-top: 1px solid var(--border); box-shadow: 0 -4px 18px rgba(22,35,73,0.12); backdrop-filter: blur(8px); }
   .plan-sticky-inner { width: 100%; max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
@@ -545,7 +544,7 @@
           <span class="intro-step-number" aria-hidden="true">3</span>
           <div>
             <h4 class="intro-step-title">Focus, save, and export your plan</h4>
-            <p class="intro-step-copy">Search by recommendation ID or keyword; filter by domain, dimension, status, or commonly requested items. Edit PICO if enabled. Save a local JSON plan and load it later, customize the plan PDF by status or domain, and optionally include explanatory notes. Letter-suffixed recommendations are omitted as separate items; their additional details can be included with the notes. You can also download the External Resources PDF with clickable links.</p>
+            <p class="intro-step-copy">Search by recommendation ID or keyword; filter by domain, dimension, status, or commonly requested items. Edit PICO if enabled. Save a local JSON plan and load it later, customize the plan PDF by status or domain, and optionally include detailed explanatory notes with relevant technology- and country-specific recommendations. You can also download the External Resources PDF with clickable links.</p>
             <div class="intro-step-next">Planning Mode statuses are set on the Evidence Report page.</div>
           </div>
         </li>
@@ -1076,7 +1075,6 @@
       <div class="export-panel-header">
         <div>
           <div class="card-title">Export PDF Plan</div>
-          <p class="export-panel-description">Download your evidence plan. Letter-suffixed IDs (e.g. SCO-015-A) are omitted as separate items; their additional details can be included with explanatory notes.</p>
         </div>
         <button class="btn btn-primary export-panel-download" onclick="exportPDF()">⬇ Download PDF Plan</button>
       </div>
@@ -1092,7 +1090,7 @@
             <span style="font-size: 18px;">📋</span>
             <div>
               <div style="font-weight: 600; font-size: 14px;">All recommendations</div>
-              <div style="font-size: 12px; color: var(--text2);">Letter-suffixed items are omitted; their notes can be included below</div>
+              <div style="font-size: 12px; color: var(--text2);">Export all applicable recommendations</div>
             </div>
           </div>
         </label>
@@ -1133,7 +1131,7 @@
           <input type="checkbox" id="export-include-notes" style="width: 17px; height: 17px; accent-color: var(--teal);">
           Include explanatory notes
         </label>
-        <p style="font-size: 12px; color: var(--text2); margin: 6px 0 0 26px;">Adds contextual details under each recommendation, including additional notes from letter-suffixed items grouped with their parent recommendation.</p>
+        <p style="font-size: 12px; color: var(--text2); margin: 6px 0 0 26px;">Select to include detailed explanatory notes, including applicable technology- and country-specific recommendations.</p>
       </div>
 
       <!-- Advanced Domain Options -->
@@ -1219,7 +1217,7 @@
         The Evidence Planning page is for review and export; statuses are read-only here. Search by recommendation ID or keywords, then filter by domain, dimension, planning status, or commonly requested categories. If PICO is enabled, review it and select the edit toggle to change it.</p>
 
         <p><strong>Save or export</strong><br>
-        Use <strong>Save</strong> to download a local JSON plan and <strong>Load</strong> on the profile or planning page to resume it later. The plan stays on your device. In <strong>Customize PDF contents</strong>, filter by status or domain and optionally include explanatory notes. Recommendations with letter-suffixed IDs (e.g. SCO-015-A) are omitted as separate items; when explanatory notes are selected, their additional details are included under the parent recommendation. The External Resources section has a separate PDF download with clickable links.</p>
+        Use <strong>Save</strong> to download a local JSON plan and <strong>Load</strong> on the profile or planning page to resume it later. The plan stays on your device. In <strong>Customize PDF contents</strong>, filter by status or domain and optionally include detailed explanatory notes, including applicable technology- and country-specific recommendations. The External Resources section has a separate PDF download with clickable links.</p>
       </div>
     </div>
 
