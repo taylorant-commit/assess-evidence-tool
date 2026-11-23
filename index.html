@@ -405,6 +405,12 @@
   .modal-body h3:first-child { margin-top: 0; }
   .modal-body ul { margin-left: 20px; margin-bottom: 16px; }
   .modal-body li { margin-bottom: 10px; }
+  .intro-steps { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0 0 20px; }
+  .intro-steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: start; gap: 12px; margin: 0; padding: 14px 16px; border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 9px; background: linear-gradient(135deg, var(--surface), var(--surface2)); }
+  .intro-step-number { display: flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%; background: var(--teal); color: white; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 800; }
+  .intro-step-title { margin: 0 0 4px; color: var(--navy); font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700; }
+  .intro-step-copy { margin: 0 0 6px; font-size: 14px; line-height: 1.5; }
+  .intro-step-next { color: var(--teal-dark); font-size: 12px; font-weight: 700; }
   
   .modal-footer { padding: 20px 30px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; background: var(--surface2); }
 
@@ -509,12 +515,33 @@
         </div>
       </div>
 
-      <h3>How to use it</h3>
-      <ul>
-        <li><strong>Step 1: Technology Profile</strong> — Describe the medical purpose, hardware/software, AI, and autonomous functions. Target-market filtering is optional: leave it off for general recommendations and EU resources, or select supported markets to add local requirements and resources. You can also narrow by HTA domain and generate a PICO framework.</li>
-        <li><strong>Step 2: Evidence Report</strong> — Review applicable recommendations by domain. Use <strong>+</strong> on a recommendation to expand its notes, or <strong>Expand All</strong> to open every domain. Enable <strong>Planning Mode</strong> here to mark recommendations Generated, Uncertain, or Outstanding; the help modal explains each status.</li>
-        <li><strong>Step 3: Evidence Planning</strong> — Search by recommendation ID or keyword, then filter by domain, dimension, status, or commonly requested items. If PICO is enabled, review and edit it here. Save a local JSON plan to resume later, customize the plan PDF by status or domain, or download a separate External Resources PDF with clickable links. Set progress on Step 2; statuses are read-only here.</li>
-      </ul>
+      <h3>How to use the tool</h3>
+      <ol class="intro-steps">
+        <li>
+          <span class="intro-step-number" aria-hidden="true">1</span>
+          <div>
+            <h4 class="intro-step-title">Set up your technology profile</h4>
+            <p class="intro-step-copy">Enter your technology’s medical purpose, type, AI, and autonomous functions. Target markets are optional: leave them off for general recommendations, or select supported markets to add local requirements and resources. You can also narrow by HTA domain or enable PICO to create a research question.</p>
+            <div class="intro-step-next">NEXT: Generate Evidence Generation Report →</div>
+          </div>
+        </li>
+        <li>
+          <span class="intro-step-number" aria-hidden="true">2</span>
+          <div>
+            <h4 class="intro-step-title">Review recommendations and track evidence</h4>
+            <p class="intro-step-copy">Expand notes with <strong>+</strong> or open every domain with <strong>Expand All</strong>. Turn on <strong>Planning Mode</strong> to mark recommendations Generated, Uncertain, or Outstanding.</p>
+            <div class="intro-step-next">NEXT: Review &amp; Export Plan →</div>
+          </div>
+        </li>
+        <li>
+          <span class="intro-step-number" aria-hidden="true">3</span>
+          <div>
+            <h4 class="intro-step-title">Focus, save, and export your plan</h4>
+            <p class="intro-step-copy">Search by recommendation ID or keyword; filter by domain, dimension, status, or commonly requested items. Edit PICO if enabled. Save a local JSON plan and load it later, customize the plan PDF by status or domain, or download the separate External Resources PDF with clickable links.</p>
+            <div class="intro-step-next">Planning Mode statuses are set on the Evidence Report page.</div>
+          </div>
+        </li>
+      </ol>
 
       <h3>How to use the recommendations</h3>
       <p>These recommendations represent best practices and common expectations from European HTA bodies. Use them to guide clinical study designs, data collection, and HTA evidence planning. HTA agencies differ in remit and requirements, so <strong>always check the requirements of the agency where you intend to submit.</strong></p>
