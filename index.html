@@ -706,39 +706,29 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Target European Countries</div>
+      <div class="card-title">Target Markets (optional)</div>
       <div class="form-field">
-        <label>Select all countries where you plan to submit or are active <span class="req">*</span></label>
+        <label>Select markets where you plan to submit or are active</label>
+        <div class="field-hint" style="margin: 0 0 12px; line-height: 1.5;">With no selections, all general recommendations and general EU resources are included. Add a market to include its country-specific requirements and resources.</div>
         <div class="country-grid" id="f-countries-grid">
-          <label class="country-checkbox"><input type="checkbox" value="Austria"> <span>Austria</span></label>
+          <div style="grid-column: 1 / -1; font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text3); margin-top: 4px;">EU-wide resources</div>
+          <label class="country-checkbox"><input type="checkbox" value="European Union"> <span>EU-wide HTA / JCA resources</span></label>
+
+          <div style="grid-column: 1 / -1; font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text3); margin-top: 8px;">Countries with specific requirements or resources</div>
           <label class="country-checkbox"><input type="checkbox" value="Belgium"> <span>Belgium</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Bulgaria"> <span>Bulgaria</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Croatia"> <span>Croatia</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Cyprus"> <span>Cyprus</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Czechia"> <span>Czechia</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Denmark"> <span>Denmark</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Estonia"> <span>Estonia</span></label>
           <label class="country-checkbox"><input type="checkbox" value="Finland"> <span>Finland</span></label>
           <label class="country-checkbox"><input type="checkbox" value="France"> <span>France</span></label>
           <label class="country-checkbox"><input type="checkbox" value="Germany"> <span>Germany</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Greece"> <span>Greece</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Hungary"> <span>Hungary</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Ireland"> <span>Ireland</span></label>
           <label class="country-checkbox"><input type="checkbox" value="Italy"> <span>Italy</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Latvia"> <span>Latvia</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Lithuania"> <span>Lithuania</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Luxembourg"> <span>Luxembourg</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Malta"> <span>Malta</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Netherlands"> <span>Netherlands</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Poland"> <span>Poland</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Portugal"> <span>Portugal</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Romania"> <span>Romania</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Slovakia"> <span>Slovakia</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Slovenia"> <span>Slovenia</span></label>
           <label class="country-checkbox"><input type="checkbox" value="Spain"> <span>Spain</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="Sweden"> <span>Sweden</span></label>
-          <label class="country-checkbox"><input type="checkbox" value="United Kingdom"> <span>United Kingdom</span></label>
+
+          <div style="grid-column: 1 / -1; font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text3); margin-top: 8px;">United Kingdom</div>
+          <label class="country-checkbox"><input type="checkbox" value="United Kingdom" data-uk-target="all" onchange="handleUKMarketSelection(this)"> <span>United Kingdom (England, Scotland and Wales)</span></label>
+          <label class="country-checkbox" style="margin-left: 16px;"><input type="checkbox" value="England" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>England only</span></label>
+          <label class="country-checkbox" style="margin-left: 16px;"><input type="checkbox" value="Scotland" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>Scotland only</span></label>
+          <label class="country-checkbox" style="margin-left: 16px;"><input type="checkbox" value="Wales" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>Wales only</span></label>
         </div>
+        <div class="field-hint" style="margin-top: 10px; line-height: 1.5;">UK-wide resources are included when United Kingdom, England, Scotland, or Wales is selected. Select an individual nation if you are targeting only that part of the UK.</div>
       </div>
     </div>
 
@@ -1433,7 +1423,9 @@ function matchesAny(cellValue, userValues) {
 }
 
 function profileTargetsEU(profile) {
-  return (profile.countries || []).some(country => EU_MEMBER_STATES.has(country.toLowerCase()));
+  return (profile.countries || []).some(country =>
+    country.toLowerCase() === 'european union' || EU_MEMBER_STATES.has(country.toLowerCase())
+  );
 }
 
 function isEUHTARegulationResource(resource) {
@@ -1446,7 +1438,12 @@ function isEUHTARegulationResource(resource) {
 
 function getSelectedExternalResourceCountries(profile) {
   const countries = profile.countries || [];
-  return [...new Set([...countries, ...getSelectedCountryRegions(countries)])];
+  const regions = getSelectedCountryRegions(countries);
+  const selected = [...countries, ...regions];
+  if (regions.some(country => ['england', 'scotland', 'wales'].includes(country.toLowerCase()))) {
+    selected.push('United Kingdom');
+  }
+  return [...new Set(selected)];
 }
 
 function filterExternalResources(profile) {
@@ -1465,9 +1462,24 @@ function filterRequirements(profile) {
   return requirementsData.filter(req => {
     if (!matchesNonCountryProfile(req, profile)) return false;
     const countryCandidates = getRequirementCountryCandidates(req, profile);
+    if (countryCandidates.length === 0) {
+      const applicableCountries = splitApplicabilityValues(req['Applicability - Country']);
+      return applicableCountries.length === 0 || applicableCountries.some(country => country.toLowerCase() === GENERAL);
+    }
     const notRelevant = new Set(splitApplicabilityValues(req['Not relevant']).map(value => value.toLowerCase()));
     return countryCandidates.some(country => !notRelevant.has(country.toLowerCase()));
   });
+}
+
+function handleUKMarketSelection(input) {
+  if (!input.checked) return;
+  const allUK = document.querySelector('#f-countries-grid input[data-uk-target="all"]');
+  const ukRegions = document.querySelectorAll('#f-countries-grid input[data-uk-target="region"]');
+  if (input.dataset.ukTarget === 'all') {
+    ukRegions.forEach(region => { region.checked = false; });
+  } else if (input.dataset.ukTarget === 'region' && allUK) {
+    allUK.checked = false;
+  }
 }
 
 function splitApplicabilityValues(value) {
@@ -1535,7 +1547,8 @@ function fillTestData() {
   document.getElementById('f-autonomous').value = 'Yes';
   
   const countryCheckboxes = document.querySelectorAll('#f-countries-grid input[type=checkbox]');
-  ['Germany', 'France', 'Netherlands', 'Sweden', 'United Kingdom'].forEach(country => {
+  countryCheckboxes.forEach(checkbox => { checkbox.checked = false; });
+  ['Germany', 'France', 'United Kingdom'].forEach(country => {
     const checkbox = Array.from(countryCheckboxes).find(cb => cb.value === country);
     if (checkbox) checkbox.checked = true;
   });
@@ -1570,8 +1583,8 @@ function generateReport() {
     const countryCheckboxes = document.querySelectorAll('#f-countries-grid input[type=checkbox]:checked');
     const countries = Array.from(countryCheckboxes).map(cb => cb.value);
 
-    if (!name || purposes.length === 0 || hwsw.length === 0 || !ai || !autonomous || countries.length === 0) {
-      showError('profile-error', 'profile-error-msg', 'Please fill in all required fields, select at least one medical purpose, select hardware/software type, and select at least one country.');
+    if (!name || purposes.length === 0 || hwsw.length === 0 || !ai || !autonomous) {
+      showError('profile-error', 'profile-error-msg', 'Please fill in all required fields, select at least one medical purpose, hardware/software type, AI status, and autonomy status. Target markets are optional.');
       return false;
     }
     hideError('profile-error');
@@ -1721,9 +1734,22 @@ async function loadSavedPlan(file) {
 
     const purposes = restoreCheckboxes('input[name="purpose"]', profile.purposes);
     const hwsw = restoreCheckboxes('input[name="hwsw"]', profile.hwsw);
-    const countries = restoreCheckboxes('#f-countries-grid input[type="checkbox"]', profile.countries);
-    if (!purposes.length || !hwsw.length || !countries.length) {
-      throw new Error('The saved plan is missing a required medical purpose, technology type, or target country.');
+    const targetSelector = '#f-countries-grid input[type="checkbox"]';
+    const availableTargets = new Set(Array.from(document.querySelectorAll(targetSelector)).map(checkbox => checkbox.value));
+    const restoredTargets = [];
+    let targetMarketsChanged = false;
+    (Array.isArray(profile.countries) ? profile.countries : []).forEach(country => {
+      if (availableTargets.has(country)) restoredTargets.push(country);
+      else if (EU_MEMBER_STATES.has(String(country).toLowerCase())) {
+        restoredTargets.push('European Union');
+        targetMarketsChanged = true;
+      } else {
+        targetMarketsChanged = true;
+      }
+    });
+    restoreCheckboxes(targetSelector, [...new Set(restoredTargets)]);
+    if (!purposes.length || !hwsw.length) {
+      throw new Error('The saved plan is missing a required medical purpose or technology type.');
     }
 
     const aiSelect = document.getElementById('f-ai');
@@ -1798,10 +1824,10 @@ async function loadSavedPlan(file) {
     }
 
     updateProgress();
-    const libraryChanged = savedPlan.libraryRecordCount !== requirementsData.length ||
+    const libraryChanged = targetMarketsChanged || savedPlan.libraryRecordCount !== requirementsData.length ||
       Object.keys(savedStatuses).some(id => !validIds.has(id));
     alert(libraryChanged
-      ? 'Plan loaded. The recommendations library has changed since this file was saved, so some statuses may no longer match.'
+      ? 'Plan loaded. The recommendations library or target-market options have changed since this file was saved; some saved markets or statuses may not map exactly.'
       : 'Plan loaded. Your evidence ratings and saved filters have been restored.');
   } catch (error) {
     console.error('Could not load saved plan:', error);
@@ -1888,14 +1914,16 @@ function renderReport(profile, results, userPico, excludedResults = []) {
   const autonomousLabel = profile.autonomous === 'Yes' ? 'Autonomous' : 'Non-autonomous';
   const purposeLabels = profile.purposes.join(', ');
   const hwswLabels = profile.hwsw.join(', ');
-  const countryLabels = profile.countries.join(', ');
+  const countryLabels = profile.countries.length
+    ? profile.countries.map(country => country === 'European Union' ? 'EU-wide HTA/JCA resources' : country).join(', ')
+    : 'General recommendations only';
 
   document.getElementById('report-profile-summary').innerHTML = `
     <div class="profile-tag"><div class="tag-label">Medical purpose</div><div class="tag-value">${purposeLabels}</div></div>
     <div class="profile-tag"><div class="tag-label">Type</div><div class="tag-value">${hwswLabels}</div></div>
     <div class="profile-tag"><div class="tag-label">AI Functionality</div><div class="tag-value">${aiLabel}</div></div>
     <div class="profile-tag"><div class="tag-label">Autonomous Functions</div><div class="tag-value">${autonomousLabel}</div></div>
-    <div class="profile-tag"><div class="tag-label">Countries</div><div class="tag-value">${countryLabels}</div></div>
+    <div class="profile-tag"><div class="tag-label">Target markets</div><div class="tag-value">${countryLabels}</div></div>
   `;
 
   const filteredOutContainer = document.getElementById('filtered-out-container');
@@ -2103,7 +2131,7 @@ function renderReport(profile, results, userPico, excludedResults = []) {
   document.getElementById('report-stats').innerHTML = `
     <div class="stat-card"><div class="stat-num">${totalReqs}</div><div class="stat-label">Applicable recommendations</div></div>
     <div class="stat-card"><div class="stat-num">${domains.length}</div><div class="stat-label">HTA domains covered</div></div>
-    <div class="stat-card"><div class="stat-num">${profile.countries.length}</div><div class="stat-label">Target countries</div></div>
+    <div class="stat-card"><div class="stat-num">${profile.countries.length}</div><div class="stat-label">Target markets selected</div></div>
   `;
 
   const noResultsEl = document.getElementById('report-no-results');
@@ -2227,8 +2255,9 @@ function getPurposeLabel(req, profile) {
   const reqAutonomous = req['Applicability - autonomous functions'] || '';
   if (reqAutonomous !== 'General' && reqAutonomous === profile.autonomous) labels.push(reqAutonomous === 'Yes' ? 'Autonomous systems' : 'Non-autonomous systems');
   
-  const reqCountries = (req['Applicability - Country'] || '').split('|').filter(c => c && c !== 'General');
-  const matchedCountries = reqCountries.filter(c => profile.countries.includes(c.trim()));
+  const reqCountries = (req['Applicability - Country'] || '').split('|').filter(c => c && c.toLowerCase() !== GENERAL);
+  const selectedRegions = new Set(getSelectedCountryRegions(profile.countries).map(country => country.toLowerCase()));
+  const matchedCountries = reqCountries.filter(c => selectedRegions.has(c.trim().toLowerCase()));
   if (matchedCountries.length > 0) labels.push(`Specific to ${matchedCountries.join(', ')}`);
   
   return labels.length > 0 ? labels.join(' • ') : 'Additional requirement';
@@ -3096,12 +3125,15 @@ async function exportResourcesPDF() {
   doc.setFontSize(8);
   doc.text(`Generated ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`, MARGIN, 39);
 
-  const countryList = (currentProfile?.countries || []).join(', ');
+  const countryMarkets = (currentProfile?.countries || []).map(country =>
+    country === 'European Union' ? 'EU-wide HTA/JCA resources' : country
+  );
+  const countryList = countryMarkets.length ? clean(countryMarkets.join(', ')) : 'General recommendations only';
   doc.setTextColor(...NAVY); doc.setFontSize(9); doc.setFont('helvetica', 'bold');
   doc.text('Applicable resources', MARGIN, y);
   y += 5;
   doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(...GREY);
-  const countryLines = doc.splitTextToSize(`Target countries: ${clean(countryList)}`, CONTENT_W - 40);
+  const countryLines = doc.splitTextToSize(`Target markets: ${countryList}`, CONTENT_W - 40);
   doc.text(countryLines, MARGIN, y);
   doc.text(`${currentApplicableResources.length} resources`, PAGE_W - MARGIN, y, { align: 'right' });
   y += countryLines.length * 4 + 4;
