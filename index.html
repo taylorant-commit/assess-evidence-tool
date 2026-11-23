@@ -435,6 +435,11 @@
   .pdf-options { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 12px; }
   .pdf-options summary { cursor: pointer; color: var(--navy); font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; }
   .pdf-options[open] summary { margin-bottom: 14px; }
+  #export-panel { background: linear-gradient(130deg, #fff 0%, #f0fbfa 100%); border: 2px solid var(--teal); box-shadow: 0 8px 24px rgba(22,35,73,0.1); }
+  #export-panel .card-title { margin-bottom: 7px; color: var(--navy); font-size: 18px; letter-spacing: 0.4px; }
+  .export-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .export-panel-description { max-width: 620px; margin: 0; color: var(--text2); font-size: 13px; line-height: 1.6; }
+  .export-panel-download { flex-shrink: 0; padding: 12px 18px; font-size: 14px; font-weight: 700; }
   .plan-sticky-action { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; display: none; padding: 12px 24px; background: rgba(255,255,255,0.97); border-top: 1px solid var(--border); box-shadow: 0 -4px 18px rgba(22,35,73,0.12); backdrop-filter: blur(8px); }
   .plan-sticky-inner { width: 100%; max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
   .plan-sticky-copy { display: flex; flex-direction: column; gap: 2px; color: var(--navy); }
@@ -483,6 +488,8 @@
 
   @media (max-width: 680px) {
     .pico-editor-header { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .export-panel-header { align-items: stretch; flex-direction: column; gap: 14px; }
+    .export-panel-download { width: 100%; justify-content: center; }
     .req-summary { flex-wrap: wrap; }
     .req-text { flex-basis: calc(100% - 55px); }
     .sa-buttons { width: 100%; margin-left: 0 !important; justify-content: flex-end; flex-wrap: wrap; }
@@ -538,7 +545,7 @@
           <span class="intro-step-number" aria-hidden="true">3</span>
           <div>
             <h4 class="intro-step-title">Focus, save, and export your plan</h4>
-            <p class="intro-step-copy">Search by recommendation ID or keyword; filter by domain, dimension, status, or commonly requested items. Edit PICO if enabled. Save a local JSON plan and load it later, customize the plan PDF by status or domain, and optionally include explanatory notes. Letter-suffixed recommendations are omitted by default but can be included separately. You can also download the External Resources PDF with clickable links.</p>
+            <p class="intro-step-copy">Search by recommendation ID or keyword; filter by domain, dimension, status, or commonly requested items. Edit PICO if enabled. Save a local JSON plan and load it later, customize the plan PDF by status or domain, and optionally include explanatory notes. Letter-suffixed recommendations are omitted as separate items; their additional details can be included with the notes. You can also download the External Resources PDF with clickable links.</p>
             <div class="intro-step-next">Planning Mode statuses are set on the Evidence Report page.</div>
           </div>
         </li>
@@ -1065,9 +1072,14 @@
     </div>
 
     <!-- Export panel -->
-    <div class="card" id="export-panel" style="background: var(--surface2);">
-      <div class="card-title">Export PDF Plan</div>
-      <p style="font-size: 13px; color: var(--text2); margin-bottom: 14px;">Quick export omits recommendations with letter-suffixed IDs (e.g. SCO-015-A). Open the options to include explanatory notes or export lettered recommendations as separate items.</p>
+    <div class="card" id="export-panel">
+      <div class="export-panel-header">
+        <div>
+          <div class="card-title">Export PDF Plan</div>
+          <p class="export-panel-description">Download your evidence plan. Letter-suffixed IDs (e.g. SCO-015-A) are omitted as separate items; their additional details can be included with explanatory notes.</p>
+        </div>
+        <button class="btn btn-primary export-panel-download" onclick="exportPDF()">⬇ Download PDF Plan</button>
+      </div>
 
       <details class="pdf-options" id="export-options-details">
         <summary>Customize PDF contents</summary>
@@ -1080,7 +1092,7 @@
             <span style="font-size: 18px;">📋</span>
             <div>
               <div style="font-weight: 600; font-size: 14px;">All recommendations</div>
-              <div style="font-size: 12px; color: var(--text2);">Letter-suffixed items are controlled by the options below</div>
+              <div style="font-size: 12px; color: var(--text2);">Letter-suffixed items are omitted; their notes can be included below</div>
             </div>
           </div>
         </label>
@@ -1121,14 +1133,7 @@
           <input type="checkbox" id="export-include-notes" style="width: 17px; height: 17px; accent-color: var(--teal);">
           Include explanatory notes
         </label>
-        <p style="font-size: 12px; color: var(--text2); margin: 6px 0 0 26px;">Adds contextual details under each recommendation. Notes from letter-suffixed items are grouped with their parent unless included separately below.</p>
-      </div>
-      <div style="padding: 12px 14px; margin-bottom: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;">
-        <label for="export-include-lettered" style="display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer;">
-          <input type="checkbox" id="export-include-lettered" style="width: 17px; height: 17px; accent-color: var(--teal);">
-          Include letter-suffixed recommendations as separate items
-        </label>
-        <p style="font-size: 12px; color: var(--text2); margin: 6px 0 0 26px;">Off by default to avoid repeating the parent recommendation. For example, SCO-015-A is omitted unless you select this option; included items follow the parent’s planning status. Select explanatory notes to see their additional detail.</p>
+        <p style="font-size: 12px; color: var(--text2); margin: 6px 0 0 26px;">Adds contextual details under each recommendation, including additional notes from letter-suffixed items grouped with their parent recommendation.</p>
       </div>
 
       <!-- Advanced Domain Options -->
@@ -1146,7 +1151,7 @@
       </div>
 
       <button class="btn btn-primary" onclick="exportPDF()" style="width: 100%;">
-        ⬇ Export using selected options
+        ⬇ Export PDF with selected options
       </button>
         </div>
       </details>
@@ -1214,7 +1219,7 @@
         The Evidence Planning page is for review and export; statuses are read-only here. Search by recommendation ID or keywords, then filter by domain, dimension, planning status, or commonly requested categories. If PICO is enabled, review it and select the edit toggle to change it.</p>
 
         <p><strong>Save or export</strong><br>
-        Use <strong>Save</strong> to download a local JSON plan and <strong>Load</strong> on the profile or planning page to resume it later. The plan stays on your device. In <strong>Customize PDF contents</strong>, filter by status or domain and optionally include explanatory notes. Recommendations with letter-suffixed IDs (e.g. SCO-015-A) are omitted as separate items by default; select the option to include them separately, or include their notes under the parent recommendation. The External Resources section has a separate PDF download with clickable links.</p>
+        Use <strong>Save</strong> to download a local JSON plan and <strong>Load</strong> on the profile or planning page to resume it later. The plan stays on your device. In <strong>Customize PDF contents</strong>, filter by status or domain and optionally include explanatory notes. Recommendations with letter-suffixed IDs (e.g. SCO-015-A) are omitted as separate items; when explanatory notes are selected, their additional details are included under the parent recommendation. The External Resources section has a separate PDF download with clickable links.</p>
       </div>
     </div>
 
@@ -2843,11 +2848,10 @@ async function exportPDF() {
   const logoData = await getPdfLogoData();
   const filter = document.querySelector('input[name="export-filter"]:checked')?.value || 'all';
   const includeExplanatoryNotes = document.getElementById('export-include-notes').checked;
-  const includeLetteredRecommendations = document.getElementById('export-include-lettered').checked;
   const isLetterSuffixedRecommendation = recommendation => /-[A-Z]+$/i.test(String(recommendation['Recommendation ID'] || '').trim());
   const baseRecommendationId = recommendationId => String(recommendationId || '').trim().replace(/-[A-Z]+$/i, '');
   const mainRecommendations = currentResults.filter(recommendation => !isLetterSuffixedRecommendation(recommendation));
-  const exportRecommendations = includeLetteredRecommendations ? currentResults : mainRecommendations;
+  const exportRecommendations = mainRecommendations;
   const letteredRecommendationsByBase = new Map();
   currentResults.filter(isLetterSuffixedRecommendation).forEach(recommendation => {
     const baseId = baseRecommendationId(recommendation['Recommendation ID']);
@@ -3162,9 +3166,7 @@ async function exportPDF() {
 
         if (includeExplanatoryNotes) {
           const noteRecords = [r];
-          if (!includeLetteredRecommendations && !isLetterSuffixedRecommendation(r)) {
-            noteRecords.push(...(letteredRecommendationsByBase.get(baseRecommendationId(r['Recommendation ID'])) || []));
-          }
+          noteRecords.push(...(letteredRecommendationsByBase.get(baseRecommendationId(r['Recommendation ID'])) || []));
           const notesText = noteRecords.map(noteRecord => {
             const explanatoryNotes = String(noteRecord['Explanatory notes'] || '').replace(/•/g, '- ').replace(/\r\n?/g, '\n').trim();
             if (!explanatoryNotes) return '';
