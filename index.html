@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASSESS-DHT Evidence Generation Support Tool</title>
+<title>ASSESS DHT Compass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -493,12 +493,12 @@
 <div class="modal-overlay" id="intro-modal">
   <div class="modal-content">
     <div class="modal-header">
-      <h2>Welcome to the ASSESS DHT Evidence Generation Support Tool (EGST)</h2>
+      <h2>Welcome to ASSESS DHT Compass</h2>
       <button class="modal-close" onclick="closeIntroModal()" title="Close">×</button>
     </div>
     <div class="modal-body">
       <h3>What is this tool?</h3>
-      <p>The Evidence Generation Support Tool helps digital health technology (DHT) developers identify which Health Technology Assessment (HTA) evidence recommendations apply to their specific product.</p>
+      <p>ASSESS DHT Compass helps digital health technology (DHT) developers identify which Health Technology Assessment (HTA) evidence recommendations apply to their product.</p>
       
       <div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: 7px; background: rgba(217,48,37,0.07); border: 1px solid rgba(217,48,37,0.25); margin: 16px 0; font-size: 13px; line-height: 1.5; color: var(--text);">
         <span style="color: var(--danger); font-size: 16px; margin-top: -2px;">⚠</span>
@@ -556,7 +556,7 @@
     </div>
     <div class="logo-divider"></div>
     <div class="logo-tool-name">
-      <strong>Evidence Generation Support Tool</strong>
+      <strong>Compass</strong>
     </div>
   </div>
   <div class="header-right">
@@ -1148,7 +1148,7 @@
   <div class="page" id="page-user-guide">
     <div class="section-head">
       <h2>User Guide & Disclaimers</h2>
-      <p>Instructions on how to navigate the ASSESS DHT Evidence Generation Support Tool and important information regarding its use.</p>
+        <p>Instructions on how to navigate ASSESS DHT Compass and important information regarding its use.</p>
     </div>
 
     <div class="card">
@@ -1171,9 +1171,9 @@
       <div style="font-size: 14px; color: var(--text); line-height: 1.6;">
         <p style="margin-bottom: 12px; font-size: 16px; color: var(--navy);"><strong>Is my technology data safe and private?</strong></p>
         <p style="margin-bottom: 12px;"><strong>Yes, your data is completely secure and private.</strong></p>
-        <p style="margin-bottom: 12px;">The ASSESS DHT Evidence Generation Support Tool is designed with a "client-side only" architecture, meaning all data processing happens locally within your own web browser. You can safely input sensitive or proprietary details about your digital health technology without risking exposure, data leaks, or third-party tracking.</p>
+        <p style="margin-bottom: 12px;">ASSESS DHT Compass is designed with a "client-side only" architecture, meaning all data processing happens locally within your own web browser. You can safely input sensitive or proprietary details about your digital health technology without risking exposure, data leaks, or third-party tracking.</p>
         
-        <p style="margin-bottom: 8px;">The ASSESS DHT EGST has:</p>
+        <p style="margin-bottom: 8px;">ASSESS DHT Compass has:</p>
         <ul style="margin-left: 20px; margin-bottom: 0;">
           <li style="margin-bottom: 6px;"><strong>No Cloud Storage:</strong> We do not have a backend database. Your technology profile, PICO framework details, and evidence planning statuses are never transmitted to, or stored on, any external servers.</li>
           <li style="margin-bottom: 6px;"><strong>Local PDF Generation:</strong> When you click "Export PDF", the document is generated entirely by your browser, not by a remote server processing your inputs.</li>
@@ -1648,7 +1648,8 @@ function generateReport() {
   }
 }
 
-const SAVED_PLAN_FORMAT = 'ASSESS-DHT-EGST-PLAN';
+const SAVED_PLAN_FORMAT = 'ASSESS-DHT-COMPASS-PLAN';
+const LEGACY_SAVED_PLAN_FORMAT = 'ASSESS-DHT-EGST-PLAN';
 const SAVED_PLAN_VERSION = 1;
 
 function promptLoadSavedPlan() {
@@ -1716,7 +1717,7 @@ function savePlan() {
   const downloadUrl = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = downloadUrl;
-  link.download = `ASSESS-DHT_Plan_${filenameBase}_${filenameDate}.json`;
+  link.download = `ASSESS-DHT_Compass_Plan_${filenameBase}_${filenameDate}.json`;
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -1737,7 +1738,7 @@ async function loadSavedPlan(file) {
   try {
     if (file.size > 5 * 1024 * 1024) throw new Error('The selected plan file is larger than expected.');
     const savedPlan = JSON.parse(await file.text());
-    if (savedPlan.format !== SAVED_PLAN_FORMAT || savedPlan.version !== SAVED_PLAN_VERSION) {
+    if (![SAVED_PLAN_FORMAT, LEGACY_SAVED_PLAN_FORMAT].includes(savedPlan.format) || savedPlan.version !== SAVED_PLAN_VERSION) {
       throw new Error('This is not a supported ASSESS DHT saved plan file.');
     }
 
@@ -2768,7 +2769,7 @@ function addPdfLogoLockup(doc, logoData, x, y, logoWidth) {
   doc.line(dividerX, y + 2, dividerX, y + logoHeight - 2);
   const titleX = dividerX + 7;
   doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
-  doc.text('Evidence Generation Support Tool', titleX, y + logoHeight / 2 + 1.5);
+  doc.text('Compass', titleX, y + logoHeight / 2 + 1.5);
   return { titleX, logoHeight };
 }
 
@@ -2793,6 +2794,7 @@ async function exportPDF() {
 
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  doc.setProperties({ title: 'ASSESS DHT Compass - Evidence Plan', subject: 'Evidence generation plan' });
 
   const sanitizeForPDF = (text) => {
     if (!text) return '';
@@ -2829,7 +2831,7 @@ async function exportPDF() {
   const addFooter = () => {
     const pageNum = doc.internal.getCurrentPageInfo().pageNumber;
     doc.setFontSize(8); doc.setTextColor(...GREY);
-    doc.text('ASSESS DHT Evidence Generation Support Tool', MARGIN, PAGE_H - 8);
+    doc.text('ASSESS DHT Compass', MARGIN, PAGE_H - 8);
     doc.text(`Page ${pageNum}`, PAGE_W - MARGIN, PAGE_H - 8, { align: 'right' });
     doc.setDrawColor(...TEAL);
     doc.setLineWidth(0.5);
@@ -2969,7 +2971,7 @@ async function exportPDF() {
     doc.setFontSize(10); doc.setTextColor(...GREY);
     doc.text('No recommendations match the selected filters.', MARGIN, y + 8);
     addFooter();
-    doc.save(`ASSESS-DHT_${(currentProfile?.name || 'Plan').replace(/\s+/g,'_')}.pdf`);
+    doc.save(`ASSESS-DHT_Compass_Plan_${(currentProfile?.name || 'Plan').replace(/\s+/g,'_')}.pdf`);
     return;
   }
 
@@ -3067,7 +3069,7 @@ async function exportPDF() {
 
   addFooter();
   const safeFilename = sanitizeForPDF(currentProfile?.name || 'Evidence_Plan').replace(/\s+/g,'_');
-  doc.save(`ASSESS-DHT_Evidence_Plan_${safeFilename}.pdf`);
+  doc.save(`ASSESS-DHT_Compass_Plan_${safeFilename}.pdf`);
 }
 
 function getValidResourceUrl(value) {
@@ -3111,7 +3113,7 @@ async function exportResourcesPDF() {
   const addFooter = () => {
     const pageNum = doc.internal.getCurrentPageInfo().pageNumber;
     doc.setFontSize(8); doc.setTextColor(...GREY);
-    doc.text('ASSESS DHT Evidence Generation Support Tool', MARGIN, PAGE_H - 8);
+    doc.text('ASSESS DHT Compass', MARGIN, PAGE_H - 8);
     doc.text(`Page ${pageNum}`, PAGE_W - MARGIN, PAGE_H - 8, { align: 'right' });
     doc.setDrawColor(...TEAL); doc.setLineWidth(0.5);
     doc.line(MARGIN, PAGE_H - 12, PAGE_W - MARGIN, PAGE_H - 12);
@@ -3137,7 +3139,7 @@ async function exportResourcesPDF() {
     return { lines, fontSize, fontStyle, color, gap, url, lineHeight: fontSize * 0.48 };
   };
 
-  doc.setProperties({ title: 'ASSESS DHT External Resources', subject: 'Applicable external HTA resources' });
+  doc.setProperties({ title: 'ASSESS DHT Compass - External Resources', subject: 'Applicable external HTA resources' });
   doc.setFillColor(...NAVY); doc.rect(0, 0, PAGE_W, 44, 'F');
   doc.setFillColor(...TEAL); doc.rect(0, 40, PAGE_W, 4, 'F');
   const logoLockup = addPdfLogoLockup(doc, logoData, MARGIN, 5, 69);
@@ -3204,7 +3206,7 @@ async function exportResourcesPDF() {
 
   addFooter();
   const filename = clean(currentProfile?.name || 'Plan').trim().replace(/\s+/g, '_');
-  doc.save(`ASSESS-DHT_External_Resources_${filename}.pdf`);
+  doc.save(`ASSESS-DHT_Compass_External_Resources_${filename}.pdf`);
 }
 
 // =============================================
@@ -3216,6 +3218,7 @@ async function exportReportPDF() {
   const logoData = await getPdfLogoData();
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  doc.setProperties({ title: 'ASSESS DHT Compass - Evidence Report', subject: 'Applicable HTA evidence recommendations' });
 
   const sanitizeForPDF = (text) => {
     if (!text) return '';
@@ -3249,7 +3252,7 @@ async function exportReportPDF() {
   const addFooter = () => {
     const pageNum = doc.internal.getCurrentPageInfo().pageNumber;
     doc.setFontSize(8); doc.setTextColor(...GREY);
-    doc.text('ASSESS DHT Evidence Generation Support Tool', MARGIN, PAGE_H - 8);
+    doc.text('ASSESS DHT Compass', MARGIN, PAGE_H - 8);
     doc.text(`Page ${pageNum}`, PAGE_W - MARGIN, PAGE_H - 8, { align: 'right' });
     doc.setDrawColor(...TEAL);
     doc.setLineWidth(0.5);
@@ -3399,7 +3402,7 @@ async function exportReportPDF() {
 
   addFooter();
   const safeFilename = sanitizeForPDF(currentProfile?.name || 'Evidence_Report').replace(/\s+/g,'_');
-  doc.save(`ASSESS-DHT_Report_${safeFilename}.pdf`);
+  doc.save(`ASSESS-DHT_Compass_Report_${safeFilename}.pdf`);
 }
 
 function formatNotes(text) {

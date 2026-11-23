@@ -1,4 +1,4 @@
-# ASSESS-DHT Evidence Generation Support Tool
+# ASSESS DHT Compass
 
 Interactive tool designed to aid digital health technology developers in preparing their evidence for HTA. The tool provides a list of HTA evidence recommendations based on existing European requirements and provides guidance to developers for demonstrating each recommendation.
 
