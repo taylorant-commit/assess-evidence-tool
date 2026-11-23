@@ -538,7 +538,7 @@
           <span class="intro-step-number" aria-hidden="true">3</span>
           <div>
             <h4 class="intro-step-title">Focus, save, and export your plan</h4>
-            <p class="intro-step-copy">Search by recommendation ID or keyword; filter by domain, dimension, status, or commonly requested items. Edit PICO if enabled. Save a local JSON plan and load it later, customize the plan PDF by status or domain, or download the separate External Resources PDF with clickable links.</p>
+            <p class="intro-step-copy">Search by recommendation ID or keyword; filter by domain, dimension, status, or commonly requested items. Edit PICO if enabled. Save a local JSON plan and load it later, customize the plan PDF by status or domain, and optionally include explanatory notes. Letter-suffixed recommendations are omitted by default but can be included separately. You can also download the External Resources PDF with clickable links.</p>
             <div class="intro-step-next">Planning Mode statuses are set on the Evidence Report page.</div>
           </div>
         </li>
@@ -1063,7 +1063,7 @@
     <!-- Export panel -->
     <div class="card" id="export-panel" style="background: var(--surface2);">
       <div class="card-title">Export PDF Plan</div>
-      <p style="font-size: 13px; color: var(--text2); margin-bottom: 14px;">Quick export includes all recommendations. Open the options to filter by status or domain.</p>
+      <p style="font-size: 13px; color: var(--text2); margin-bottom: 14px;">Quick export omits recommendations with letter-suffixed IDs (e.g. SCO-015-A). Open the options to include explanatory notes or export lettered recommendations as separate items.</p>
 
       <details class="pdf-options" id="export-options-details">
         <summary>Customize PDF contents</summary>
@@ -1076,7 +1076,7 @@
             <span style="font-size: 18px;">📋</span>
             <div>
               <div style="font-weight: 600; font-size: 14px;">All recommendations</div>
-              <div style="font-size: 12px; color: var(--text2);">Export everything in your report</div>
+              <div style="font-size: 12px; color: var(--text2);">Letter-suffixed items are controlled by the options below</div>
             </div>
           </div>
         </label>
@@ -1110,6 +1110,21 @@
             </div>
           </div>
         </label>
+      </div>
+
+      <div style="padding: 12px 14px; margin-bottom: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;">
+        <label for="export-include-notes" style="display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer;">
+          <input type="checkbox" id="export-include-notes" style="width: 17px; height: 17px; accent-color: var(--teal);">
+          Include explanatory notes
+        </label>
+        <p style="font-size: 12px; color: var(--text2); margin: 6px 0 0 26px;">Adds contextual details under each recommendation. Notes from letter-suffixed items are grouped with their parent unless included separately below.</p>
+      </div>
+      <div style="padding: 12px 14px; margin-bottom: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;">
+        <label for="export-include-lettered" style="display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer;">
+          <input type="checkbox" id="export-include-lettered" style="width: 17px; height: 17px; accent-color: var(--teal);">
+          Include letter-suffixed recommendations as separate items
+        </label>
+        <p style="font-size: 12px; color: var(--text2); margin: 6px 0 0 26px;">Off by default to avoid repeating the parent recommendation. For example, SCO-015-A is omitted unless you select this option; included items follow the parent’s planning status. Select explanatory notes to see their additional detail.</p>
       </div>
 
       <!-- Advanced Domain Options -->
@@ -1195,7 +1210,7 @@
         The Evidence Planning page is for review and export; statuses are read-only here. Search by recommendation ID or keywords, then filter by domain, dimension, planning status, or commonly requested categories. If PICO is enabled, review it and select the edit toggle to change it.</p>
 
         <p><strong>Save or export</strong><br>
-        Use <strong>Save</strong> to download a local JSON plan and <strong>Load</strong> on the profile or planning page to resume it later. The plan stays on your device. The quick PDF export includes all recommendations; open <strong>Customize PDF contents</strong> to filter by status or domain. The External Resources section has a separate PDF download with clickable links.</p>
+        Use <strong>Save</strong> to download a local JSON plan and <strong>Load</strong> on the profile or planning page to resume it later. The plan stays on your device. In <strong>Customize PDF contents</strong>, filter by status or domain and optionally include explanatory notes. Recommendations with letter-suffixed IDs (e.g. SCO-015-A) are omitted as separate items by default; select the option to include them separately, or include their notes under the parent recommendation. The External Resources section has a separate PDF download with clickable links.</p>
       </div>
     </div>
 
@@ -2823,6 +2838,22 @@ function addPdfContinuationHeader(doc, logoData, sectionTitle) {
 async function exportPDF() {
   const logoData = await getPdfLogoData();
   const filter = document.querySelector('input[name="export-filter"]:checked')?.value || 'all';
+  const includeExplanatoryNotes = document.getElementById('export-include-notes').checked;
+  const includeLetteredRecommendations = document.getElementById('export-include-lettered').checked;
+  const isLetterSuffixedRecommendation = recommendation => /-[A-Z]+$/i.test(String(recommendation['Recommendation ID'] || '').trim());
+  const baseRecommendationId = recommendationId => String(recommendationId || '').trim().replace(/-[A-Z]+$/i, '');
+  const mainRecommendations = currentResults.filter(recommendation => !isLetterSuffixedRecommendation(recommendation));
+  const exportRecommendations = includeLetteredRecommendations ? currentResults : mainRecommendations;
+  const letteredRecommendationsByBase = new Map();
+  currentResults.filter(isLetterSuffixedRecommendation).forEach(recommendation => {
+    const baseId = baseRecommendationId(recommendation['Recommendation ID']);
+    if (!letteredRecommendationsByBase.has(baseId)) letteredRecommendationsByBase.set(baseId, []);
+    letteredRecommendationsByBase.get(baseId).push(recommendation);
+  });
+  const getExportStatus = recommendation => {
+    const id = String(recommendation['Recommendation ID'] || '').trim();
+    return assessmentStatus[id] || assessmentStatus[baseRecommendationId(id)] || null;
+  };
   
   const selectedDomainEls = document.querySelectorAll('.sa-export-domain-cb:checked');
   const selectedDomains = Array.from(selectedDomainEls).map(cb => cb.value);
@@ -2880,6 +2911,33 @@ async function exportPDF() {
   const wrapText = (text, maxWidth, fontSize) => {
     doc.setFontSize(fontSize);
     return doc.splitTextToSize(text, maxWidth);
+  };
+
+  const drawExplanatoryNotes = noteLines => {
+    let lineIndex = 0;
+    let continuation = false;
+    const lineHeight = 3.8;
+    while (lineIndex < noteLines.length) {
+      if (PAGE_H - MARGIN - y < 18) checkPage(18);
+      const availableHeight = PAGE_H - MARGIN - y;
+      const linesPerPage = Math.max(1, Math.floor((availableHeight - 10) / lineHeight));
+      const lines = noteLines.slice(lineIndex, lineIndex + linesPerPage);
+      const boxHeight = 9 + lines.length * lineHeight;
+      checkPage(boxHeight + 3);
+
+      doc.setFillColor(255, 255, 255);
+      doc.setDrawColor(221, 225, 233);
+      doc.setLineWidth(0.2);
+      doc.roundedRect(MARGIN + 3, y, CONTENT_W - 3, boxHeight, 1.2, 1.2, 'FD');
+      doc.setFontSize(7); doc.setFont('helvetica', 'bold'); doc.setTextColor(...GREY);
+      doc.text(continuation ? 'EXPLANATORY NOTES (CONTINUED)' : 'EXPLANATORY NOTES', MARGIN + 7, y + 4.5);
+      doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(...GREY);
+      doc.text(lines, MARGIN + 7, y + 8.5);
+
+      y += boxHeight + 3;
+      lineIndex += lines.length;
+      continuation = true;
+    }
   };
 
   const addCommonBadge = (x, badgeY) => {
@@ -2975,10 +3033,10 @@ async function exportPDF() {
   y += 14;
 
   // ASSESSMENT SUMMARY
-  const total    = currentResults.length;
-  const metC     = currentResults.filter(r => assessmentStatus[r['Recommendation ID']] === 'met').length;
-  const queryC   = currentResults.filter(r => assessmentStatus[r['Recommendation ID']] === 'query').length;
-  const notMetC  = currentResults.filter(r => assessmentStatus[r['Recommendation ID']] === 'not-met').length;
+  const total    = exportRecommendations.length;
+  const metC     = exportRecommendations.filter(r => getExportStatus(r) === 'met').length;
+  const queryC   = exportRecommendations.filter(r => getExportStatus(r) === 'query').length;
+  const notMetC  = exportRecommendations.filter(r => getExportStatus(r) === 'not-met').length;
   const unassC   = total - metC - queryC - notMetC;
 
   const boxW = (CONTENT_W - 9) / 4;
@@ -2994,11 +3052,11 @@ async function exportPDF() {
   y += 28;
 
   // FILTER & GET RECS
-  let filtered = currentResults;
+  let filtered = exportRecommendations;
   
-  if (filter === 'not-met')  filtered = currentResults.filter(r => assessmentStatus[r['Recommendation ID']] === 'not-met');
-  if (filter === 'query')    filtered = currentResults.filter(r => assessmentStatus[r['Recommendation ID']] === 'query');
-  if (filter === 'met')      filtered = currentResults.filter(r => assessmentStatus[r['Recommendation ID']] === 'met');
+  if (filter === 'not-met')  filtered = exportRecommendations.filter(r => getExportStatus(r) === 'not-met');
+  if (filter === 'query')    filtered = exportRecommendations.filter(r => getExportStatus(r) === 'query');
+  if (filter === 'met')      filtered = exportRecommendations.filter(r => getExportStatus(r) === 'met');
 
   filtered = filtered.filter(r => selectedDomains.includes((r['HTA domain'] || 'Uncategorised').trim()));
 
@@ -3068,7 +3126,7 @@ async function exportPDF() {
 
       dimensionRecs.forEach(r => {
         const id = sanitizeForPDF(r['Recommendation ID'] || '');
-        const status = assessmentStatus[r['Recommendation ID']] || null;
+        const status = getExportStatus(r);
         const cfg = statusConfig[status];
         const recText = sanitizeForPDF(r['Overarching Evidence Recommendation'] || '');
         const textLines = wrapText(recText, CONTENT_W - 12, 9);
@@ -3097,6 +3155,20 @@ async function exportPDF() {
         doc.text(textLines, MARGIN + 6, y + 9.5);
 
         y += boxHeight + 3;
+
+        if (includeExplanatoryNotes) {
+          const noteRecords = [r];
+          if (!includeLetteredRecommendations && !isLetterSuffixedRecommendation(r)) {
+            noteRecords.push(...(letteredRecommendationsByBase.get(baseRecommendationId(r['Recommendation ID'])) || []));
+          }
+          const notesText = noteRecords.map(noteRecord => {
+            const explanatoryNotes = String(noteRecord['Explanatory notes'] || '').replace(/•/g, '- ').replace(/\r\n?/g, '\n').trim();
+            if (!explanatoryNotes) return '';
+            const sourceLabel = noteRecord === r ? '' : `Additional details (${noteRecord['Recommendation ID']}):\n`;
+            return sourceLabel + sanitizeForPDF(explanatoryNotes);
+          }).filter(Boolean).join('\n\n');
+          if (notesText) drawExplanatoryNotes(wrapText(notesText, CONTENT_W - 14, 8));
+        }
       });
     });
     y += 6;
