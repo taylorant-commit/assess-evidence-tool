@@ -112,24 +112,6 @@
     border-radius: 20px;
   }
 
-  /* EU FUNDING BAR */
-  .eu-bar {
-    background: var(--navy-mid);
-    padding: 5px 40px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-
-  .eu-flag { font-size: 14px; }
-
-  .eu-bar span {
-    font-size: 11px;
-    color: rgba(255,255,255,0.75);
-    font-family: 'Source Sans 3', sans-serif;
-  }
-
   /* MAIN */
   main {
     max-width: 980px;
@@ -372,11 +354,14 @@
   .dc-6 { background: var(--domain-7); }
   .dc-7 { background: var(--domain-8); }
 
-  /* FOOTER */
-  footer { background: var(--navy); padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 60px; }
-  footer p { font-size: 11px; color: rgba(255,255,255,0.75); line-height: 1.6; max-width: 600px; }
-  footer a { color: rgba(255,255,255,0.85); text-decoration: underline; text-underline-offset: 2px; }
-  footer a:hover { color: var(--teal); }
+  /* PROJECT FUNDING FOOTER */
+  footer { background: var(--navy); padding: 32px 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 60px; }
+  .footer-assess-logo { display: block; width: min(250px, 100%); height: auto; }
+  .footer-copyright { margin: 0; color: rgba(255,255,255,0.9); font-size: 14px; line-height: 1.5; }
+  .footer-funding-logos { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .footer-eu-logo { display: block; width: min(235px, 100%); height: auto; }
+  .footer-ukri-logo { display: block; width: min(190px, 100%); height: auto; }
+  .footer-funding-statement { margin: 0; max-width: 900px; color: rgba(255,255,255,0.85); font-size: 14px; line-height: 1.6; }
 
   .page { display: none; animation: fadeIn 0.3s ease; }
   .page.active { display: block; }
@@ -507,6 +492,10 @@
   #return-to-top.visible { display: flex; }
 
   @media (max-width: 680px) {
+    footer { padding: 28px 24px; }
+    .footer-funding-logos { gap: 18px; }
+    .footer-eu-logo { width: min(220px, 100%); }
+    .footer-ukri-logo { width: min(170px, 100%); }
     .pico-editor-header { align-items: flex-start; flex-direction: column; gap: 10px; }
     .export-panel-header { align-items: stretch; flex-direction: column; gap: 14px; }
     .export-panel-download { width: 100%; justify-content: center; }
@@ -630,10 +619,6 @@
     <div class="header-tag">v2.1</div>
   </div>
 </header>
-<div class="eu-bar">
-  <span>Funded by the European Union's Horizon Europe Programme · Grant Agreement No. 101137347</span>
-</div>
-
 <main id="main-content" tabindex="-1">
   <!-- STEP PROGRESS BAR -->
   <div class="step-bar" role="list" aria-label="Workflow progress">
@@ -1385,7 +1370,7 @@ let modalTriggerElement = null;
 let modalCloseTimer = null;
 
 function setAppBackgroundInert(inert) {
-  document.querySelectorAll('body > header, body > .eu-bar, body > main, body > footer, body > #return-to-top').forEach(element => {
+  document.querySelectorAll('body > header, body > main, body > footer, body > #return-to-top').forEach(element => {
     if (inert) {
       element.dataset.previousInert = String(element.inert);
       element.inert = true;
@@ -3771,8 +3756,14 @@ function hideError(alertId) {
 }
 </script>
 <footer>
-  <p>© 2026 ASSESS DHT — All rights reserved. This tool is part of the ASSESS DHT project, funded by the European Union's Horizon Europe Programme under Grant Agreement Number 101137347. UK participants are supported by UKRI.<br>
-  <a href="https://assess-dht.eu" target="_blank" rel="noopener noreferrer">assess-dht.eu<span class="sr-only"> (opens in a new tab)</span></a> &nbsp;·&nbsp; <a href="https://assess-dht.eu/privacy-statement-eu/" target="_blank" rel="noopener noreferrer">Privacy Statement<span class="sr-only"> (opens in a new tab)</span></a></p>
+  <img class="footer-assess-logo" src="assets/assess-dht-logo.png" alt="ASSESS DHT logo">
+  <p class="footer-copyright">© 2026 ASSESS DHT – All rights reserved</p>
+  <div class="footer-funding-logos" role="group" aria-label="Project funders">
+    <img class="footer-eu-logo" src="assets/eu-funded-by-the-eu.svg" alt="Funded by the European Union">
+    <img class="footer-ukri-logo" src="assets/ukri-logo.png" alt="UK Research and Innovation (UKRI)">
+  </div>
+  <p class="footer-funding-statement">ASSESS DHT receives funding from the European Union’s Horizon Europe Programme under Grant Agreement Number 101137347.<br>
+  UK participants in Horizon Europe Project ASSESS DHT are supported by UKRI grant number 10106825 (National Institute for Health and Care Excellence) and 10108522 (University of Oxford).</p>
 </footer>
 
 <button id="return-to-top" onclick="returnToTop()" aria-label="Return to top" title="Return to top">↑</button>
