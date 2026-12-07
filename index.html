@@ -447,6 +447,11 @@
   .export-panel-download { flex-shrink: 0; padding: 12px 18px; font-size: 14px; font-weight: 700; }
   .plan-sticky-action { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; display: none; padding: 12px 24px; background: rgba(255,255,255,0.97); border-top: 1px solid var(--border); box-shadow: 0 -4px 18px rgba(22,35,73,0.12); backdrop-filter: blur(8px); }
   .plan-sticky-inner { width: 100%; max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .plan-sticky-content { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 14px; min-width: 0; }
+  .plan-sticky-toggle { flex-shrink: 0; padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+  .plan-sticky-action.is-collapsed { padding-top: 6px; padding-bottom: 6px; }
+  .plan-sticky-action.is-collapsed .plan-sticky-content { display: none; }
+  .plan-sticky-action.is-collapsed .plan-sticky-inner { justify-content: flex-end; }
   .plan-sticky-copy { display: flex; flex-direction: column; gap: 2px; color: var(--navy); }
   .plan-sticky-copy strong { font-family: 'Outfit', sans-serif; font-size: 13px; }
   .plan-sticky-copy span { font-size: 12px; color: var(--text2); }
@@ -504,10 +509,13 @@
     .sa-buttons { width: 100%; margin-left: 0 !important; justify-content: flex-end; flex-wrap: wrap; }
     .sa-btn { min-width: 0; flex: 1; }
     .plan-sticky-action { padding: 10px 12px; }
-    .plan-sticky-inner { align-items: stretch; }
+    .plan-sticky-inner { align-items: stretch; flex-wrap: wrap; }
+    .plan-sticky-content { width: 100%; flex-wrap: wrap; }
     .plan-sticky-copy { display: none; }
-    .plan-sticky-buttons { width: 100%; }
-    .plan-sticky-buttons .btn { flex: 1; justify-content: center; padding: 10px; }
+    .plan-sticky-buttons { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .plan-sticky-buttons .btn { min-width: 0; justify-content: center; padding: 8px 4px; gap: 4px; font-size: 11px; }
+    .plan-sticky-toggle { width: 100%; justify-content: center; }
+    .plan-sticky-action.is-collapsed { padding: 6px 12px; }
     .domain-progress { white-space: normal; text-align: right; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1195,16 +1203,19 @@
     </div>
     <div class="plan-sticky-action" id="plan-sticky-action">
       <div class="plan-sticky-inner">
-        <div class="plan-sticky-copy">
-          <strong>Evidence plan</strong>
-          <span id="plan-sticky-meta">0 of 0 recommendations assessed</span>
+        <div class="plan-sticky-content" id="plan-sticky-content">
+          <div class="plan-sticky-copy">
+            <strong>Evidence plan</strong>
+            <span id="plan-sticky-meta">0 of 0 recommendations assessed</span>
+          </div>
+          <div class="plan-sticky-buttons">
+            <button class="btn btn-ghost" onclick="savePlan()" title="Download a local JSON backup of this plan">Save</button>
+            <button class="btn btn-ghost" onclick="promptLoadSavedPlan()" title="Load a saved plan from your device">Load</button>
+            <button class="btn btn-ghost" onclick="openExportOptions()" title="Customize PDF contents">PDF filters</button>
+            <button class="btn btn-primary" onclick="exportPDF()">⬇ Export PDF</button>
+          </div>
         </div>
-        <div class="plan-sticky-buttons">
-          <button class="btn btn-ghost" onclick="savePlan()" title="Download a local JSON backup of this plan">Save</button>
-          <button class="btn btn-ghost" onclick="promptLoadSavedPlan()" title="Load a saved plan from your device">Load</button>
-          <button class="btn btn-ghost" onclick="openExportOptions()" title="Customize PDF contents">PDF filters</button>
-          <button class="btn btn-primary" onclick="exportPDF()">⬇ Export PDF</button>
-        </div>
+        <button class="btn btn-ghost plan-sticky-toggle" id="plan-sticky-toggle" type="button" aria-controls="plan-sticky-content" aria-expanded="true" onclick="togglePlanStickyAction()">Hide plan actions</button>
       </div>
     </div>
   </div>
@@ -1566,7 +1577,10 @@ function goToPage(n) {
   const planStickyAction = document.getElementById('plan-sticky-action');
   const returnToTop = document.getElementById('return-to-top');
   if (planStickyAction) planStickyAction.style.display = n === 3 ? 'block' : 'none';
-  if (returnToTop) returnToTop.style.bottom = n === 3 ? '82px' : '28px';
+  if (returnToTop) {
+    const stickyIsCollapsed = planStickyAction?.classList.contains('is-collapsed');
+    returnToTop.style.bottom = n === 3 ? (stickyIsCollapsed ? '56px' : '82px') : '28px';
+  }
   
   if (n === 'user-guide' || n === 'acknowledgements') {
     if (stepBar) stepBar.style.display = 'none';
@@ -2849,6 +2863,19 @@ function openExportOptions() {
   document.getElementById('export-options-details').open = true;
   document.getElementById('export-panel').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   document.getElementById('export-options-summary').focus();
+}
+
+function togglePlanStickyAction() {
+  const bar = document.getElementById('plan-sticky-action');
+  const button = document.getElementById('plan-sticky-toggle');
+  const isCollapsed = bar.classList.toggle('is-collapsed');
+  button.setAttribute('aria-expanded', String(!isCollapsed));
+  button.textContent = isCollapsed ? 'Show plan actions' : 'Hide plan actions';
+
+  const returnToTop = document.getElementById('return-to-top');
+  if (returnToTop && document.getElementById('page-3').classList.contains('active')) {
+    returnToTop.style.bottom = isCollapsed ? '56px' : '82px';
+  }
 }
 
 function getPicoForExport() {
