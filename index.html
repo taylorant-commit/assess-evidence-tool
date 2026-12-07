@@ -42,6 +42,7 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
 
   body {
     font-family: 'Source Sans 3', sans-serif;
@@ -401,6 +402,11 @@
   .modal-body h3:first-child { margin-top: 0; }
   .modal-body ul { margin-left: 20px; margin-bottom: 16px; }
   .modal-body li { margin-bottom: 10px; }
+  .intro-acceptance { padding: 14px 16px; margin-top: 20px; border: 1px solid var(--border2); border-radius: 8px; background: var(--surface2); }
+  .intro-acceptance-copy { margin-bottom: 10px; font-size: 13px; line-height: 1.55; }
+  .intro-acceptance label { display: flex; align-items: flex-start; gap: 9px; color: var(--navy); font-size: 13px; line-height: 1.5; text-transform: none; letter-spacing: 0; cursor: pointer; }
+  .intro-acceptance input { width: 18px; height: 18px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--teal-dark); }
+  .intro-acceptance-error { margin-top: 8px; color: var(--danger); font-size: 12px; font-weight: 600; }
   .intro-steps { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0 0 20px; }
   .intro-steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: start; gap: 12px; margin: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 9px; background: linear-gradient(135deg, var(--surface), var(--surface2)); }
   .intro-step-number { display: flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%; background: var(--navy); color: white; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 800; }
@@ -525,7 +531,7 @@
   <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="intro-modal-title" tabindex="-1">
     <div class="modal-header">
       <h2 id="intro-modal-title">Welcome to ASSESS DHT Compass</h2>
-      <button class="modal-close" onclick="closeIntroModal()" aria-label="Close welcome dialog">×</button>
+      <button class="modal-close" id="intro-close-btn" onclick="closeIntroModal()" aria-label="Close welcome dialog">×</button>
     </div>
     <div class="modal-body">
       <h3>What is this tool?</h3>
@@ -571,9 +577,18 @@
       <h3>What are these recommendations based on?</h3>
       <p>The recommendations in the tool have been compiled from a review and synthesis of European HTA agency documents, frameworks and academic literature.<br><br><strong>Please note:</strong> This is a support tool and compliance with these recommendations does not guarantee HTA acceptance or future reimbursement of the technology.</p>
       <p class="intro-context-note">ASSESS DHT Compass was developed as part of the ASSESS DHT project. Its recommendations synthesize European HTA frameworks and may not fully reflect hospital-based HTA processes, which can vary by institution. Please check the relevant local guidance.</p>
+      <div class="intro-acceptance" id="intro-acceptance" hidden>
+        <p class="intro-acceptance-copy"><strong>Before you continue:</strong> Compass provides evidence-planning support, not formal HTA, regulatory or clinical advice. Recommendations are advisory, requirements vary between HTA bodies, hospital-based processes may differ, and following them does not guarantee HTA acceptance or reimbursement. Check current guidance with the relevant organisation.</p>
+        <label for="intro-disclaimer-accepted">
+          <input type="checkbox" id="intro-disclaimer-accepted" onchange="updateIntroAcceptance(this.checked)">
+          <span>I have read and accept these disclaimers.</span>
+        </label>
+        <div class="intro-acceptance-error" id="intro-acceptance-error" role="alert" hidden>Please accept the disclaimers before continuing, or choose “Decline and leave”.</div>
+      </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-primary" onclick="closeIntroModal()">Get Started</button>
+      <button class="btn btn-ghost" id="intro-decline-btn" onclick="declineIntroModal()" hidden>Decline and leave</button>
+      <button class="btn btn-primary" id="intro-continue-btn" onclick="closeIntroModal()">Get Started</button>
     </div>
   </div>
 </div>
@@ -1435,8 +1450,16 @@ function handleModalKeydown(event) {
   if (!activeModalElement) return;
   if (event.key === 'Escape') {
     event.preventDefault();
-    if (activeModalElement.id === 'intro-modal') closeIntroModal();
-    else closePlanningModal();
+    if (activeModalElement.id === 'intro-modal') {
+      if (activeModalElement.dataset.acceptanceRequired === 'true') {
+        document.getElementById('intro-acceptance-error').hidden = false;
+        document.getElementById('intro-disclaimer-accepted').focus();
+      } else {
+        closeIntroModal();
+      }
+    } else {
+      closePlanningModal();
+    }
     return;
   }
   if (event.key !== 'Tab') return;
@@ -1498,10 +1521,41 @@ function closeAccessibleModal(modalId) {
 }
 
 function openIntroModal() {
+  const modal = document.getElementById('intro-modal');
+  const requiresAcceptance = sessionStorage.getItem('assessDhtDisclaimerAcceptedV1') !== 'true';
+  modal.dataset.acceptanceRequired = String(requiresAcceptance);
+  document.getElementById('intro-acceptance').hidden = !requiresAcceptance;
+  document.getElementById('intro-disclaimer-accepted').checked = false;
+  document.getElementById('intro-acceptance-error').hidden = true;
+  document.getElementById('intro-close-btn').hidden = requiresAcceptance;
+  document.getElementById('intro-decline-btn').hidden = !requiresAcceptance;
+  const continueButton = document.getElementById('intro-continue-btn');
+  continueButton.disabled = requiresAcceptance;
+  continueButton.textContent = requiresAcceptance ? 'Accept and continue' : 'Get Started';
   openAccessibleModal('intro-modal');
 }
 
+function updateIntroAcceptance(accepted) {
+  document.getElementById('intro-continue-btn').disabled = !accepted;
+  document.getElementById('intro-acceptance-error').hidden = true;
+}
+
+function declineIntroModal() {
+  window.location.assign('https://assess-dht.eu/');
+}
+
 function closeIntroModal() {
+  const modal = document.getElementById('intro-modal');
+  if (modal.dataset.acceptanceRequired === 'true') {
+    const accepted = document.getElementById('intro-disclaimer-accepted').checked;
+    if (!accepted) {
+      document.getElementById('intro-acceptance-error').hidden = false;
+      document.getElementById('intro-disclaimer-accepted').focus();
+      return;
+    }
+    sessionStorage.setItem('assessDhtDisclaimerAcceptedV1', 'true');
+    modal.dataset.acceptanceRequired = 'false';
+  }
   closeAccessibleModal('intro-modal');
   sessionStorage.setItem('assessDhtIntroSeen', 'true');
 }
@@ -1583,7 +1637,7 @@ document.addEventListener('DOMContentLoaded', () => {
     domainFilterCheckbox.setAttribute('aria-expanded', String(domainFilterCheckbox.checked));
   });
 
-  if (!sessionStorage.getItem('assessDhtIntroSeen')) {
+  if (sessionStorage.getItem('assessDhtDisclaimerAcceptedV1') !== 'true' || !sessionStorage.getItem('assessDhtIntroSeen')) {
     openIntroModal();
   }
 });
