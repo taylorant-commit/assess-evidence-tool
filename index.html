@@ -90,27 +90,18 @@
     font-weight: 900;
   }
 
-  .header-tag {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.85);
-    border-color: rgba(255, 255, 255, 0.35);
-  }
-
   .header-right { display: flex; align-items: center; gap: 12px; }
-  .header-nav { display: flex; align-items: center; gap: 12px; }
-  .header-nav-button { background: transparent; border: 0; padding: 4px 2px; color: rgba(255,255,255,0.85); font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .header-nav-button:hover { color: white; }
-  .header-help-button { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; width: 30px; height: 30px; border-radius: 50%; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
-  .header-help-button:hover { background: rgba(255,255,255,0.2); }
-
-  .header-tag {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: rgba(255,255,255,0.75);
-    border: 1px solid rgba(255,255,255,0.15);
-    padding: 3px 10px;
-    border-radius: 20px;
-  }
+  .header-menu { position: relative; }
+  .header-menu-toggle { display: flex; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; background: rgba(255,255,255,0.08); cursor: pointer; list-style: none; transition: background 0.2s; }
+  .header-menu-toggle::-webkit-details-marker { display: none; }
+  .header-menu-toggle::marker { content: ''; }
+  .header-menu-toggle:hover, .header-menu[open] .header-menu-toggle { background: rgba(255,255,255,0.18); }
+  .header-menu-icon { display: grid; gap: 4px; width: 20px; }
+  .header-menu-icon span { display: block; height: 2px; border-radius: 2px; background: white; }
+  .header-menu-panel { position: absolute; top: calc(100% + 10px); right: 0; z-index: 100; display: grid; gap: 3px; width: min(280px, calc(100vw - 32px)); padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: 0 12px 30px rgba(22,35,73,0.2); }
+  .header-menu-link, .header-menu-action { display: block; width: 100%; padding: 11px 12px; border: 0; border-radius: 6px; background: transparent; color: var(--navy); font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 600; line-height: 1.4; text-align: left; text-decoration: none; cursor: pointer; }
+  .header-menu-link:hover, .header-menu-action:hover, .header-menu-link:focus-visible, .header-menu-action:focus-visible { background: var(--teal-dim); color: var(--teal-dark); }
+  .header-menu-divider { height: 1px; margin: 4px 6px; background: var(--border); }
 
   /* MAIN */
   main {
@@ -497,6 +488,10 @@
   #return-to-top.visible { display: flex; }
 
   @media (max-width: 680px) {
+    header { padding: 0 20px; }
+    .logo { gap: 10px; }
+    .logo-img { height: 34px; }
+    .logo-tool-name { font-size: 25px; }
     footer { padding: 28px 24px; }
     .footer-funding-logos { gap: 18px; }
     .footer-eu-logo { width: min(220px, 100%); }
@@ -619,12 +614,21 @@
     </div>
   </a>
   <div class="header-right">
-    <nav class="header-nav" aria-label="Main navigation">
-      <button class="header-nav-button" onclick="goToPage('user-guide')">User Guide</button>
-      <button class="header-nav-button" onclick="goToPage('acknowledgements')">Acknowledgements</button>
-    </nav>
-    <button class="header-help-button" onclick="openIntroModal()" aria-label="About this tool" title="About this tool">?</button>
-    <div class="header-tag">v2.1</div>
+    <details class="header-menu" id="header-menu">
+      <summary class="header-menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span class="header-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </summary>
+      <nav class="header-menu-panel" aria-label="Main navigation">
+        <button class="header-menu-action" type="button" onclick="openIntroFromHeaderMenu()">About Compass</button>
+        <span class="header-menu-divider" aria-hidden="true"></span>
+        <a class="header-menu-link" href="#page-user-guide" onclick="navigateFromHeaderMenu(event, 'user-guide')">User Guide</a>
+        <a class="header-menu-link" href="#page-acknowledgements" onclick="navigateFromHeaderMenu(event, 'acknowledgements')">Acknowledgements</a>
+        <a class="header-menu-link" href="#page-sources" onclick="navigateFromHeaderMenu(event, 'sources')">Sources</a>
+        <a class="header-menu-link" href="#page-about-hta" onclick="navigateFromHeaderMenu(event, 'about-hta')">About HTA</a>
+        <span class="header-menu-divider" aria-hidden="true"></span>
+        <a class="header-menu-link" href="https://assess-dht.eu/" target="_blank" rel="noopener noreferrer" onclick="closeHeaderMenu(true)">ASSESS DHT<span class="sr-only"> website (opens in a new tab)</span></a>
+      </nav>
+    </details>
   </div>
 </header>
 <main id="main-content" tabindex="-1">
@@ -1283,8 +1287,8 @@
   <!-- ===== PAGE: ACKNOWLEDGEMENTS ===== -->
   <div class="page" id="page-acknowledgements">
     <div class="section-head">
-      <h1 tabindex="-1">Acknowledgements &amp; Sources</h1>
-      <p>Project acknowledgements and sources informing the evidence recommendations.</p>
+      <h1 tabindex="-1">Acknowledgements</h1>
+      <p>Project acknowledgements and funding information.</p>
     </div>
 
     <div class="card">
@@ -1324,10 +1328,40 @@
       </div>
     </div>
 
-    <div class="card">
-      <h2 class="card-title">Sources</h2>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="goToPage(1)">← Return to Tool</button>
     </div>
+  </div>
 
+  <!-- ===== PAGE: SOURCES ===== -->
+  <div class="page" id="page-sources">
+    <div class="section-head">
+      <h1 tabindex="-1">Sources</h1>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="goToPage(1)">← Return to Tool</button>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: ABOUT HTA ===== -->
+  <div class="page" id="page-about-hta">
+    <div class="section-head">
+      <h1 tabindex="-1">About Health Technology Assessment</h1>
+      <p>An introduction to HTA and how ASSESS DHT Compass can support evidence planning.</p>
+    </div>
+    <div class="card">
+      <h2 class="card-title">What is HTA?</h2>
+      <div style="font-size: 14px; color: var(--text); line-height: 1.7;">
+        <p>Health technology assessment (HTA) is a multidisciplinary process that uses systematic methods to assess a health technology and its effects. Depending on the assessment, this may include clinical effectiveness and safety, costs and resource use, and wider organisational, social, ethical or legal considerations.</p>
+        <p>HTA findings help health systems and decision-makers consider the value of a technology and inform decisions about its use, adoption, funding or reimbursement. The scope, methods and requirements vary between HTA organisations and may change over time.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="card-title">How Compass can help</h2>
+      <div style="font-size: 14px; color: var(--text); line-height: 1.7;">
+        <p>ASSESS DHT Compass brings together evidence recommendations to help developers identify and plan evidence that may be relevant to HTA. It is a support tool, not a formal HTA assessment or a guarantee of acceptance. Check the current requirements with the HTA organisation relevant to your technology and assessment.</p>
+      </div>
+    </div>
     <div class="btn-row">
       <button class="btn btn-primary" onclick="goToPage(1)">← Return to Tool</button>
     </div>
@@ -1481,12 +1515,52 @@ function closePlanningModal() {
   closeAccessibleModal('planning-modal');
   sessionStorage.setItem('assessDhtPlanningModeExplained', 'true');
 }
+
+function closeHeaderMenu(restoreFocus = false) {
+  const menu = document.getElementById('header-menu');
+  if (!menu) return;
+  menu.open = false;
+  const toggle = menu.querySelector('.header-menu-toggle');
+  toggle?.setAttribute('aria-label', 'Open navigation menu');
+  toggle?.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) toggle?.focus();
+}
+
+function navigateFromHeaderMenu(event, page) {
+  event.preventDefault();
+  closeHeaderMenu();
+  goToPage(page);
+}
+
+function openIntroFromHeaderMenu() {
+  closeHeaderMenu(true);
+  openIntroModal();
+}
 // =============================================
 // INIT
 // =============================================
 document.addEventListener('DOMContentLoaded', () => {
   dataLoadPromise = loadData();
   getPdfLogoData();
+
+  const headerMenu = document.getElementById('header-menu');
+  const headerMenuToggle = headerMenu?.querySelector('.header-menu-toggle');
+  headerMenu?.addEventListener('toggle', () => {
+    headerMenuToggle?.setAttribute('aria-expanded', String(headerMenu.open));
+    headerMenuToggle?.setAttribute('aria-label', headerMenu.open ? 'Close navigation menu' : 'Open navigation menu');
+  });
+  headerMenu?.addEventListener('focusout', event => {
+    if (!headerMenu.contains(event.relatedTarget)) closeHeaderMenu();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (headerMenu?.open && !headerMenu.contains(event.target)) closeHeaderMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && headerMenu?.open) {
+      event.preventDefault();
+      closeHeaderMenu(true);
+    }
+  });
 
   window.addEventListener('scroll', () => {
     const btn = document.getElementById('return-to-top');
@@ -1582,7 +1656,7 @@ function goToPage(n) {
     returnToTop.style.bottom = n === 3 ? (stickyIsCollapsed ? '56px' : '82px') : '28px';
   }
   
-  if (n === 'user-guide' || n === 'acknowledgements') {
+  if (['user-guide', 'acknowledgements', 'sources', 'about-hta'].includes(n)) {
     if (stepBar) stepBar.style.display = 'none';
   } else {
     if (stepBar) stepBar.style.display = 'flex';
