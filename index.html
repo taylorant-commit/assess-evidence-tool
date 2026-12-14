@@ -3581,7 +3581,7 @@ async function exportPDF() {
       const dimensionLines = wrapText(dimensionText, CONTENT_W - (commonDimension ? 52 : 8), 8);
       const dimensionHeaderHeight = Math.max(8, dimensionLines.length * 4 + 3);
       const firstText = sanitizeForPDF(dimensionRecs[0]['Overarching Evidence Recommendation'] || '');
-      const firstCardHeight = 10 + wrapText(firstText, CONTENT_W - 12, 9).length * 4.5;
+      const firstCardHeight = 13 + wrapText(firstText, CONTENT_W - 12, 9).length * 4.5;
       checkPage(dimensionHeaderHeight + firstCardHeight + 6);
 
       doc.setFillColor(...(commonDimension ? [232, 250, 248] : LIGHT));
@@ -3598,7 +3598,7 @@ async function exportPDF() {
         const cfg = statusConfig[status];
         const recText = sanitizeForPDF(r['Overarching Evidence Recommendation'] || '');
         const textLines = wrapText(recText, CONTENT_W - 12, 9);
-        const boxHeight = 10 + (textLines.length * 4.5);
+        const boxHeight = 13 + (textLines.length * 4.5);
 
         checkPage(boxHeight + 6);
 
@@ -3620,7 +3620,7 @@ async function exportPDF() {
         doc.setFontSize(7); doc.setFont('helvetica', 'bold'); doc.setTextColor(...GREY);
         doc.text(id, MARGIN + 6, y + 5);
         doc.setFontSize(9); doc.setFont('helvetica', 'normal'); doc.setTextColor(26, 37, 64);
-        doc.text(textLines, MARGIN + 6, y + 9.5);
+        doc.text(textLines, MARGIN + 6, y + 12.5);
 
         y += boxHeight + 3;
 
