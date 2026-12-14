@@ -183,6 +183,7 @@
   .source-list li { margin: 0 0 14px; padding-left: 1.5em; text-indent: -1.5em; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
   .source-list li:last-child { margin-bottom: 0; }
   .source-list a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 2px; }
+  .hta-copy p + p { margin-top: 14px; }
   label .req { color: var(--teal-dark); margin-left: 2px; }
   label .opt { color: var(--text3); font-weight: 400; font-size: 11px; text-transform: none; letter-spacing: 0; margin-left: 4px; }
 
@@ -1315,12 +1316,17 @@
     </div>
 
     <div class="card">
+      <h2 class="card-title">Project overview</h2>
       <div style="font-size: 14px; color: var(--text); line-height: 1.7;">
         <p>ASSESS DHT Compass was developed as part of the ASSESS DHT project (Development and harmonisation of methodologies for assessing digital health technologies in Europe), funded by the European Union under Grant Agreement No. 101137347.</p>
         <p>The tool brings together evidence requirements and recommendations from health technology assessment (HTA) guidance, frameworks and real-world assessments of digital health technologies (DHTs). These have been consolidated into a structured evidence recommendations library to help DHT developers understand the evidence that may be relevant when preparing for future HTA.</p>
         <p>The recommendations are advisory rather than prescriptive. Requirements and processes vary between HTA bodies and may change over time. Developers should consult the relevant HTA organisation for advice on requirements applying to a particular technology or assessment.</p>
+      </div>
+    </div>
 
-        <h3 style="margin: 20px 0 8px; color: var(--navy); font-family: 'Outfit', sans-serif; font-size: 17px;">Acknowledgements</h3>
+    <div class="card">
+      <h2 class="card-title">Contributing organisations</h2>
+      <div style="font-size: 14px; color: var(--text); line-height: 1.7;">
         <p>We would particularly like to thank the following organisations and teams for providing evidence, expertise, review or feedback that contributed to the development of ASSESS DHT Compass:</p>
         <ul style="margin: 0 0 16px 22px;">
           <li>Agency of Health Quality and Assessment of Catalonia (AQuAS), Spain</li>
@@ -1345,8 +1351,12 @@
           <li>Technical University of Berlin (TUB), Germany</li>
         </ul>
         <p>We also thank the health technology developers and HTA representatives who participated in the ASSESS DHT usability testing and other development activities. Their feedback helped shape the usability, content and functionality of the tool.</p>
+      </div>
+    </div>
 
-        <h3 style="margin: 20px 0 8px; color: var(--navy); font-family: 'Outfit', sans-serif; font-size: 17px;">Funding and responsibility</h3>
+    <div class="card">
+      <h2 class="card-title">Funding and responsibility</h2>
+      <div style="font-size: 14px; color: var(--text); line-height: 1.7;">
         <p>ASSESS DHT is funded by the European Union. Views and opinions expressed are those of the authors only and do not necessarily reflect those of the European Union or the granting authority. Neither the European Union nor the granting authority can be held responsible for them.</p>
       </div>
     </div>
@@ -1449,7 +1459,8 @@
       <p>An introduction to HTA and how ASSESS DHT Compass can support evidence planning.</p>
     </div>
     <div class="card">
-      <div style="font-size: 14px; color: var(--text); line-height: 1.7;">
+      <h2 class="card-title">HTA and digital health technologies</h2>
+      <div class="hta-copy" style="font-size: 14px; color: var(--text); line-height: 1.7;">
         <p>Health technology assessment (HTA) is a multidisciplinary process used to determine the value of health technologies and support healthcare decision-making. As digital health technologies (DHTs) become increasingly integrated into healthcare systems, additional methodological considerations may be required alongside existing HTA approaches.</p>
         <p>DHTs encompass a broad range of digital tools and solutions used by patients, healthcare professionals and health systems to support or improve health, healthcare delivery and health-system functioning (WHO, 2025). They include, among others, mobile health applications, telehealth and remote-monitoring technologies, clinical workflow tools, digital diagnostics and therapeutics, and artificial intelligence (AI)-based technologies. Therefore, for the purposes of this Manual, DHT is used as an umbrella term covering digital technologies intended for prevention, screening, diagnosis, treatment, rehabilitation, monitoring, self-management or healthcare service delivery, and may function as stand-alone software, as components of a medical device, or as part of wider digital health infrastructures.</p>
         <p>Because DHTs are diverse in purpose, design, mode of use and level of integration into care pathways, their assessment cannot rely on a single generic approach. These technologies offer opportunities to support healthcare delivery, clinical decision-making, patient engagement and health outcomes, but they also raise methodological challenges for health technology assessment (HTA). Existing assessment approaches across Europe vary between countries and organisations. More importantly, DHTs as a group have properties and dependencies which current HTA methods do not fully address, such as rapid technological change, dependence on data flows and digital infrastructure, cybersecurity, interoperability, usability and human–technology interaction issues, and the evolving nature of AI-enabled systems.</p>
