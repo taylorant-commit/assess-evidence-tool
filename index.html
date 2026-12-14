@@ -185,9 +185,9 @@
   .source-list li { margin: 0 0 14px; padding-left: 1.5em; text-indent: -1.5em; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
   .source-list li:last-child { margin-bottom: 0; }
   .source-list a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 2px; }
-  .next-steps-box { margin-top: 24px; padding: 16px 20px; border: 1px solid rgba(43,191,176,0.25); border-left: 3px solid var(--teal); border-radius: 8px; background: rgba(43,191,176,0.06); }
-  .next-steps-box .card-title { margin-bottom: 8px; }
-  .next-steps-box ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; color: var(--text2); font-size: 13px; line-height: 1.55; }
+  .next-steps-box { margin-top: 24px; padding: 20px 24px; border: 1px solid rgba(43,191,176,0.4); border-left: 4px solid var(--teal-dark); border-radius: 8px; background: var(--teal-dim); }
+  .next-steps-box .card-title { margin-bottom: 12px; color: var(--navy); font-size: 14px; letter-spacing: 1px; }
+  .next-steps-box ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; color: var(--text); font-size: 14px; line-height: 1.6; }
   .hta-copy p + p { margin-top: 14px; }
   label .req { color: var(--teal-dark); margin-left: 2px; }
   label .opt { color: var(--text3); font-weight: 400; font-size: 11px; text-transform: none; letter-spacing: 0; margin-left: 4px; }
@@ -1021,15 +1021,6 @@
       <p>Review and filter the applicable recommendations, then export a focused PDF plan. Mark progress beside recommendations on the Evidence Generation Report page using Planning Mode.</p>
     </div>
 
-    <aside class="next-steps-box" aria-labelledby="planning-next-steps-title">
-      <h2 class="card-title" id="planning-next-steps-title">Next steps</h2>
-      <ol>
-        <li>Review the recommendations against your product and target markets.</li>
-        <li>Prioritise evidence gaps and record planned studies or data collection in Evidence Planning.</li>
-        <li>Check original sources and local HTA guidance, and discuss requirements with relevant HTA bodies.</li>
-      </ol>
-    </aside>
-
    <!-- Progress dashboard -->
     <div class="card" id="sa-progress-card">
       <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
@@ -1264,6 +1255,15 @@
         <div id="plan-resources-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
       </div>
     </div>
+
+    <aside class="next-steps-box" aria-labelledby="planning-next-steps-title">
+      <h2 class="card-title" id="planning-next-steps-title">Next steps</h2>
+      <ol>
+        <li>Review the recommendations against your product and target markets.</li>
+        <li>Prioritise evidence gaps and record planned studies or data collection in Evidence Planning.</li>
+        <li>Check original sources and local HTA guidance, and discuss requirements with relevant HTA bodies.</li>
+      </ol>
+    </aside>
 
     <div class="btn-row" style="margin-top: 40px;">
       <button class="btn btn-ghost" onclick="goToPage(2)">← Back to Report</button>
