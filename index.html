@@ -56,49 +56,51 @@
   header {
     position: relative;
     z-index: 10;
-    background: var(--navy);
+    background: var(--surface);
     padding: 0 40px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 72px;
-    box-shadow: 0 2px 12px rgba(22,35,73,0.18);
+    height: 78px;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(22,35,73,0.08);
   }
 
   .skip-link { position: absolute; top: 8px; left: 12px; z-index: 20; padding: 10px 14px; transform: translateY(-160%); border-radius: 6px; background: var(--navy); color: white; font-weight: 700; text-decoration: none; }
   .skip-link:focus { transform: translateY(0); }
 
-  .logo { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; cursor: pointer; }
+  .logo { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; cursor: pointer; }
   .logo:hover { opacity: 0.9; }
-  .logo:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
+  .logo:focus-visible { outline: 3px solid var(--navy-light); outline-offset: 4px; border-radius: 4px; }
 
-  .logo-img { height: 38px; width: auto; display: block; }
+  .nice-co-brand-img { height: 56px; width: auto; display: block; }
+  .logo-img { height: 34px; width: auto; display: block; }
 
-  .logo-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.2); }
+  .logo-divider { width: 1px; height: 28px; background: var(--border2); }
 
   .logo-tool-name {
     font-family: 'Outfit', sans-serif;
-    font-size: 30px;
+    font-size: 22px;
     font-weight: 900;
-    color: #fff;
+    color: var(--navy);
     letter-spacing: -0.3px;
     line-height: 1.3;
   }
 
   .logo-tool-name strong {
     display: block;
-    color: #fff;
+    color: var(--navy);
     font-weight: 900;
   }
 
   .header-right { display: flex; align-items: center; gap: 12px; }
   .header-menu { position: relative; }
-  .header-menu-toggle { display: flex; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; background: rgba(255,255,255,0.08); cursor: pointer; list-style: none; transition: background 0.2s; }
+  .header-menu-toggle { display: flex; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid var(--border2); border-radius: 8px; background: var(--surface); cursor: pointer; list-style: none; transition: background 0.2s; }
   .header-menu-toggle::-webkit-details-marker { display: none; }
   .header-menu-toggle::marker { content: ''; }
-  .header-menu-toggle:hover, .header-menu[open] .header-menu-toggle { background: rgba(255,255,255,0.18); }
+  .header-menu-toggle:hover, .header-menu[open] .header-menu-toggle { background: var(--surface2); }
   .header-menu-icon { display: grid; gap: 4px; width: 20px; }
-  .header-menu-icon span { display: block; height: 2px; border-radius: 2px; background: white; }
+  .header-menu-icon span { display: block; height: 2px; border-radius: 2px; background: var(--navy); }
   .header-menu-panel { position: absolute; top: calc(100% + 10px); right: 0; z-index: 100; display: grid; gap: 3px; width: min(280px, calc(100vw - 32px)); padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: 0 12px 30px rgba(22,35,73,0.2); }
   .header-menu-link, .header-menu-action { display: block; width: 100%; padding: 11px 12px; border: 0; border-radius: 6px; background: transparent; color: var(--navy); font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 600; line-height: 1.4; text-align: left; text-decoration: none; cursor: pointer; }
   .header-menu-link:hover, .header-menu-action:hover, .header-menu-link:focus-visible, .header-menu-action:focus-visible { background: var(--teal-dim); color: var(--teal-dark); }
@@ -502,10 +504,11 @@
   #return-to-top.visible { display: flex; }
 
   @media (max-width: 680px) {
-    header { padding: 0 20px; }
-    .logo { gap: 10px; }
-    .logo-img { height: 34px; }
-    .logo-tool-name { font-size: 25px; }
+    header { padding: 0 24px; }
+    .logo { gap: 8px; }
+    .nice-co-brand-img { height: 48px; }
+    .logo-img { height: 28px; }
+    .logo-tool-name { font-size: 20px; }
     footer { padding: 28px 24px; }
     .footer-funding-logos { gap: 18px; }
     .footer-eu-logo { width: min(220px, 100%); }
@@ -526,6 +529,15 @@
     .plan-sticky-toggle { width: 100%; justify-content: center; }
     .plan-sticky-action.is-collapsed { padding: 6px 12px; }
     .domain-progress { white-space: normal; text-align: right; }
+  }
+  @media (max-width: 420px) {
+    header { padding: 0 12px; }
+    .logo { gap: 6px; }
+    .nice-co-brand-img { height: 40px; }
+    .logo-img { height: 24px; }
+    .logo-divider { height: 22px; }
+    .logo-tool-name { font-size: 18px; }
+    .header-menu-toggle { width: 36px; height: 36px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -631,14 +643,15 @@
 
 <header>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <a class="logo" href="#page-1" onclick="event.preventDefault(); goToPage(1)" aria-label="ASSESS DHT Compass home">
-    <img class="logo-img" src="https://assess-dht.eu/wp-content/uploads/Logo-Assess-DHT-RGB_horizontal-DARK-BACKGROUND.svg" alt="ASSESS DHT" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex'">
-    <div id="logo-fallback" style="display:none;align-items:center;gap:8px;font-family:'Outfit',sans-serif;font-weight:800;font-size:18px;color:white;letter-spacing:-0.3px">
-      <span>ASSESS</span><span style="color:#2bbfb0">DHT</span>
+  <a class="logo" href="#page-1" onclick="event.preventDefault(); goToPage(1)" aria-label="NICE and ASSESS DHT COMPASS home">
+    <img class="nice-co-brand-img" src="assets/nice-logo-portrait-mock.png" alt="NICE portrait logo mockup">
+    <img class="logo-img" src="assets/assess-dht-logo-standard.png" alt="ASSESS DHT" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex'">
+    <div id="logo-fallback" style="display:none;align-items:center;gap:8px;font-family:'Outfit',sans-serif;font-weight:800;font-size:18px;color:var(--navy);letter-spacing:-0.3px">
+      <span>ASSESS</span><span style="color:var(--teal-dark)">DHT</span>
     </div>
     <div class="logo-divider"></div>
     <div class="logo-tool-name">
-      <strong>Compass</strong>
+      <strong>COMPASS</strong>
     </div>
   </a>
   <div class="header-right">
@@ -1696,6 +1709,7 @@ function openIntroFromHeaderMenu() {
 document.addEventListener('DOMContentLoaded', () => {
   dataLoadPromise = loadData();
   getPdfLogoData();
+  getPdfNiceLogoData();
 
   const headerMenu = document.getElementById('header-menu');
   const headerMenuToggle = headerMenu?.querySelector('.header-menu-toggle');
@@ -3231,7 +3245,7 @@ function updateExportOption() {
 let pdfLogoDataPromise = null;
 function getPdfLogoData() {
   if (!pdfLogoDataPromise) {
-    pdfLogoDataPromise = fetch('assets/assess-dht-logo.png')
+    pdfLogoDataPromise = fetch('assets/assess-dht-logo-standard.png')
       .then(response => {
         if (!response.ok) throw new Error(`Logo request failed: ${response.status}`);
         return response.blob();
@@ -3250,27 +3264,70 @@ function getPdfLogoData() {
   return pdfLogoDataPromise;
 }
 
-function addPdfLogoLockup(doc, logoData, x, y, logoWidth) {
-  const logoHeight = logoWidth * 484.33 / 1500;
-  if (logoData) {
-    doc.addImage(logoData, 'PNG', x, y, logoWidth, logoHeight);
-  } else {
-    doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(14);
-    doc.text('ASSESS DHT', x, y + logoHeight / 2 + 2);
+let pdfNiceLogoDataPromise = null;
+function getPdfNiceLogoData() {
+  if (!pdfNiceLogoDataPromise) {
+    pdfNiceLogoDataPromise = fetch('assets/nice-logo-portrait-mock.png')
+      .then(response => {
+        if (!response.ok) throw new Error(`NICE logo request failed: ${response.status}`);
+        return response.blob();
+      })
+      .then(blob => new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(blob);
+      }))
+      .catch(error => {
+        console.warn('Could not load the NICE portrait logo for PDF mockups.', error);
+        return null;
+      });
   }
-
-  const dividerX = x + logoWidth + 4;
-  doc.setDrawColor(255, 255, 255); doc.setLineWidth(0.35);
-  doc.line(dividerX, y + 2, dividerX, y + logoHeight - 2);
-  const titleX = dividerX + 7;
-  doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
-  doc.text('Compass', titleX, y + logoHeight / 2 + 1.5);
-  return { titleX, logoHeight };
+  return pdfNiceLogoDataPromise;
 }
 
-function addPdfContinuationHeader(doc, logoData, sectionTitle) {
+function addPdfLogoLockup(doc, logoData, niceLogoData, x, y, logoWidth) {
+  const logoHeight = logoWidth * 484.33 / 1500;
+  const nicePadding = 1.2;
+  const niceImageHeight = logoHeight * 281 / 171;
+  const niceImageWidth = niceImageHeight * 340 / 281;
+  const logoGap = 2.5;
+  const dividerWidth = 0.35;
+  const compassGap = 2.5;
+  const panelPadding = 1.4;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8);
+  const compassWidth = doc.getTextWidth('COMPASS');
+  const panelWidth = panelPadding * 2 + niceImageWidth + logoGap + logoWidth + logoGap + dividerWidth + compassGap + compassWidth;
+  const panelHeight = niceImageHeight + nicePadding * 2;
+
+  doc.setFillColor(255, 255, 255);
+  doc.roundedRect(x, y, panelWidth, panelHeight, 1, 1, 'F');
+  if (niceLogoData) {
+    doc.addImage(niceLogoData, 'PNG', x + panelPadding, y + nicePadding, niceImageWidth, niceImageHeight);
+  }
+
+  const assessLogoX = x + panelPadding + niceImageWidth + logoGap;
+  const assessLogoY = y + (panelHeight - logoHeight) / 2;
+  if (logoData) {
+    doc.addImage(logoData, 'PNG', assessLogoX, assessLogoY, logoWidth, logoHeight);
+  } else {
+    doc.setTextColor(22, 35, 73); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+    doc.text('ASSESS DHT', assessLogoX, assessLogoY + logoHeight / 2 + 2);
+  }
+
+  const dividerX = assessLogoX + logoWidth + logoGap;
+  doc.setDrawColor(132, 144, 163); doc.setLineWidth(dividerWidth);
+  doc.line(dividerX, y + panelPadding + 2, dividerX, y + panelHeight - panelPadding - 2);
+  const compassX = dividerX + compassGap;
+  doc.setTextColor(22, 35, 73); doc.setFont('helvetica', 'bold'); doc.setFontSize(8);
+  doc.text('COMPASS', compassX, y + panelHeight / 2 + 1.2);
+  return { titleX: x + panelWidth + 5, logoHeight: panelHeight };
+}
+
+function addPdfContinuationHeader(doc, logoData, niceLogoData, sectionTitle) {
   doc.setFillColor(22, 35, 73); doc.rect(0, 0, 210, 23, 'F');
-  addPdfLogoLockup(doc, logoData, 15, 4, 40);
+  addPdfLogoLockup(doc, logoData, niceLogoData, 15, 2, 32);
   doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
   doc.text(sectionTitle, 195, 14, { align: 'right' });
   doc.setFillColor(43, 191, 176); doc.rect(0, 23, 210, 1, 'F');
@@ -3281,7 +3338,7 @@ function addPdfContinuationHeader(doc, logoData, sectionTitle) {
 // PDF EXPORT - EVIDENCE PLANNING (Page 3)
 // =============================================
 async function exportPDF() {
-  const logoData = await getPdfLogoData();
+  const [logoData, niceLogoData] = await Promise.all([getPdfLogoData(), getPdfNiceLogoData()]);
   const filter = document.querySelector('input[name="export-filter"]:checked')?.value || 'all';
   const includeExplanatoryNotes = document.getElementById('export-include-notes').checked;
   const isLetterSuffixedRecommendation = recommendation => /-[A-Z]+$/i.test(String(recommendation['Recommendation ID'] || '').trim());
@@ -3304,7 +3361,7 @@ async function exportPDF() {
 
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-  doc.setProperties({ title: 'ASSESS DHT Compass - Evidence Plan', subject: 'Evidence generation plan' });
+  doc.setProperties({ title: 'ASSESS DHT COMPASS - Evidence Plan', subject: 'Evidence generation plan' });
 
   const sanitizeForPDF = (text) => {
     if (!text) return '';
@@ -3341,7 +3398,7 @@ async function exportPDF() {
   const addFooter = () => {
     const pageNum = doc.internal.getCurrentPageInfo().pageNumber;
     doc.setFontSize(8); doc.setTextColor(...GREY);
-    doc.text('ASSESS DHT Compass', MARGIN, PAGE_H - 8);
+    doc.text('ASSESS DHT COMPASS', MARGIN, PAGE_H - 8);
     doc.text(`Page ${pageNum}`, PAGE_W - MARGIN, PAGE_H - 8, { align: 'right' });
     doc.setDrawColor(...TEAL);
     doc.setLineWidth(0.5);
@@ -3349,7 +3406,7 @@ async function exportPDF() {
   };
 
   const addPageHeader = () => {
-    y = addPdfContinuationHeader(doc, logoData, 'Evidence Planning Report (continued)');
+    y = addPdfContinuationHeader(doc, logoData, niceLogoData, 'Evidence Planning Report (continued)');
   };
 
   const wrapText = (text, maxWidth, fontSize) => {
@@ -3398,7 +3455,7 @@ async function exportPDF() {
   doc.setFillColor(...TEAL);
   doc.rect(0, 40, PAGE_W, 4, 'F');
 
-  const logoLockup = addPdfLogoLockup(doc, logoData, MARGIN, 5, 69);
+  const logoLockup = addPdfLogoLockup(doc, logoData, niceLogoData, MARGIN, 5, 42);
   const safeTitle = sanitizeForPDF(currentProfile?.name || 'Evidence Planning Report');
   const reportTitleX = logoLockup.titleX;
   const reportTitleMaxWidth = PAGE_W - MARGIN - reportTitleX;
@@ -3637,7 +3694,7 @@ async function exportResourcesPDF() {
     return;
   }
 
-  const logoData = await getPdfLogoData();
+  const [logoData, niceLogoData] = await Promise.all([getPdfLogoData(), getPdfNiceLogoData()]);
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const PAGE_W = 210, PAGE_H = 297;
@@ -3662,14 +3719,14 @@ async function exportResourcesPDF() {
   const addFooter = () => {
     const pageNum = doc.internal.getCurrentPageInfo().pageNumber;
     doc.setFontSize(8); doc.setTextColor(...GREY);
-    doc.text('ASSESS DHT Compass', MARGIN, PAGE_H - 8);
+    doc.text('ASSESS DHT COMPASS', MARGIN, PAGE_H - 8);
     doc.text(`Page ${pageNum}`, PAGE_W - MARGIN, PAGE_H - 8, { align: 'right' });
     doc.setDrawColor(...TEAL); doc.setLineWidth(0.5);
     doc.line(MARGIN, PAGE_H - 12, PAGE_W - MARGIN, PAGE_H - 12);
   };
 
   const addPageHeader = () => {
-    y = addPdfContinuationHeader(doc, logoData, 'External Resources (continued)');
+    y = addPdfContinuationHeader(doc, logoData, niceLogoData, 'External Resources (continued)');
   };
 
   const checkPage = needed => {
@@ -3688,10 +3745,10 @@ async function exportResourcesPDF() {
     return { lines, fontSize, fontStyle, color, gap, url, lineHeight: fontSize * 0.48 };
   };
 
-  doc.setProperties({ title: 'ASSESS DHT Compass - External Resources', subject: 'Applicable external HTA resources' });
+  doc.setProperties({ title: 'ASSESS DHT COMPASS - External Resources', subject: 'Applicable external HTA resources' });
   doc.setFillColor(...NAVY); doc.rect(0, 0, PAGE_W, 44, 'F');
   doc.setFillColor(...TEAL); doc.rect(0, 40, PAGE_W, 4, 'F');
-  const logoLockup = addPdfLogoLockup(doc, logoData, MARGIN, 5, 69);
+  const logoLockup = addPdfLogoLockup(doc, logoData, niceLogoData, MARGIN, 5, 42);
   const resourceTitleX = logoLockup.titleX;
   const resourceTitleMaxWidth = PAGE_W - MARGIN - resourceTitleX;
   doc.setTextColor(255, 255, 255); doc.setFontSize(12); doc.setFont('helvetica', 'bold');
@@ -3764,10 +3821,10 @@ async function exportResourcesPDF() {
 async function exportReportPDF() {
   if (!currentResults || currentResults.length === 0) return;
 
-  const logoData = await getPdfLogoData();
+  const [logoData, niceLogoData] = await Promise.all([getPdfLogoData(), getPdfNiceLogoData()]);
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-  doc.setProperties({ title: 'ASSESS DHT Compass - Evidence Report', subject: 'Applicable HTA evidence recommendations' });
+  doc.setProperties({ title: 'ASSESS DHT COMPASS - Evidence Report', subject: 'Applicable HTA evidence recommendations' });
 
   const sanitizeForPDF = (text) => {
     if (!text) return '';
@@ -3801,7 +3858,7 @@ async function exportReportPDF() {
   const addFooter = () => {
     const pageNum = doc.internal.getCurrentPageInfo().pageNumber;
     doc.setFontSize(8); doc.setTextColor(...GREY);
-    doc.text('ASSESS DHT Compass', MARGIN, PAGE_H - 8);
+    doc.text('ASSESS DHT COMPASS', MARGIN, PAGE_H - 8);
     doc.text(`Page ${pageNum}`, PAGE_W - MARGIN, PAGE_H - 8, { align: 'right' });
     doc.setDrawColor(...TEAL);
     doc.setLineWidth(0.5);
@@ -3809,7 +3866,7 @@ async function exportReportPDF() {
   };
 
   const addPageHeader = () => {
-    y = addPdfContinuationHeader(doc, logoData, 'Evidence Report (continued)');
+    y = addPdfContinuationHeader(doc, logoData, niceLogoData, 'Evidence Report (continued)');
   };
 
   const wrapText = (text, maxWidth, fontSize) => {
@@ -3823,7 +3880,7 @@ async function exportReportPDF() {
   doc.setFillColor(...TEAL);
   doc.rect(0, 40, PAGE_W, 4, 'F');
 
-  const logoLockup = addPdfLogoLockup(doc, logoData, MARGIN, 5, 69);
+  const logoLockup = addPdfLogoLockup(doc, logoData, niceLogoData, MARGIN, 5, 42);
   const safeTitle = sanitizeForPDF(currentProfile?.name || 'Evidence Generation Report');
   const reportTitleX = logoLockup.titleX;
   const reportTitleMaxWidth = PAGE_W - MARGIN - reportTitleX;
