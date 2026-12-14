@@ -1,4 +1,4 @@
-# ASSESS DHT Compass
+# COMPASS
 
 Interactive tool designed to aid digital health technology developers in preparing their evidence for HTA. The tool provides a list of HTA evidence recommendations based on existing European requirements and provides guidance to developers for demonstrating each recommendation.
 
@@ -21,4 +21,4 @@ Part of the ASSESS-DHT project, funded by the European Union's Horizon Europe Pr
 **Website:** [assess-dht.eu](https://assess-dht.eu)
 
 ## 📜 Archived Versions
-- [Old Version](../../tree/archive-old-version) (pre-May 2026)
+- [Archive v0.2](https://github.com/taylorant-commit/assess-evidence-tool/tree/archive-v0.2) (pre-May 2026)
