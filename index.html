@@ -73,6 +73,8 @@
   .logo:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
 
   .nice-logo-img { height: 88px; width: auto; display: block; flex: 0 0 auto; }
+  /* Keep the co-brand layout reserved while NICE approval is pending. */
+  .nice-logo-pending-approval { visibility: hidden; }
   .logo-img { height: 40px; width: auto; display: block; flex: 0 0 auto; }
 
   .logo-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.2); }
@@ -652,8 +654,9 @@
 
 <header>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <a class="logo" href="#page-1" onclick="event.preventDefault(); goToPage(1)" aria-label="NICE, ASSESS DHT, and COMPASS home">
-    <img class="nice-logo-img" src="assets/NICE_logo_portrait_white_trademark_excl.png" alt="NICE — National Institute for Health and Care Excellence">
+  <a class="logo" href="#page-1" onclick="event.preventDefault(); goToPage(1)" aria-label="ASSESS DHT COMPASS home">
+    <!-- Remove nice-logo-pending-approval and restore NICE in the link label when co-branding is approved. -->
+    <img class="nice-logo-img nice-logo-pending-approval" src="assets/NICE_logo_portrait_white_trademark_excl.png" alt="NICE — National Institute for Health and Care Excellence">
     <img class="logo-img" src="https://assess-dht.eu/wp-content/uploads/Logo-Assess-DHT-RGB_horizontal-DARK-BACKGROUND.svg" alt="ASSESS DHT" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex'">
     <div id="logo-fallback" style="display:none;align-items:center;gap:8px;font-family:'Outfit',sans-serif;font-weight:800;font-size:18px;color:white;letter-spacing:-0.3px">
       <span>ASSESS</span><span style="color:#2bbfb0">DHT</span>
