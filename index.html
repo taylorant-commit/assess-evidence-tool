@@ -187,6 +187,7 @@
   .source-list a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 2px; }
   .next-steps-box { margin-top: 24px; padding: 20px 24px; border: 1px solid rgba(43,191,176,0.4); border-left: 4px solid var(--teal-dark); border-radius: 8px; background: var(--teal-dim); }
   .next-steps-box .card-title { margin-bottom: 12px; color: var(--navy); font-size: 14px; letter-spacing: 1px; }
+  .next-steps-intro { margin: 0 0 12px; color: var(--text); font-size: 14px; line-height: 1.6; }
   .next-steps-box ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; color: var(--text); font-size: 14px; line-height: 1.6; }
   .hta-copy p + p { margin-top: 14px; }
   label .req { color: var(--teal-dark); margin-left: 2px; }
@@ -1258,6 +1259,7 @@
 
     <aside class="next-steps-box" aria-labelledby="planning-next-steps-title">
       <h2 class="card-title" id="planning-next-steps-title">Next steps</h2>
+      <p class="next-steps-intro">The COMPASS Evidence Planning report provides an overview of your current evidence base and should provide a basis for the development of your evidence generation activities. To make the most of your report, you should:</p>
       <ol>
         <li>Review the recommendations against your product and target markets.</li>
         <li>Prioritise evidence gaps and record planned studies or data collection in Evidence Planning.</li>
@@ -3394,26 +3396,34 @@ async function exportPDF() {
   };
 
   const drawNextSteps = () => {
+    const preamble = 'The COMPASS Evidence Planning report provides an overview of your current evidence base and should provide a basis for the development of your evidence generation activities. To make the most of your report, you should:';
     const steps = [
       'Review the recommendations against your product and target markets.',
       'Prioritise evidence gaps and record planned studies or data collection in Evidence Planning.',
       'Check original sources and local HTA guidance, and discuss requirements with relevant HTA bodies.'
     ];
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
+    const preambleLines = doc.splitTextToSize(preamble, CONTENT_W - 12);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
     const wrappedSteps = steps.map(step => doc.splitTextToSize(step, CONTENT_W - 18));
     const lineHeight = 4;
     const stepGap = 1.5;
+    const preambleLineHeight = 4.2;
+    const introGap = 2.5;
     const listHeight = wrappedSteps.reduce((height, lines) => height + lines.length * lineHeight + stepGap, 0);
-    const boxHeight = 12 + listHeight;
+    const boxHeight = 18 + preambleLines.length * preambleLineHeight + introGap + listHeight;
     checkPage(boxHeight + 4);
 
     doc.setFillColor(...LIGHT); doc.setDrawColor(221, 225, 233); doc.setLineWidth(0.25);
     doc.roundedRect(MARGIN, y, CONTENT_W, boxHeight, 1.5, 1.5, 'FD');
     doc.setFillColor(...TEAL); doc.rect(MARGIN, y + 1, 1.5, boxHeight - 2, 'F');
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...GREY);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(...NAVY);
     doc.text('NEXT STEPS', MARGIN + 6, y + 6);
 
-    let stepY = y + 11.5;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...NAVY);
+    doc.text(preambleLines, MARGIN + 6, y + 12.5);
+
+    let stepY = y + 12.5 + preambleLines.length * preambleLineHeight + introGap;
     wrappedSteps.forEach((lines, index) => {
       doc.setFontSize(8); doc.setFont('helvetica', 'bold'); doc.setTextColor(...NAVY);
       doc.text(`${index + 1}.`, MARGIN + 6, stepY);
