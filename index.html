@@ -72,7 +72,7 @@
   .logo:hover { opacity: 0.9; }
   .logo:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
 
-  .nice-logo-img { width: 430px; height: auto; margin-right: 20px; display: block; flex: 0 0 auto; }
+  .nice-logo-img { width: 240px; height: auto; display: block; flex: 0 0 auto; }
   .logo-img { height: 44px; width: auto; display: block; flex: 0 0 auto; }
 
   .logo-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.2); }
@@ -502,19 +502,10 @@
   #return-to-top:hover { background: var(--teal-dark); transform: translateY(-2px); }
   #return-to-top.visible { display: flex; }
 
-  @media (max-width: 1100px) {
-    .nice-logo-img { width: 350px; margin-right: 14px; }
-  }
-  @media (max-width: 960px) {
-    .nice-logo-img { width: 300px; margin-right: 10px; }
-  }
-  @media (max-width: 870px) {
-    .nice-logo-img { width: 260px; margin-right: 6px; }
-  }
   @media (max-width: 680px) {
     header { height: 88px; padding: 0 20px; }
     .logo { gap: 10px; }
-    .nice-logo-img { width: 220px; margin-right: 9px; }
+    .nice-logo-img { width: 180px; }
     .logo-img { height: 38px; }
     .logo-tool-name { font-size: 36px; }
     footer { padding: 28px 24px; }
@@ -540,25 +531,25 @@
   }
   @media (max-width: 420px) {
     header { height: 80px; padding: 0 12px; }
-    .logo { gap: 4px; }
-    .nice-logo-img { width: 130px; margin-right: 7px; }
+    .logo { gap: 6px; }
+    .nice-logo-img { width: 140px; }
     .logo-img { height: 25px; }
     .logo-divider { height: 22px; }
     .logo-tool-name { font-size: 23px; }
     .header-menu-toggle { width: 36px; height: 36px; }
   }
   @media (max-width: 360px) {
-    header { height: 74px; padding: 0 10px; }
+    header { height: 74px; padding: 0 8px; }
     .logo { gap: 4px; }
-    .nice-logo-img { width: 110px; margin-right: 6px; }
+    .nice-logo-img { width: 120px; }
     .logo-img { height: 21px; }
     .logo-tool-name { font-size: 20px; }
     .header-menu-toggle { width: 34px; height: 34px; }
   }
   @media (max-width: 340px) {
-    header { padding: 0 4px 0 9px; }
-    .logo { gap: 1px; }
-    .nice-logo-img { width: 100px; margin-right: 8px; }
+    header { padding: 0 6px; }
+    .logo { gap: 2px; }
+    .nice-logo-img { width: 100px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
