@@ -72,7 +72,7 @@
   .logo:hover { opacity: 0.9; }
   .logo:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 4px; }
 
-  .nice-logo-img { height: 88px; width: auto; display: block; flex: 0 0 auto; }
+  .nice-logo-img { width: 240px; height: auto; display: block; flex: 0 0 auto; }
   .logo-img { height: 44px; width: auto; display: block; flex: 0 0 auto; }
 
   .logo-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.2); }
@@ -505,7 +505,7 @@
   @media (max-width: 680px) {
     header { height: 88px; padding: 0 20px; }
     .logo { gap: 10px; }
-    .nice-logo-img { height: 80px; }
+    .nice-logo-img { width: 180px; }
     .logo-img { height: 38px; }
     .logo-tool-name { font-size: 36px; }
     footer { padding: 28px 24px; }
@@ -532,7 +532,7 @@
   @media (max-width: 420px) {
     header { height: 80px; padding: 0 12px; }
     .logo { gap: 6px; }
-    .nice-logo-img { height: 72px; }
+    .nice-logo-img { width: 140px; }
     .logo-img { height: 25px; }
     .logo-divider { height: 22px; }
     .logo-tool-name { font-size: 23px; }
@@ -541,10 +541,15 @@
   @media (max-width: 360px) {
     header { height: 74px; padding: 0 8px; }
     .logo { gap: 4px; }
-    .nice-logo-img { height: 66px; }
+    .nice-logo-img { width: 120px; }
     .logo-img { height: 21px; }
     .logo-tool-name { font-size: 20px; }
     .header-menu-toggle { width: 34px; height: 34px; }
+  }
+  @media (max-width: 340px) {
+    header { padding: 0 6px; }
+    .logo { gap: 2px; }
+    .nice-logo-img { width: 100px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -651,7 +656,7 @@
 <header>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <a class="logo" href="#page-1" onclick="event.preventDefault(); goToPage(1)" aria-label="NICE, ASSESS DHT, and COMPASS home">
-    <img class="nice-logo-img" src="assets/NICE_logo_portrait_white_trademark_excl.png" alt="NICE — National Institute for Health and Care Excellence">
+    <img class="nice-logo-img" src="assets/NICE_logo_landscape_white.svg" alt="NICE — National Institute for Health and Care Excellence">
     <img class="logo-img" src="https://assess-dht.eu/wp-content/uploads/Logo-Assess-DHT-RGB_horizontal-DARK-BACKGROUND.svg" alt="ASSESS DHT" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex'">
     <div id="logo-fallback" style="display:none;align-items:center;gap:8px;font-family:'Outfit',sans-serif;font-weight:800;font-size:18px;color:white;letter-spacing:-0.3px">
       <span>ASSESS</span><span style="color:#2bbfb0">DHT</span>
