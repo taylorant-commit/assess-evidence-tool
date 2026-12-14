@@ -7,7 +7,7 @@ The tool and evidence library are iteratively updated; please check current sour
 **[Launch the Tool →](https://taylorant-commit.github.io/assess-evidence-tool/)**
 
 ## 📊 Features
-- **183 evidence recommendations** across 11 HTA domains from the Evidence Recommendations Library v8.0, based on the EUnetHTA core model.
+- **183 evidence recommendations** across 11 HTA domains from the Evidence Recommendations Library v9.0, based on the EUnetHTA core model.
 - **Smart filtering** by medical purpose and technology characteristics; country-specific requirements and resources are optional, with General recommendations shown by default.
 - **Evidence planning** with commonly requested domain and dimension filters.
 - **Local plan save/resume** using a downloadable JSON file.

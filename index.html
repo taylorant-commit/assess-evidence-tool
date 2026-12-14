@@ -2146,6 +2146,7 @@ function generateReport() {
 const SAVED_PLAN_FORMAT = 'ASSESS-DHT-COMPASS-PLAN';
 const LEGACY_SAVED_PLAN_FORMAT = 'ASSESS-DHT-EGST-PLAN';
 const SAVED_PLAN_VERSION = 1;
+const RECOMMENDATION_ID_ALIASES = { 'TEC-029-B': 'TEC-029' };
 
 function promptLoadSavedPlan() {
   document.getElementById('saved-plan-file').click();
@@ -2311,7 +2312,8 @@ async function loadSavedPlan(file) {
     const savedStatuses = savedPlan.assessmentStatus && typeof savedPlan.assessmentStatus === 'object' ? savedPlan.assessmentStatus : {};
     const validStatuses = new Set(['met', 'query', 'not-met']);
     Object.entries(savedStatuses).forEach(([id, status]) => {
-      if (validIds.has(id) && validStatuses.has(status)) assessmentStatus[id] = status;
+      const currentId = validIds.has(id) ? id : RECOMMENDATION_ID_ALIASES[id];
+      if (validIds.has(currentId) && validStatuses.has(status)) assessmentStatus[currentId] = status;
     });
 
     if (!generateReport()) throw new Error('The saved profile could not generate a report. Check its required selections.');
@@ -2349,7 +2351,7 @@ async function loadSavedPlan(file) {
 
     updateProgress();
     const libraryChanged = targetMarketsChanged || savedPlan.libraryRecordCount !== requirementsData.length ||
-      Object.keys(savedStatuses).some(id => !validIds.has(id));
+      Object.keys(savedStatuses).some(id => !validIds.has(id) && !validIds.has(RECOMMENDATION_ID_ALIASES[id]));
     alert(libraryChanged
       ? 'Plan loaded. The recommendations library or target-market options have changed since this file was saved; some saved markets or statuses may not map exactly.'
       : 'Plan loaded. Your evidence ratings and saved filters have been restored.');
