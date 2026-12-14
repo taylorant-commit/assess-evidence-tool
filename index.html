@@ -185,6 +185,9 @@
   .source-list li { margin: 0 0 14px; padding-left: 1.5em; text-indent: -1.5em; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
   .source-list li:last-child { margin-bottom: 0; }
   .source-list a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 2px; }
+  .report-next-steps { margin-top: 24px; padding: 16px 20px; border: 1px solid rgba(43,191,176,0.25); border-left: 3px solid var(--teal); border-radius: 8px; background: rgba(43,191,176,0.06); }
+  .report-next-steps .card-title { margin-bottom: 8px; }
+  .report-next-steps ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; color: var(--text2); font-size: 13px; line-height: 1.55; }
   .hta-copy p + p { margin-top: 14px; }
   label .req { color: var(--teal-dark); margin-left: 2px; }
   label .opt { color: var(--text3); font-weight: 400; font-size: 11px; text-transform: none; letter-spacing: 0; margin-left: 4px; }
@@ -998,6 +1001,15 @@
 
     <!-- Domains -->
     <div id="report-domains"></div>
+
+    <aside class="report-next-steps" aria-labelledby="report-next-steps-title">
+      <h2 class="card-title" id="report-next-steps-title">Next steps</h2>
+      <ol>
+        <li>Review the recommendations against your product and target markets.</li>
+        <li>Prioritise evidence gaps and record planned studies or data collection in Evidence Planning.</li>
+        <li>Check original sources and local HTA guidance, and discuss requirements with relevant HTA bodies.</li>
+      </ol>
+    </aside>
 
     <div class="btn-row" style="margin-top:40px;">
       <button class="btn btn-ghost" onclick="goToPage(1)">← Edit Profile</button>
@@ -3381,6 +3393,37 @@ async function exportPDF() {
     return doc.splitTextToSize(text, maxWidth);
   };
 
+  const drawNextSteps = () => {
+    const steps = [
+      'Review the recommendations against your product and target markets.',
+      'Prioritise evidence gaps and record planned studies or data collection in Evidence Planning.',
+      'Check original sources and local HTA guidance, and discuss requirements with relevant HTA bodies.'
+    ];
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+    const wrappedSteps = steps.map(step => doc.splitTextToSize(step, CONTENT_W - 18));
+    const lineHeight = 4;
+    const stepGap = 1.5;
+    const listHeight = wrappedSteps.reduce((height, lines) => height + lines.length * lineHeight + stepGap, 0);
+    const boxHeight = 12 + listHeight;
+    checkPage(boxHeight + 4);
+
+    doc.setFillColor(...LIGHT); doc.setDrawColor(221, 225, 233); doc.setLineWidth(0.25);
+    doc.roundedRect(MARGIN, y, CONTENT_W, boxHeight, 1.5, 1.5, 'FD');
+    doc.setFillColor(...TEAL); doc.rect(MARGIN, y + 1, 1.5, boxHeight - 2, 'F');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...GREY);
+    doc.text('NEXT STEPS', MARGIN + 6, y + 6);
+
+    let stepY = y + 11.5;
+    wrappedSteps.forEach((lines, index) => {
+      doc.setFontSize(8); doc.setFont('helvetica', 'bold'); doc.setTextColor(...NAVY);
+      doc.text(`${index + 1}.`, MARGIN + 6, stepY);
+      doc.setFont('helvetica', 'normal');
+      doc.text(lines, MARGIN + 13, stepY);
+      stepY += lines.length * lineHeight + stepGap;
+    });
+    y += boxHeight + 4;
+  };
+
   const drawExplanatoryNotes = noteLines => {
     let lineIndex = 0;
     let continuation = false;
@@ -3531,6 +3574,8 @@ async function exportPDF() {
   if (filtered.length === 0) {
     doc.setFontSize(10); doc.setTextColor(...GREY);
     doc.text('No recommendations match the selected filters.', MARGIN, y + 8);
+    y += 14;
+    drawNextSteps();
     addFooter();
     doc.save(`ASSESS-DHT_COMPASS_Plan_${(currentProfile?.name || 'Plan').replace(/\s+/g,'_')}.pdf`);
     return;
@@ -3640,6 +3685,7 @@ async function exportPDF() {
     y += 6;
   });
 
+  drawNextSteps();
   addFooter();
   const safeFilename = sanitizeForPDF(currentProfile?.name || 'Evidence_Plan').replace(/\s+/g,'_');
   doc.save(`ASSESS-DHT_COMPASS_Plan_${safeFilename}.pdf`);
@@ -3841,6 +3887,37 @@ async function exportReportPDF() {
     return doc.splitTextToSize(text, maxWidth);
   };
 
+  const drawNextSteps = () => {
+    const steps = [
+      'Review the recommendations against your product and target markets.',
+      'Prioritise evidence gaps and record planned studies or data collection in Evidence Planning.',
+      'Check original sources and local HTA guidance, and discuss requirements with relevant HTA bodies.'
+    ];
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+    const wrappedSteps = steps.map(step => doc.splitTextToSize(step, CONTENT_W - 18));
+    const lineHeight = 4;
+    const stepGap = 1.5;
+    const listHeight = wrappedSteps.reduce((height, lines) => height + lines.length * lineHeight + stepGap, 0);
+    const boxHeight = 12 + listHeight;
+    checkPage(boxHeight + 4);
+
+    doc.setFillColor(...LIGHT); doc.setDrawColor(221, 225, 233); doc.setLineWidth(0.25);
+    doc.roundedRect(MARGIN, y, CONTENT_W, boxHeight, 1.5, 1.5, 'FD');
+    doc.setFillColor(...TEAL); doc.rect(MARGIN, y + 1, 1.5, boxHeight - 2, 'F');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...GREY);
+    doc.text('NEXT STEPS', MARGIN + 6, y + 6);
+
+    let stepY = y + 11.5;
+    wrappedSteps.forEach((lines, index) => {
+      doc.setFontSize(8); doc.setFont('helvetica', 'bold'); doc.setTextColor(...NAVY);
+      doc.text(`${index + 1}.`, MARGIN + 6, stepY);
+      doc.setFont('helvetica', 'normal');
+      doc.text(lines, MARGIN + 13, stepY);
+      stepY += lines.length * lineHeight + stepGap;
+    });
+    y += boxHeight + 4;
+  };
+
   // COVER HEADER
   doc.setFillColor(...NAVY);
   doc.rect(0, 0, PAGE_W, 44, 'F');
@@ -3973,6 +4050,7 @@ async function exportReportPDF() {
     y += 6;
   });
 
+  drawNextSteps();
   addFooter();
   const safeFilename = sanitizeForPDF(currentProfile?.name || 'Evidence_Report').replace(/\s+/g,'_');
   doc.save(`ASSESS-DHT_COMPASS_Report_${safeFilename}.pdf`);
