@@ -185,6 +185,7 @@
   .source-list li { margin: 0 0 14px; padding-left: 1.5em; text-indent: -1.5em; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
   .source-list li:last-child { margin-bottom: 0; }
   .source-list a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 2px; }
+  .project-overview-copy p + p { margin-top: 12px; }
   .next-steps-box { margin-top: 24px; padding: 20px 24px; border: 1px solid rgba(43,191,176,0.4); border-left: 4px solid var(--teal-dark); border-radius: 8px; background: var(--teal-dim); }
   .next-steps-box .card-title { margin-bottom: 12px; color: var(--navy); font-size: 14px; letter-spacing: 1px; }
   .next-steps-intro { margin: 0 0 12px; color: var(--text); font-size: 14px; line-height: 1.6; }
@@ -468,10 +469,6 @@
   .plan-sticky-copy span { font-size: 12px; color: var(--text2); }
   .plan-sticky-buttons { display: flex; align-items: center; gap: 8px; }
   .domain-progress { font-size: 11px; color: var(--text2); white-space: nowrap; }
-  @media (min-width: 681px) {
-    #plan-recommendation-filters { position: sticky; top: 10px; z-index: 9; }
-  }
-
   .pico-edit-fields { border: 0; padding: 0; margin: 0; min-width: 0; transition: opacity 0.2s ease; }
   .pico-edit-fields:disabled { opacity: 0.55; }
   .pico-edit-fields input:disabled, .pico-edit-fields textarea:disabled {
@@ -845,16 +842,16 @@
           <label class="country-checkbox"><input type="checkbox" value="Spain"> <span>Spain</span></label>
 
           <details class="uk-market-details" id="uk-market-details">
-            <summary>United Kingdom — all nations or target a specific nation</summary>
+            <summary>United Kingdom — all nations or select specific nations</summary>
             <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; margin-top:10px;">
               <label class="country-checkbox"><input type="checkbox" value="United Kingdom" data-uk-target="all" onchange="handleUKMarketSelection(this)"> <span>United Kingdom (England, Scotland and Wales)</span></label>
-              <label class="country-checkbox"><input type="checkbox" value="England" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>England only</span></label>
-              <label class="country-checkbox"><input type="checkbox" value="Scotland" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>Scotland only</span></label>
-              <label class="country-checkbox"><input type="checkbox" value="Wales" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>Wales only</span></label>
+              <label class="country-checkbox"><input type="checkbox" value="England" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>England</span></label>
+              <label class="country-checkbox"><input type="checkbox" value="Scotland" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>Scotland</span></label>
+              <label class="country-checkbox"><input type="checkbox" value="Wales" data-uk-target="region" onchange="handleUKMarketSelection(this)"> <span>Wales</span></label>
             </div>
           </details>
         </div>
-          <div class="field-hint" style="margin-top: 10px; line-height: 1.5;">UK-wide resources are included when United Kingdom, England, Scotland, or Wales is selected. Select an individual nation if you are targeting only that part of the UK.</div>
+          <div class="field-hint" style="margin-top: 10px; line-height: 1.5;">UK-wide resources are included when United Kingdom, England, Scotland, or Wales is selected. Select one or more individual nations if you are targeting specific parts of the UK.</div>
         </div>
       </div>
     </div>
@@ -1264,6 +1261,7 @@
         <li>Review the recommendations against your product and target markets.</li>
         <li>Prioritise evidence gaps and record planned studies or data collection in Evidence Planning.</li>
         <li>Check original sources and local HTA guidance, and discuss requirements with relevant HTA bodies.</li>
+        <li>Involve relevant clinical experts and people with lived experience in planning evidence generation.</li>
       </ol>
     </aside>
 
@@ -1355,8 +1353,9 @@
 
     <div class="card">
       <h2 class="card-title">Project overview</h2>
-      <div style="font-size: 14px; color: var(--text); line-height: 1.7;">
+      <div class="project-overview-copy" style="font-size: 14px; color: var(--text); line-height: 1.7;">
         <p>COMPASS was developed as part of the ASSESS DHT project (Development and harmonisation of methodologies for assessing digital health technologies in Europe), funded by the European Union under Grant Agreement No. 101137347.</p>
+        <p>UK participants in the ASSESS DHT project are supported by UKRI grant numbers 10106825 (National Institute for Health and Care Excellence) and 10108522 (University of Oxford).</p>
         <p>The tool brings together evidence requirements and recommendations from health technology assessment (HTA) guidance, frameworks and real-world assessments of digital health technologies (DHTs). These have been consolidated into a structured evidence recommendations library to help DHT developers understand the evidence that may be relevant when preparing for future HTA.</p>
         <p>The recommendations are advisory rather than prescriptive. Requirements and processes vary between HTA bodies and may change over time. Developers should consult the relevant HTA organisation for advice on requirements applying to a particular technology or assessment.</p>
       </div>
@@ -1500,7 +1499,7 @@
       <h2 class="card-title">HTA and digital health technologies</h2>
       <div class="hta-copy" style="font-size: 14px; color: var(--text); line-height: 1.7;">
         <p>Health technology assessment (HTA) is a multidisciplinary process used to determine the value of health technologies and support healthcare decision-making. As digital health technologies (DHTs) become increasingly integrated into healthcare systems, additional methodological considerations may be required alongside existing HTA approaches.</p>
-        <p>DHTs encompass a broad range of digital tools and solutions used by patients, healthcare professionals and health systems to support or improve health, healthcare delivery and health-system functioning (WHO, 2025). They include, among others, mobile health applications, telehealth and remote-monitoring technologies, clinical workflow tools, digital diagnostics and therapeutics, and artificial intelligence (AI)-based technologies. Therefore, for the purposes of this tool, DHT is used as an umbrella term covering digital technologies intended for prevention, screening, diagnosis, treatment, rehabilitation, monitoring, self-management or healthcare service delivery, and may function as stand-alone software, as components of a medical device, or as part of wider digital health infrastructures.</p>
+        <p>DHTs encompass a broad range of digital tools and solutions used by patients, healthcare professionals and health systems to support or improve health, healthcare delivery and health-system functioning (WHO, 2025). They include, among others, mobile health applications, telehealth and remote-monitoring technologies, clinical workflow tools, digital diagnostics and therapeutics, and artificial intelligence (AI)-based technologies. In this tool, DHT refers to technologies intended for diagnosis, monitoring, treatment, prevention, prognosis, or disability alleviation. These technologies may function as stand-alone software, as components of a medical device, or as part of wider digital health infrastructures.</p>
         <p>Because DHTs are diverse in purpose, design, mode of use and level of integration into care pathways, their assessment cannot rely on a single generic approach. These technologies offer opportunities to support healthcare delivery, clinical decision-making, patient engagement and health outcomes, but they also raise methodological challenges for health technology assessment (HTA). Existing assessment approaches across Europe vary between countries and organisations. More importantly, DHTs as a group have properties and dependencies which current HTA methods do not fully address, such as rapid technological change, dependence on data flows and digital infrastructure, cybersecurity, interoperability, usability and human–technology interaction issues, and the evolving nature of AI-enabled systems.</p>
         <p>The ASSESS DHT project was established to address these challenges through the development and harmonisation of methodologies for the assessment of DHTs in Europe. The project brings together methodological work on established HTA assessment domains and approaches addressing characteristics that are particularly relevant to digital technologies.</p>
         <p>To find out more, please visit the <a href="https://knowledge-hub.assess-dht.eu/hub/manual" target="_blank" rel="noopener noreferrer" style="color: var(--teal-dark); font-weight: 700; text-decoration: underline;">ASSESS DHT HTA Manual<span class="sr-only"> (opens in a new tab)</span></a>.</p>
@@ -1508,7 +1507,7 @@
     </div>
     <div class="card">
       <h2 class="card-title">How COMPASS can help</h2>
-      <div style="font-size: 14px; color: var(--text); line-height: 1.7;">
+      <div class="hta-copy" style="font-size: 14px; color: var(--text); line-height: 1.7;">
         <p>COMPASS brings together evidence recommendations to help developers identify and plan evidence that may be relevant to HTA. It is intended to support developers in planning evidence generation to produce relevant, high-quality evidence on their DHTs.</p>
         <p>Its recommendations are advisory rather than prescriptive, providing guidance on evidence that may be needed rather than a mandatory set of requirements. This flexibility allows the tool to be used across a range of contexts and by different users. We hope developers find it useful in supporting evidence generation and building confidence as they prepare for future HTA.</p>
         <p>COMPASS is a support tool, not a formal HTA assessment or a guarantee of acceptance. Always check current requirements with the HTA organisation relevant to your technology and assessment.</p>
@@ -3402,7 +3401,8 @@ async function exportPDF() {
     const steps = [
       'Review the recommendations against your product and target markets.',
       'Prioritise evidence gaps and record planned studies or data collection in Evidence Planning.',
-      'Check original sources and local HTA guidance, and discuss requirements with relevant HTA bodies.'
+      'Check original sources and local HTA guidance, and discuss requirements with relevant HTA bodies.',
+      'Involve relevant clinical experts and people with lived experience in planning evidence generation.'
     ];
     doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
     const preambleLines = doc.splitTextToSize(preamble, CONTENT_W - 12);
